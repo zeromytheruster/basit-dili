@@ -5,14 +5,14 @@ from basit.hata import BasitHata
 ANAHTAR = {
     "eger", "degilse", "iken", "her", "icinde", "tekrar", "kez",
     "islev", "dondur", "dur", "devam", "bitti",
-    "ve", "veya", "degil", "dogru", "yanlis", "bos", "eklenti",
+    "ve", "veya", "degil", "dogru", "yanlis", "bos", "eklenti", "ice_aktar",
     "dene", "yakala",
 }
 # Türkçe karakterli yazımlar da kabul edilir
 ALIAS = {
     "eğer": "eger", "değilse": "degilse", "içinde": "icinde",
     "işlev": "islev", "döndür": "dondur", "değil": "degil",
-    "doğru": "dogru", "boş": "bos",
+    "doğru": "dogru", "boş": "bos", "içe_aktar": "ice_aktar",
 }
 OPS2 = ("==", "!=", "<=", ">=", "**", "//", "+=", "-=", "*=", "/=")
 OPS1 = "+-*/%<>=()[]{},:"

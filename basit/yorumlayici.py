@@ -1,6 +1,10 @@
 """Yorumlayıcı: AST'yi çalıştırır."""
 
+import os
+
 from basit.hata import BasitHata
+from basit.lexer import lexer
+from basit.ayristirici import Ayristirici
 from basit.degerler import Islev, anahtar_kontrol, goster, ikili_islem, indeks_duzelt, sayi_mi, tur_adi
 from basit.cekirdek import KAYIT as CEKIRDEK_KAYIT
 from basit.eklenti import AKTIF, _AKTIF_YORUMLAYICI, eklenti_bul
@@ -52,6 +56,7 @@ class Yorumlayici:
             self.genel.tanimla(ad, f)
         self.dongu = 0
         self.islevde = False
+        self.ice_aktarilanlar = set()
         AKTIF[0] = self
 
     def calistir(self, program):
@@ -160,6 +165,30 @@ class Yorumlayici:
         elif t == "eklenti":
             for ad, v in eklenti_bul(s[2], self.kok).tumu().items():
                 ortam.tanimla(ad, v)
+        elif t == "ice_aktar":
+            yol = self.hesapla(s[2], ortam)
+            if not isinstance(yol, str) or not yol.strip():
+                raise BasitHata("'ice_aktar' dosya yolu olarak metin ister", kod="BAS404")
+            taban = self.kok or os.getcwd()
+            tam_yol = yol if os.path.isabs(yol) else os.path.join(taban, yol)
+            if not os.path.isfile(tam_yol) and not tam_yol.endswith(".basit"):
+                tam_yol += ".basit"
+            tam_yol = os.path.abspath(tam_yol)
+            if tam_yol in self.ice_aktarilanlar:
+                return
+            try:
+                with open(tam_yol, encoding="utf-8") as f:
+                    kaynak = f.read()
+            except OSError as e:
+                raise BasitHata(f"'{yol}' dosyası içe aktarılamadı: {e}", kod="BAS501")
+            self.ice_aktarilanlar.add(tam_yol)
+            eski_kok = self.kok
+            self.kok = os.path.dirname(tam_yol)
+            try:
+                program = Ayristirici(lexer(kaynak)).program()
+                self.blok(program, ortam)
+            finally:
+                self.kok = eski_kok
         else:
             raise BasitHata(f"Bilinmeyen deyim: {t}")
 

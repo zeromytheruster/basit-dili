@@ -46,6 +46,24 @@ class YerlesikEklentiler(unittest.TestCase):
         self.assertEqual(hata.kod, "BAS501")
         self.assertIn("Yerleşik eklentiler", hata.mesaj)
 
+    def test_json_ve_sistem_eklentileri(self):
+        out, hata = calistir(
+            "eklenti json\n"
+            "eklenti sistem\n"
+            "v = json_coz('\\{\"ad\": \"Basit\"}')\n"
+            "yaz(v['ad'], json_yap([1, 2]), isletim_sistemi() != '')\n"
+        )
+        self.assertIsNone(hata)
+        self.assertEqual(out, "Basit [1, 2] dogru\n")
+
+    def test_ice_aktar_cok_dosyali(self):
+        with tempfile.TemporaryDirectory() as k:
+            with open(os.path.join(k, "yardimci.basit"), "w", encoding="utf-8") as f:
+                f.write("islev selam(ad)\n    dondur 'Merhaba ' + ad\nbitti\n")
+            out, hata = calistir("ice_aktar 'yardimci.basit'\nyaz(selam('Dünya'))\n", kok=k)
+            self.assertIsNone(hata)
+            self.assertEqual(out, "Merhaba Dünya\n")
+
 
 class ProjeEklentileri(unittest.TestCase):
     def proje_olustur(self, klasor, ad, icerik):

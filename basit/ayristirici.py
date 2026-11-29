@@ -228,6 +228,11 @@ class Ayristirici:
                     raise BasitHata("'eklenti' den sonra eklenti adı gelmeli", sat)
                 self.satir_sonu()
                 return ("eklenti", sat, ad.v)
+            if v == "ice_aktar":
+                sat = self.ilerle().satir
+                yol = self.ifade()
+                self.satir_sonu()
+                return ("ice_aktar", sat, yol)
             if v in BLOK_SONLARI:
                 raise BasitHata(f"Beklenmedik '{v}' (açık bir blok yok)", tk.satir)
 

@@ -10,6 +10,7 @@ const path = require("path");
 const fs = require("fs");
 const { execFile } = require("child_process");
 const { BasitAdapter } = require("./src/adapter");
+const { ANAHTARLAR, ISLEVLER } = require("./src/dil_bilgisi");
 
 const koleksiyon = vscode.languages.createDiagnosticCollection("basit");
 const zamanlayicilar = new Map();
@@ -130,6 +131,46 @@ function activate(context) {
         return new vscode.DebugAdapterInlineImplementation(
           new BasitAdapter(oturum.configuration, calistiriciBul)
         );
+      },
+    })
+  );
+
+  context.subscriptions.push(
+    vscode.languages.registerCompletionItemProvider("basit", {
+      provideCompletionItems() {
+        const ogeler = [];
+        for (const [ad, aciklama] of Object.entries(ANAHTARLAR)) {
+          const oge = new vscode.CompletionItem(ad, vscode.CompletionItemKind.Keyword);
+          oge.documentation = new vscode.MarkdownString(aciklama);
+          ogeler.push(oge);
+        }
+        for (const [ad, [imza, aciklama]] of Object.entries(ISLEVLER)) {
+          const tur = (ad === "pi" || ad === "e")
+            ? vscode.CompletionItemKind.Constant
+            : vscode.CompletionItemKind.Function;
+          const oge = new vscode.CompletionItem(ad, tur);
+          oge.detail = imza;
+          oge.documentation = new vscode.MarkdownString(aciklama);
+          ogeler.push(oge);
+        }
+        return ogeler;
+      },
+    }),
+    vscode.languages.registerHoverProvider("basit", {
+      provideHover(belge, konum) {
+        const aralik = belge.getWordRangeAtPosition(konum, /[A-Za-z_çğıöşüÇĞİÖŞÜ0-9]+/);
+        if (!aralik) return null;
+        const kelime = belge.getText(aralik);
+        if (Object.prototype.hasOwnProperty.call(ANAHTARLAR, kelime)) {
+          const md = new vscode.MarkdownString(`**${kelime}** *(anahtar kelime)*\n\n${ANAHTARLAR[kelime]}`);
+          return new vscode.Hover(md, aralik);
+        }
+        if (Object.prototype.hasOwnProperty.call(ISLEVLER, kelime)) {
+          const [imza, aciklama] = ISLEVLER[kelime];
+          const md = new vscode.MarkdownString(`\`${imza}\`\n\n${aciklama}`);
+          return new vscode.Hover(md, aralik);
+        }
+        return null;
       },
     })
   );
