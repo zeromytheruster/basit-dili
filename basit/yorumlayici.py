@@ -1,0 +1,231 @@
+"""Yorumlayıcı: AST'yi çalıştırır."""
+
+from basit.hata import BasitHata
+from basit.degerler import Islev, anahtar_kontrol, goster, ikili_islem, indeks_duzelt, sayi_mi, tur_adi
+from basit.kutuphane import CEKIRDEK, MODULLER, YORUM
+
+class Dur(Exception):
+    pass
+
+
+class Devam(Exception):
+    pass
+
+
+class Dondur(Exception):
+    def __init__(self, deger):
+        self.deger = deger
+
+
+class Ortam:
+    def __init__(self, ust=None):
+        self.d = {}
+        self.ust = ust
+
+    def bul(self, ad):
+        o = self
+        while o is not None:
+            if ad in o.d:
+                return o.d[ad]
+            o = o.ust
+        raise BasitHata(f"'{ad}' tanımlı değil (yazım hatası mı? eklenti mi eklenmedi?)")
+
+    def ata(self, ad, deger):
+        o = self
+        while o is not None:
+            if ad in o.d:
+                o.d[ad] = deger
+                return
+            o = o.ust
+        self.d[ad] = deger
+
+    def tanimla(self, ad, deger):
+        self.d[ad] = deger
+
+
+class Yorumlayici:
+    def __init__(self):
+        self.genel = Ortam()
+        for ad, f in CEKIRDEK.items():
+            self.genel.tanimla(ad, f)
+        self.dongu = 0
+        self.islevde = False
+        YORUM[0] = self
+
+    def calistir(self, program):
+        self.blok(program, self.genel)
+
+    def blok(self, stmts, ortam):
+        for s in stmts:
+            self.stmt(s, ortam)
+
+    def stmt(self, s, ortam):
+        try:
+            self._stmt(s, ortam)
+        except BasitHata as e:
+            if e.satir is None:
+                e.satir = s[1]
+            raise
+
+    def dongu_calistir(self, govde, ortam):
+        """Gövdeyi bir kez çalıştırır. 'dur' ise True döndürür."""
+        try:
+            self.blok(govde, ortam)
+        except Dur:
+            return True
+        except Devam:
+            pass
+        return False
+
+    def _stmt(self, s, ortam):
+        t = s[0]
+        if t == "ifade":
+            self.hesapla(s[2], ortam)
+        elif t == "ata":
+            hedef = s[2]
+            deger = self.hesapla(s[3], ortam)
+            if hedef[0] == "ad":
+                ortam.ata(hedef[1], deger)
+            else:
+                nesne = self.hesapla(hedef[1], ortam)
+                idx = self.hesapla(hedef[2], ortam)
+                if isinstance(nesne, list):
+                    nesne[indeks_duzelt(nesne, idx)] = deger
+                elif isinstance(nesne, dict):
+                    nesne[anahtar_kontrol(idx)] = deger
+                else:
+                    raise BasitHata("Sadece liste ve sözlüklerin elemanı değiştirilebilir (metinler değiştirilemez)")
+        elif t == "eger":
+            if self.hesapla(s[2], ortam):
+                self.blok(s[3], ortam)
+            else:
+                self.blok(s[4], ortam)
+        elif t == "iken":
+            self.dongu += 1
+            try:
+                while self.hesapla(s[2], ortam):
+                    if self.dongu_calistir(s[3], ortam):
+                        break
+            finally:
+                self.dongu -= 1
+        elif t == "her":
+            kaynak = self.hesapla(s[3], ortam)
+            if not isinstance(kaynak, (list, str, dict)):
+                raise BasitHata("'her' sadece liste, metin ve sözlüklerin üzerinde dönebilir")
+            self.dongu += 1
+            try:
+                for oge in list(kaynak):
+                    ortam.ata(s[2], oge)
+                    if self.dongu_calistir(s[4], ortam):
+                        break
+            finally:
+                self.dongu -= 1
+        elif t == "tekrar":
+            n = self.hesapla(s[2], ortam)
+            if not sayi_mi(n) or int(n) != n:
+                raise BasitHata("'tekrar' tam sayı ister")
+            self.dongu += 1
+            try:
+                for _ in range(int(n)):
+                    if self.dongu_calistir(s[3], ortam):
+                        break
+            finally:
+                self.dongu -= 1
+        elif t == "dene":
+            try:
+                self.blok(s[2], ortam)
+            except BasitHata as e:
+                ortam.ata(s[3], e.mesaj)
+                self.blok(s[4], ortam)
+        elif t == "islev":
+            ortam.tanimla(s[2], Islev(s[2], s[3], s[4], ortam))
+        elif t == "dondur":
+            if not self.islevde:
+                raise BasitHata("'dondur' sadece işlev içinde kullanılabilir")
+            raise Dondur(None if s[2] is None else self.hesapla(s[2], ortam))
+        elif t == "dur":
+            if self.dongu == 0:
+                raise BasitHata("'dur' sadece döngü içinde kullanılabilir")
+            raise Dur()
+        elif t == "devam":
+            if self.dongu == 0:
+                raise BasitHata("'devam' sadece döngü içinde kullanılabilir")
+            raise Devam()
+        elif t == "eklenti":
+            if s[2] not in MODULLER:
+                raise BasitHata(f"'{s[2]}' adlı eklenti yok (mevcut: {', '.join(MODULLER)})")
+            for ad, v in MODULLER[s[2]].items():
+                ortam.tanimla(ad, v)
+        else:
+            raise BasitHata(f"Bilinmeyen deyim: {t}")
+
+    def hesapla(self, n, ortam):
+        t = n[0]
+        if t == "sabit":
+            return n[1]
+        if t == "ad":
+            return ortam.bul(n[1])
+        if t == "birlestir":
+            return "".join(self.hesapla(p, ortam) for p in n[1])
+        if t == "metinyap":
+            return goster(self.hesapla(n[1], ortam))
+        if t == "liste":
+            return [self.hesapla(x, ortam) for x in n[1]]
+        if t == "sozluk":
+            return {anahtar_kontrol(self.hesapla(k, ortam)): self.hesapla(v, ortam)
+                    for k, v in n[1]}
+        if t == "eksi":
+            v = self.hesapla(n[1], ortam)
+            if not sayi_mi(v):
+                raise BasitHata(f"'-' işareti {tur_adi(v)} üzerinde kullanılamaz")
+            return -v
+        if t == "degil":
+            return not self.hesapla(n[1], ortam)
+        if t == "mantik":
+            sol = bool(self.hesapla(n[2], ortam))
+            if n[1] == "ve":
+                return sol and bool(self.hesapla(n[3], ortam))
+            return sol or bool(self.hesapla(n[3], ortam))
+        if t == "ikili":
+            return ikili_islem(n[1], self.hesapla(n[2], ortam), self.hesapla(n[3], ortam))
+        if t == "indeks":
+            nesne = self.hesapla(n[1], ortam)
+            idx = self.hesapla(n[2], ortam)
+            if isinstance(nesne, dict):
+                anahtar_kontrol(idx)
+                if idx not in nesne:
+                    raise BasitHata(f"Sözlükte {goster(idx, True)} anahtarı yok")
+                return nesne[idx]
+            if not isinstance(nesne, (list, str)):
+                raise BasitHata(f"{tur_adi(nesne)} değerinin elemanına erişilemez")
+            return nesne[indeks_duzelt(nesne, idx)]
+        if t == "cagri":
+            f = self.hesapla(n[1], ortam)
+            args = [self.hesapla(a, ortam) for a in n[2]]
+            return self.cagir(f, args)
+        raise BasitHata(f"Bilinmeyen ifade: {t}")
+
+    def cagir(self, f, args):
+        if isinstance(f, Islev):
+            if len(args) != len(f.params):
+                raise BasitHata(f"'{f.ad}' işlevi {len(f.params)} değer bekliyor, {len(args)} verildi")
+            yeni = Ortam(f.ortam)
+            for p, a in zip(f.params, args):
+                yeni.tanimla(p, a)
+            eski = (self.dongu, self.islevde)
+            self.dongu, self.islevde = 0, True
+            try:
+                self.blok(f.govde, yeni)
+            except Dondur as d:
+                return d.deger
+            finally:
+                self.dongu, self.islevde = eski
+            return None
+        if callable(f):
+            try:
+                return f(*args)
+            except (BasitHata, RecursionError, BrokenPipeError):
+                raise
+            except Exception as e:
+                raise BasitHata(f"'{getattr(f, 'basit_ad', '?')}' işlevi bu değerlerle çağrılamadı ({e})")
+        raise BasitHata(f"{tur_adi(f)} değeri çağrılamaz")

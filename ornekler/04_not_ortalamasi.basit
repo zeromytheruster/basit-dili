@@ -1,0 +1,31 @@
+# Not ortalaması: liste, toplam, en büyük/küçük
+islev gectimi(n)
+    dondur n >= 50
+bitti
+
+notlar = []
+iken dogru
+    girdi = kirp(sor('Not (bitirmek için boş bırak): '))
+    eger girdi == ''
+        dur
+    bitti
+    dene
+        n = sayi(girdi)
+        eger n < 0 veya n > 100
+            firlat('Not 0-100 arasında olmalı')
+        bitti
+        ekle(notlar, n)
+    yakala hata
+        yaz('Geçersiz:', hata)
+    bitti
+bitti
+
+eger uzunluk(notlar) == 0
+    yaz('Hiç not girilmedi.')
+degilse
+    ort = toplam(notlar) / uzunluk(notlar)
+    yaz('Notlar:', sirala(notlar))
+    yaz('Ortalama:', yuvarla(ort, 2))
+    yaz('En yüksek:', enbuyuk(notlar), '| En düşük:', enkucuk(notlar))
+    yaz('Geçenler:', uzunluk(suz(notlar, gectimi)), '/', uzunluk(notlar))
+bitti

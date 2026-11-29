@@ -1,0 +1,18 @@
+{
+  "comments": { "lineComment": "#" },
+  "brackets": [["(", ")"], ["[", "]"], ["{", "}"]],
+  "autoClosingPairs": [
+    { "open": "(", "close": ")" },
+    { "open": "[", "close": "]" },
+    { "open": "{", "close": "}" },
+    { "open": "'", "close": "'", "notIn": ["string"] },
+    { "open": "\"", "close": "\"", "notIn": ["string"] }
+  ],
+  "surroundingPairs": [
+    ["(", ")"], ["[", "]"], ["{", "}"], ["'", "'"], ["\"", "\""]
+  ],
+  "indentationRules": {
+    "increaseIndentPattern": "^\\s*(eger|eğer|degilse|değilse|iken|her|tekrar|islev|işlev|dene|yakala)\\b.*$",
+    "decreaseIndentPattern": "^\\s*(bitti|degilse|değilse|yakala)\\b.*$"
+  }
+}

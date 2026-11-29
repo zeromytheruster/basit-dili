@@ -1,0 +1,76 @@
+# Basit dilinin gösterisi
+eklenti matematik
+
+# --- işlevler ve özyineleme ---
+islev fib(n)
+    eger n < 2
+        dondur n
+    bitti
+    dondur fib(n - 1) + fib(n - 2)
+bitti
+
+islev faktoriyel_(n)
+    eger n <= 1
+        dondur 1
+    bitti
+    dondur n * faktoriyel_(n - 1)
+bitti
+
+yaz("fib(20) =", fib(20))
+yaz("25! =", faktoriyel_(25))
+
+# --- listeler ve döngüler ---
+sayilar = []
+her i icinde aralik(1, 16)
+    eger i % 15 == 0
+        ekle(sayilar, "FizzBuzz")
+    degilse eger i % 3 == 0
+        ekle(sayilar, "Fizz")
+    degilse eger i % 5 == 0
+        ekle(sayilar, "Buzz")
+    degilse
+        ekle(sayilar, i)
+    bitti
+bitti
+yaz(sayilar)
+
+# --- iken, dur, devam ---
+n = 0
+toplam_ = 0
+iken dogru
+    n += 1
+    eger n % 2 == 0
+        devam
+    bitti
+    eger n > 9
+        dur
+    bitti
+    toplam_ += n
+bitti
+yaz("1..9 arası tek sayıların toplamı:", toplam_)
+
+# --- kapanışlar (closure) ---
+islev sayac_yap()
+    c = 0
+    islev artir()
+        c += 1
+        dondur c
+    bitti
+    dondur artir
+bitti
+say = sayac_yap()
+say()
+say()
+yaz("sayaç:", say())
+
+# --- metinler ---
+isim = "Türkiye"
+yaz("{buyuk_harf(isim)} {uzunluk(isim)} harfli, ters: {ters(isim)}")
+yaz(birlestir(sirala([5, 3, 9, 1]), " < "))
+tekrar 3 kez
+    yaz("Basit!")
+bitti
+
+# --- matematik ---
+yaz("pi ≈", yuvarla(pi, 4), "| karekok(144) =", karekok(144), "| 2**10 =", 2 ** 10)
+yaz(1 < 2 ve degil (3 == 4), 7 / 2, 8 / 2)

@@ -1,0 +1,24 @@
+# Sayı tahmin oyunu
+eklenti rastgele
+
+gizli = rastgele(1, 100)
+deneme = 0
+yaz('1 ile 100 arasında bir sayı tuttum.')
+
+iken dogru
+    dene
+        tahmin = sayi(sor('Tahminin: '))
+    yakala mesaj
+        yaz('Lütfen bir sayı gir.')
+        devam
+    bitti
+    deneme += 1
+    eger tahmin < gizli
+        yaz('Daha büyük!')
+    degilse eger tahmin > gizli
+        yaz('Daha küçük!')
+    degilse
+        yaz('Tebrikler! {deneme} denemede buldun.')
+        dur
+    bitti
+bitti

@@ -1,0 +1,7 @@
+# Buraya kendi kodunu yaz.
+# Çalıştırmak için: python calistir.py
+#
+# Örnek:
+# isim = sor('Adın ne? ')
+# yaz('Merhaba {isim}!')
+

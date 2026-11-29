@@ -1,0 +1,5 @@
+# İlk programım
+isim = sor('Adın ne? ')
+yaz('Merhaba {isim}! Basit\'e hoş geldin.')
+yas = sayi(sor('Kaç yaşındasın? '))
+yaz('Gelecek yıl {yas + 1} yaşında olacaksın.')

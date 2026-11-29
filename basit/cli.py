@@ -1,0 +1,141 @@
+"""Komut satırı: dosya çalıştırma, etkileşimli mod ve --lint."""
+
+import sys
+import threading
+
+from basit import __version__
+from basit.hata import BasitHata
+from basit.lexer import lexer
+from basit.ayristirici import Ayristirici
+from basit.yorumlayici import Yorumlayici
+from basit.degerler import goster
+from basit.kutuphane import MODULLER
+
+def dosya_calistir(yol):
+    try:
+        with open(yol, encoding="utf-8") as f:
+            kaynak = f.read()
+    except OSError as e:
+        print(f"Dosya açılamadı: {e}")
+        return 1
+    satirlar = kaynak.split("\n")
+    try:
+        program = Ayristirici(lexer(kaynak)).program()
+        Yorumlayici().calistir(program)
+        return 0
+    except BasitHata as e:
+        print(f"\nHata (satır {e.satir}, {e.kod}): {e.mesaj}")
+        if e.satir and 1 <= e.satir <= len(satirlar):
+            print(f"  {e.satir} | {satirlar[e.satir - 1].strip()}")
+        return 1
+    except RecursionError:
+        print("\nHata: Çok derin özyineleme (sonsuz özyineleme olabilir)")
+        return 1
+    except KeyboardInterrupt:
+        print("\nDurduruldu.")
+        return 130
+    except BrokenPipeError:
+        # çıktı bir komuta (ör. head) bağlıyken kapatılırsa sessizce çık
+        return 0
+
+
+def repl():
+    print(f"Basit {__version__} - etkileşimli mod. Çıkmak için: cik")
+    y = Yorumlayici()
+    while True:
+        try:
+            kod = input("basit> ")
+        except (EOFError, KeyboardInterrupt):
+            print()
+            return 0
+        if kod.strip() in ("cik", "çık"):
+            return 0
+        if not kod.strip():
+            continue
+        program = None
+        while True:
+            try:
+                program = Ayristirici(lexer(kod)).program()
+                break
+            except BasitHata as e:
+                if "'bitti' ile kapatılmadı" in e.mesaj:
+                    try:
+                        kod += "\n" + input("  ... ")
+                    except (EOFError, KeyboardInterrupt):
+                        print()
+                        break
+                else:
+                    print(f"Hata: {e.mesaj}")
+                    break
+        if program is None:
+            continue
+        try:
+            if len(program) == 1 and program[0][0] == "ifade":
+                v = y.hesapla(program[0][2], y.genel)
+                if v is not None:
+                    print(goster(v, True))
+            else:
+                y.calistir(program)
+        except BasitHata as e:
+            print(f"Hata: {e.mesaj}")
+        except RecursionError:
+            print("Hata: Çok derin özyineleme")
+
+
+YARDIM = f"""Basit {__version__} - Türkçe programlama dili
+
+  python basit.py program.basit    programı çalıştırır
+  python basit.py                  etkileşimli mod
+  python basit.py --surum          sürümü gösterir
+
+Eklentiler: {', '.join(MODULLER)}
+"""
+
+
+def buyuk_yiginda_calistir(hedef):
+    sonuc = [0]
+    sys.setrecursionlimit(60000)
+    try:
+        threading.stack_size(256 * 1024 * 1024)
+    except (ValueError, RuntimeError):
+        pass
+    th = threading.Thread(target=lambda: sonuc.__setitem__(0, hedef()))
+    th.start()
+    th.join()
+    return sonuc[0]
+
+
+def lint_calistir(kaynak):
+    """Editörler için: sözdizimi hatasını JSON satırı olarak yazar.
+    Hata yoksa hiçbir şey yazmaz. Çıkış kodu: hata varsa 1, yoksa 0."""
+    import json
+    try:
+        Ayristirici(lexer(kaynak)).program()
+    except BasitHata as e:
+        print(json.dumps({"satir": e.satir or 1, "kod": e.kod, "mesaj": e.mesaj},
+                         ensure_ascii=False))
+        return 1
+    return 0
+
+
+def main():
+    args = sys.argv[1:]
+    if len(args) == 2 and args[0] == "--lint":
+        kaynak = sys.stdin.read() if args[1] == "-" else open(args[1], encoding="utf-8").read()
+        return lint_calistir(kaynak)
+    if args and args[0] in ("--yardim", "-h", "--help"):
+        print(YARDIM)
+        return 0
+    if args and args[0] in ("--surum", "-v", "--version"):
+        print(f"Basit {__version__}")
+        return 0
+    if not args:
+        return buyuk_yiginda_calistir(repl)
+    if len(args) == 1 and args[0].endswith(".basit"):
+        return buyuk_yiginda_calistir(lambda: dosya_calistir(args[0]))
+    print(YARDIM)
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

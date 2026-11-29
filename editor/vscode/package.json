@@ -1,0 +1,47 @@
+{
+  "name": "basit-dili",
+  "displayName": "Basit Dili",
+  "description": "Basit (Türkçe programlama dili) için renklendirme, hata gösterimi ve kod parçacıkları",
+  "version": "0.1.0",
+  "publisher": "basit",
+  "license": "MIT",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Programming Languages", "Linters"],
+  "main": "./extension.js",
+  "activationEvents": ["onLanguage:basit"],
+  "contributes": {
+    "languages": [
+      {
+        "id": "basit",
+        "aliases": ["Basit", "basit"],
+        "extensions": [".basit"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "basit",
+        "scopeName": "source.basit",
+        "path": "./syntaxes/basit.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      { "language": "basit", "path": "./snippets/basit.json" }
+    ],
+    "configuration": {
+      "title": "Basit",
+      "properties": {
+        "basit.python": {
+          "type": "string",
+          "default": "python",
+          "description": "Basit'i çalıştıracak Python komutu (ör. python, py, python3)."
+        },
+        "basit.basitPy": {
+          "type": "string",
+          "default": "",
+          "description": "basit.py dosyasının tam yolu. Boş bırakılırsa .basit dosyasının yakınında aranır."
+        }
+      }
+    }
+  }
+}

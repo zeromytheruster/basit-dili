@@ -1,0 +1,20 @@
+# Hesap makinesi
+eklenti matematik
+
+yaz("İşlem seç: Toplama / Çıkarma / Karekök")
+secim = sor("Seçim: ")
+
+eger secim == "Toplama"
+    a = sayi(sor("Birinci sayı: "))
+    b = sayi(sor("İkinci sayı: "))
+    yaz("Sonuç: {a + b}")
+degilse eger secim == "Çıkarma"
+    a = sayi(sor("Birinci sayı: "))
+    b = sayi(sor("İkinci sayı: "))
+    yaz("Sonuç: {a - b}")
+degilse eger secim == "Karekök"
+    a = sayi(sor("Sayı: "))
+    yaz("Sonuç: {karekok(a)}")
+degilse
+    yaz("Bilinmeyen işlem: {secim}")
+bitti

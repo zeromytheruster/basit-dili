@@ -1,0 +1,46 @@
+# Telefon rehberi: sözlük, döngü, menü
+rehber = {}
+
+islev ekle_kisi()
+    ad = kirp(sor('Ad: '))
+    tel = kirp(sor('Telefon: '))
+    rehber[ad] = tel
+    yaz('Kaydedildi:', ad)
+bitti
+
+islev ara_kisi()
+    ad = kirp(sor('Aranan ad: '))
+    eger icerir(rehber, ad)
+        yaz('{ad}: {rehber[ad]}')
+    degilse
+        yaz('Bulunamadı.')
+    bitti
+bitti
+
+islev listele()
+    eger uzunluk(rehber) == 0
+        yaz('Rehber boş.')
+        dondur
+    bitti
+    her ad icinde sirala(anahtarlar(rehber))
+        yaz('  {ad} -> {rehber[ad]}')
+    bitti
+bitti
+
+iken dogru
+    yaz('')
+    yaz('1) Ekle  2) Ara  3) Listele  4) Çıkış')
+    secim = sor('Seçim: ')
+    eger secim == '1'
+        ekle_kisi()
+    degilse eger secim == '2'
+        ara_kisi()
+    degilse eger secim == '3'
+        listele()
+    degilse eger secim == '4'
+        yaz('Görüşürüz!')
+        dur
+    degilse
+        yaz('Geçersiz seçim.')
+    bitti
+bitti

@@ -1,0 +1,22 @@
+# Asal sayılar
+eklenti matematik
+
+islev asal_mi(n)
+    eger n < 2
+        dondur yanlis
+    bitti
+    i = 2
+    iken i * i <= n
+        eger n % i == 0
+            dondur yanlis
+        bitti
+        i += 1
+    bitti
+    dondur dogru
+bitti
+
+limit = 60
+asallar = suz(aralik(1, limit + 1), asal_mi)
+yaz('{limit} sayısına kadar {uzunluk(asallar)} asal sayı var:')
+yaz(asallar)
+yaz('Toplamları:', toplam(asallar))

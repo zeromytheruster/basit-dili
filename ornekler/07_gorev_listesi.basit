@@ -1,0 +1,43 @@
+# Görev listesi: dosyada kalıcı saklama
+eklenti dosya
+DOSYA = 'gorevler.txt'
+
+islev yukle()
+    eger degil dosya_var_mi(DOSYA)
+        dondur []
+    bitti
+    icerik = kirp(dosya_oku(DOSYA))
+    eger icerik == ''
+        dondur []
+    bitti
+    dondur bol(icerik, '\n')
+bitti
+
+islev kaydet(gorevler)
+    dosya_yaz(DOSYA, birlestir(gorevler, '\n'))
+bitti
+
+gorevler = yukle()
+yaz('Kayıtlı {uzunluk(gorevler)} görev var.')
+iken dogru
+    yaz('')
+    sira = 1
+    her g icinde gorevler
+        yaz('  {sira}. {g}')
+        sira += 1
+    bitti
+    komut = kirp(sor('(e)kle, (s)il, (q) çıkış: '))
+    eger komut == 'e'
+        ekle(gorevler, kirp(sor('Görev: ')))
+        kaydet(gorevler)
+    degilse eger komut == 's'
+        dene
+            sil(gorevler, sayi(sor('Kaçıncı? ')) - 1)
+            kaydet(gorevler)
+        yakala h
+            yaz('Silinemedi:', h)
+        bitti
+    degilse eger komut == 'q'
+        dur
+    bitti
+bitti

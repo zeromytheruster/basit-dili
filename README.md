@@ -1,0 +1,130 @@
+# Basit
+
+**Basit**, Türkçe yazılan ve Türkçe hata mesajları veren bir programlama dilidir. Anahtar kelimeleri Türkçedir, değişkenler, işlevler, listeler, sözlükler, hata yakalama ve dosya işlemlerini destekler. Tek bir Python dosyasıyla çalışır.
+
+```
+isim = sor('Adın ne? ')
+yaz('Merhaba {isim}! Basit\'e hoş geldin.')
+
+islev kare(x)
+    dondur x * x
+bitti
+
+her i icinde aralik(1, 6)
+    yaz('{i} sayısının karesi: {kare(i)}')
+bitti
+```
+
+## Hızlı başlangıç
+
+Python 3 gerekir (python.org). Proje Python 3.12 ile test edildi.
+
+```
+python basit.py ornekler/01_merhaba.basit    # bir program çalıştır
+python basit.py                              # etkileşimli mod (cik yazarak çık)
+python basit.py --surum                      # sürüm
+```
+
+Kendi programını yazmak için `taslak/benim_programim.basit` dosyasını düzenle ve çalıştır:
+
+```
+python basit.py taslak/benim_programim.basit
+```
+
+## Dil özeti
+
+| Ne yapmak istiyorsun | Yaz |
+|---|---|
+| Ekrana yaz | `yaz('Merhaba')` |
+| Kullanıcıdan al | `ad = sor('Adın? ')` |
+| Sayıya çevir | `n = sayi(sor('Sayı: '))` |
+| Değişken | `x = 5`, `x += 1` |
+| Metin içi ifade | `yaz('x iki katı: {x * 2}')` |
+| Koşul | `eger x > 3` … `degilse eger` … `degilse` … `bitti` |
+| Sabit sayıda tekrar | `tekrar 3 kez` … `bitti` |
+| Listede dolaş | `her eleman icinde liste` … `bitti` |
+| Koşul sürdükçe | `iken x < 10` … `bitti` |
+| Liste | `[1, 2, 3]`, `ekle(l, 4)`, `l[0]`, `l[-1]` |
+| Sözlük | `{'ad': 'Ali'}`, `s['ad']`, `anahtarlar(s)` |
+| İşlev | `islev topla(a, b)` … `dondur a + b` … `bitti` |
+| Hata yakala | `dene` … `yakala h` … `bitti` |
+| Eklenti yükle | `eklenti matematik` |
+| Yorum | `# bu bir yorumdur` |
+
+Mantık işleçleri `ve`, `veya`, `degil`; sabitler `dogru`, `yanlis`, `bos`. Türkçe karakterli yazımlar da kabul edilir (`eğer`, `işlev`, `değilse`).
+
+### Eklentiler
+
+| Eklenti | İçerik |
+|---|---|
+| `matematik` | `pi`, `e`, `karekok`, `sin`, `cos`, `tan`, `log`, `taban`, `tavan`, `faktoriyel` |
+| `rastgele` | `rastgele(a, b)`, `sec(liste)`, `karistir(liste)` |
+| `dosya` | `dosya_oku`, `dosya_yaz`, `dosya_ekle`, `dosya_var_mi`, `dosya_sil` |
+| `zaman` | `simdi`, `bekle`, `tarih`, `saat` |
+
+Yerleşik işlevlerin tamamı için `basit/kutuphane.py` dosyasına bakın.
+
+## Hata kodları
+
+Her hata bir kod ile birlikte verilir, örneğin `Hata (satır 2, BAS301): İndeks sınır dışında`.
+
+| Kod | Anlamı |
+|---|---|
+| BAS101 | Blok `bitti` ile kapatılmamış |
+| BAS102 | Beklenen simge yok |
+| BAS103 | Yanlış yerde simge |
+| BAS104 | Tanınmayan karakter |
+| BAS105 | Metin tırnağı kapanmamış |
+| BAS201 | Tanımsız değişken/işlev veya eklenti eksik |
+| BAS301 | Liste veya metin indeksi sınır dışında |
+| BAS302 | Sıfıra bölme |
+| BAS401 | Tür hatası (ör. metin ile sayı çıkarılması) |
+| BAS402 | Değer sayıya çevrilemedi |
+| BAS403 | İşleve yanlış sayıda değer verildi |
+| BAS404 | Bu işlem yalnızca belirli türlerle yapılabilir |
+| BAS501 | Eklenti hatası |
+| BAS601 | Çok derin özyineleme (sonsuz özyineleme olabilir) |
+| BAS999 | Genel hata (`firlat` ile üretilen hatalar) |
+
+## Editör desteği (VS Code)
+
+`editor/vscode/` klasörü, `.basit` dosyaları için renklendirme, kırmızı hata işaretleri ve kod parçacıkları sağlayan bir VS Code eklentisi içerir. Kurulum için [editor/vscode/README.md](editor/vscode/README.md) dosyasına bakın.
+
+Hata denetimi, `basit.py --lint -` komutunu kullanır. Bu komut yalnızca sözdizimi hatalarını bulur, çalışma zamanı hataları için programı çalıştırmak gerekir.
+
+## Projenin yapısı
+
+```
+basit/
+├── basit.py              giriş noktası: python basit.py program.basit
+├── basit/                dilin kaynak kodu
+│   ├── hata.py           hata sınıfı ve hata kodları
+│   ├── lexer.py          kaynak kodu token'lara ayırır
+│   ├── ayristirici.py    token'lardan sözdizim ağacı (AST) kurar
+│   ├── degerler.py       değer türleri, gösterim ve işleçler
+│   ├── kutuphane.py      yerleşik işlevler ve eklentiler
+│   ├── yorumlayici.py    AST'yi çalıştırır
+│   └── cli.py            dosya çalıştırma, etkileşimli mod, --lint
+├── ornekler/             hazır programlar (01'den 09'a)
+├── taslak/               kendi programın için boş şablon
+├── testler/              otomatik testler
+└── editor/vscode/        VS Code eklentisi
+```
+
+Dil mimarisi kısaca: kaynak kod **lexer** ile token'lara, **ayristirici** ile ağaca (AST) dönüşür ve **yorumlayici** ağacı çalıştırır. `eval` kullanılmaz.
+
+## Testler
+
+```
+python -m unittest discover -s testler -v
+```
+
+Testler dilin temel işlemlerini, hata kodlarını, `--lint` çıktısını ve tüm örnek dosyaların sözdizimini denetler.
+
+## Katkı
+
+Hata bildirmek ya da öneride bulunmak için bir issue açabilirsin. Değişiklik göndermeden önce testlerin geçtiğinden emin ol.
+
+## Lisans
+
+MIT. Ayrıntılar için [LICENSE](LICENSE) dosyasına bak.

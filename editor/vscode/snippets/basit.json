@@ -1,0 +1,42 @@
+{
+  "Eğer bloğu": {
+    "prefix": "eger",
+    "body": ["eger ${1:kosul}", "    ${2}", "bitti"],
+    "description": "eger ... bitti"
+  },
+  "Eğer-değilse bloğu": {
+    "prefix": "egerdegilse",
+    "body": ["eger ${1:kosul}", "    ${2}", "degilse", "    ${3}", "bitti"],
+    "description": "eger ... degilse ... bitti"
+  },
+  "İken döngüsü": {
+    "prefix": "iken",
+    "body": ["iken ${1:kosul}", "    ${2}", "bitti"],
+    "description": "iken ... bitti"
+  },
+  "Her döngüsü": {
+    "prefix": "her",
+    "body": ["her ${1:eleman} icinde ${2:liste}", "    ${3}", "bitti"],
+    "description": "her ... icinde ... bitti"
+  },
+  "Tekrar döngüsü": {
+    "prefix": "tekrar",
+    "body": ["tekrar ${1:3} kez", "    ${2}", "bitti"],
+    "description": "tekrar N kez ... bitti"
+  },
+  "İşlev": {
+    "prefix": "islev",
+    "body": ["islev ${1:ad}(${2:parametre})", "    dondur ${3}", "bitti"],
+    "description": "islev ... bitti"
+  },
+  "Dene / yakala": {
+    "prefix": "dene",
+    "body": ["dene", "    ${1}", "yakala ${2:hata}", "    yaz(${2:hata})", "bitti"],
+    "description": "dene ... yakala ... bitti"
+  },
+  "Eklenti yükle": {
+    "prefix": "eklenti",
+    "body": ["eklenti ${1|matematik,rastgele,dosya,zaman|}"],
+    "description": "Eklenti yükler"
+  }
+}

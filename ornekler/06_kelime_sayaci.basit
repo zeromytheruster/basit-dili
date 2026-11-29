@@ -1,0 +1,11 @@
+# Kelime sayacı: sözlük ile sıklık tablosu
+metin_ = 'bir elma bir armut bir elma daha elma'
+sayac = {}
+her kelime icinde bol(metin_, ' ')
+    sayac[kelime] = al(sayac, kelime, 0) + 1
+bitti
+
+yaz('Kelime sıklıkları:')
+her kelime icinde sirala(anahtarlar(sayac))
+    yaz('  {kelime}: {"*" * sayac[kelime]} ({sayac[kelime]})')
+bitti

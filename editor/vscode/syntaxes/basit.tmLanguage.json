@@ -1,0 +1,125 @@
+{
+  "name": "Basit",
+  "scopeName": "source.basit",
+  "fileTypes": ["basit"],
+  "patterns": [
+    { "include": "#yorum" },
+    { "include": "#metin" },
+    { "include": "#islev-tanimi" },
+    { "include": "#denetim" },
+    { "include": "#mantik" },
+    { "include": "#sabit" },
+    { "include": "#eklenti" },
+    { "include": "#yerlesik" },
+    { "include": "#sayi" },
+    { "include": "#operator" },
+    { "include": "#cagri" },
+    { "include": "#degisken" }
+  ],
+  "repository": {
+    "yorum": {
+      "name": "comment.line.number-sign.basit",
+      "match": "#.*$"
+    },
+    "metin": {
+      "patterns": [
+        {
+          "name": "string.quoted.single.basit",
+          "begin": "'",
+          "end": "'|$",
+          "beginCaptures": { "0": { "name": "punctuation.definition.string.begin.basit" } },
+          "endCaptures": { "0": { "name": "punctuation.definition.string.end.basit" } },
+          "patterns": [
+            { "include": "#kacis" },
+            { "include": "#enterpolasyon" }
+          ]
+        },
+        {
+          "name": "string.quoted.double.basit",
+          "begin": "\"",
+          "end": "\"|$",
+          "beginCaptures": { "0": { "name": "punctuation.definition.string.begin.basit" } },
+          "endCaptures": { "0": { "name": "punctuation.definition.string.end.basit" } },
+          "patterns": [
+            { "include": "#kacis" },
+            { "include": "#enterpolasyon" }
+          ]
+        }
+      ]
+    },
+    "kacis": {
+      "name": "constant.character.escape.basit",
+      "match": "\\\\[ntr\\\\'\"{}]"
+    },
+    "enterpolasyon": {
+      "name": "meta.embedded.line.basit",
+      "begin": "(?<!\\\\)\\{",
+      "end": "\\}",
+      "beginCaptures": { "0": { "name": "punctuation.definition.interpolation.begin.basit" } },
+      "endCaptures": { "0": { "name": "punctuation.definition.interpolation.end.basit" } },
+      "patterns": [{ "include": "$self" }]
+    },
+    "islev-tanimi": {
+      "match": "(?<![\\p{L}\\p{N}_])(islev|işlev)\\s+([\\p{L}_][\\p{L}\\p{N}_]*)",
+      "captures": {
+        "1": { "name": "storage.type.function.basit" },
+        "2": { "name": "entity.name.function.basit" }
+      }
+    },
+    "denetim": {
+      "name": "keyword.control.basit",
+      "match": "(?<![\\p{L}\\p{N}_])(eger|eğer|degilse|değilse|iken|her|icinde|içinde|tekrar|kez|dondur|dur|devam|bitti|dene|yakala)(?![\\p{L}\\p{N}_])"
+    },
+    "mantik": {
+      "name": "keyword.operator.logical.basit",
+      "match": "(?<![\\p{L}\\p{N}_])(ve|veya|degil|değil)(?![\\p{L}\\p{N}_])"
+    },
+    "sabit": {
+      "name": "constant.language.basit",
+      "match": "(?<![\\p{L}\\p{N}_])(dogru|doğru|yanlis|yanlış|bos|boş)(?![\\p{L}\\p{N}_])"
+    },
+    "eklenti": {
+      "patterns": [
+        {
+          "match": "(?<![\\p{L}\\p{N}_])(eklenti)\\s+(matematik|rastgele|dosya|zaman)(?![\\p{L}\\p{N}_])",
+          "captures": {
+            "1": { "name": "keyword.other.import.basit" },
+            "2": { "name": "support.other.module.basit" }
+          }
+        },
+        {
+          "name": "support.constant.math.basit",
+          "match": "(?<![\\p{L}\\p{N}_])(pi|e)(?![\\p{L}\\p{N}_(])"
+        }
+      ]
+    },
+    "yerlesik": {
+      "name": "support.function.builtin.basit",
+      "match": "(?<![\\p{L}\\p{N}_])(yaz_bitisik|yaz|sor|sayi|tamsayi|metin|tur|firlat|uzunluk|ekle|sil|al|anahtarlar|degerler|icerir|aralik|sirala|ters|dilim|donustur|suz|indirge|mutlak|yuvarla|enbuyuk|enkucuk|toplam|birlestir|bol|degistir|kirp|baslar_mi|biter_mi|bul|buyuk_harf|kucuk_harf|karekok|sin|cos|tan|log|taban|tavan|faktoriyel|rastgele|sec|karistir|dosya_oku|dosya_yaz|dosya_ekle|dosya_var_mi|dosya_sil|simdi|bekle|tarih|saat)(?![\\p{L}\\p{N}_])"
+    },
+    "sayi": {
+      "patterns": [
+        {
+          "name": "constant.numeric.float.basit",
+          "match": "(?<![\\p{L}\\p{N}_])\\d+\\.\\d+(?![\\p{L}\\p{N}_])"
+        },
+        {
+          "name": "constant.numeric.integer.basit",
+          "match": "(?<![\\p{L}\\p{N}_])\\d+(?![\\p{L}\\p{N}_])"
+        }
+      ]
+    },
+    "operator": {
+      "name": "keyword.operator.basit",
+      "match": "==|!=|<=|>=|//|\\*\\*|\\+=|-=|\\*=|/=|[-+*/%<>=]"
+    },
+    "cagri": {
+      "name": "entity.name.function.call.basit",
+      "match": "(?<![\\p{L}\\p{N}_])[\\p{L}_][\\p{L}\\p{N}_]*(?=\\s*\\()"
+    },
+    "degisken": {
+      "name": "variable.other.basit",
+      "match": "(?<![\\p{L}\\p{N}_])[\\p{L}_][\\p{L}\\p{N}_]*(?![\\p{L}\\p{N}_])"
+    }
+  }
+}

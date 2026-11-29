@@ -1,0 +1,16 @@
+# Python önbelleği
+__pycache__/
+*.pyc
+
+# Program çalışırken oluşan dosyalar
+gorevler.txt
+notlar.txt
+test_cikti.txt
+
+# VS Code eklentisi paketleri ve bağımlılıklar
+*.vsix
+node_modules/
+
+# Editör dosyaları
+.vscode/
+.idea/
