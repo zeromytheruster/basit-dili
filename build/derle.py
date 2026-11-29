@@ -18,6 +18,11 @@ import shutil
 import subprocess
 import sys
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
 KOK = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 BUILD = os.path.join(KOK, "build")
 EKLENTI = os.path.join(KOK, "editor", "vscode")
