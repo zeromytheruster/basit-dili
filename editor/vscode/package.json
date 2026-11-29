@@ -14,7 +14,8 @@
   ],
   "main": "./extension.js",
   "activationEvents": [
-    "onLanguage:basit"
+    "onLanguage:basit",
+    "onDebug"
   ],
   "contributes": {
     "languages": [
@@ -58,29 +59,47 @@
         }
       }
     },
-    "commands": [
+    "debuggers": [
       {
-        "command": "basit.calistir",
-        "title": "Basit: Programı çalıştır",
-        "icon": "$(play)"
+        "type": "basit",
+        "label": "Basit",
+        "languages": [
+          "basit"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "required": [
+              "program"
+            ],
+            "properties": {
+              "program": {
+                "type": "string",
+                "description": "Çalıştırılacak .basit dosyası"
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "type": "basit",
+            "request": "launch",
+            "name": "Basit: Dosyayı çalıştır",
+            "program": "${file}"
+          }
+        ],
+        "configurationSnippets": [
+          {
+            "label": "Basit: Dosyayı çalıştır",
+            "description": "Açık .basit dosyasını terminalde çalıştırır",
+            "body": {
+              "type": "basit",
+              "request": "launch",
+              "name": "Basit: Dosyayı çalıştır",
+              "program": "${file}"
+            }
+          }
+        ]
       }
-    ],
-    "keybindings": [
-      {
-        "command": "basit.calistir",
-        "key": "ctrl+f5",
-        "mac": "cmd+f5",
-        "when": "editorLangId == basit"
-      }
-    ],
-    "menus": {
-      "editor/title": [
-        {
-          "command": "basit.calistir",
-          "when": "editorLangId == basit",
-          "group": "navigation"
-        }
-      ]
-    }
+    ]
   }
 }

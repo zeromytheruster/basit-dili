@@ -4,18 +4,20 @@
 
 - **Renklendirme**: anahtar kelimeler, metinler, `{değişken}` ara değerleri, sayılar, işlev adları, yerleşik işlevler ve eklentiler ayrı renklerde.
 - **Hata işaretleme**: sözdizimi hataları kırmızı dalgalı çizgiyle gösterilir. Üzerine gelince hata kodu ve açıklama görünür (ör. `BAS101`).
-- **Çalıştırma**: `Ctrl+F5` (Mac'te `Cmd+F5`) ya da editör başındaki ▶ düğmesi programı terminalde çalıştırır. Kaydedilmemiş dosya önce kaydedilir.
+- **Çalıştırma**: `F5`, `Ctrl+F5` ya da üstteki ▶ düğmesi, açık `.basit` dosyasını entegre terminalde çalıştırır. Dosya kaydedilmemişse VS Code önce kaydeder.
 - **Kod parçacıkları**: `eger`, `iken`, `her`, `islev`, `dene` yazıp Tab'a basarak blok iskeleti eklenir.
+
+Hata ayıklayıcı (breakpoint, adım adım) yoktur. F5 yalnızca programı çalıştırır.
 
 ## Kurulum
 
-### Hazır paket ile (önerilen)
+### Hazır paket ile
 1. `basit-dili-vscode-*.vsix` dosyasını indir.
 2. VS Code'da `Ctrl+Shift+X`, sağ üstteki `...` menüsü, **Install from VSIX...**, dosyayı seç.
 3. VS Code'u yeniden yükle (`Ctrl+Shift+P`, **Developer: Reload Window**).
 
 ### Depodan kendin derleyerek
-Proje klasöründe `python build/derle.py --vsix` çalıştır. Sonunda `build/basit-dili.vsix` oluşur.
+Proje klasöründe `python build/derle.py --vsix` çalıştır. Sonunda `build/basit-dili.vsix` oluşur. Bu paket, derlediğin sistem için Python gerektirmeyen çalıştırılabilir dosyayı içerir.
 
 ### Geliştirme modunda
 Bu klasörü VS Code'da aç ve `F5`'e bas. Yeni bir pencere açılır ve eklenti orada çalışır.
