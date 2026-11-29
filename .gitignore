@@ -8,7 +8,10 @@ notlar.txt
 test_cikti.txt
 
 # Derleme çıktıları (python build/derle.py üretir)
-build/
+build/dist/
+build/work/
+build/*.spec
+build/*.vsix
 editor/vscode/bin/
 
 # VS Code eklentisi paketleri ve bağımlılıklar

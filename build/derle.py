@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""
+Basit'i Python'a ihtiyaç duymayan tek dosyalık bir çalıştırılabilir dosyaya
+çevirir ve VS Code eklentisinin içindeki bin/ klasörüne koyar.
+
+Kullanım (proje klasöründe):
+    pip install pyinstaller
+    python build/derle.py            dosyayı üretir, eklentiye koyar
+    python build/derle.py --vsix     ayrıca kurulabilir .vsix paketi üretir (Node.js gerekir)
+
+Her işletim sistemi kendi dosyasını ister: Windows'ta basit-win.exe,
+macOS'ta basit-macos, Linux'ta basit-linux. Bu yüzden derleme, yapmak
+istediğin sistemde yapılmalıdır.
+"""
+import os
+import shutil
+import subprocess
+import sys
+
+KOK = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+BUILD = os.path.join(KOK, "build")
+EKLENTI = os.path.join(KOK, "editor", "vscode")
+EKLENTI_BIN = os.path.join(EKLENTI, "bin")
+
+
+def windows_mu():
+    return sys.platform.startswith("win")
+
+
+def hedef_dosya_adi():
+    if windows_mu():
+        return "basit-win.exe"
+    if sys.platform == "darwin":
+        return "basit-macos"
+    return "basit-linux"
+
+
+def derle():
+    try:
+        import PyInstaller  # noqa: F401
+    except ImportError:
+        print("PyInstaller bulunamadı. Önce şunu çalıştır: pip install pyinstaller")
+        return None
+
+    komut = [
+        sys.executable, "-m", "PyInstaller",
+        "--onefile", "--clean", "--noconfirm",
+        "--name", "basit",
+        "--paths", KOK,
+        "--distpath", os.path.join(BUILD, "dist"),
+        "--workpath", os.path.join(BUILD, "work"),
+        "--specpath", BUILD,
+        os.path.join(KOK, "basit.py"),
+    ]
+    subprocess.check_call(komut)
+    uzanti = ".exe" if windows_mu() else ""
+    return os.path.join(BUILD, "dist", "basit" + uzanti)
+
+
+def eklentiye_kopyala(kaynak):
+    os.makedirs(EKLENTI_BIN, exist_ok=True)
+    hedef = os.path.join(EKLENTI_BIN, hedef_dosya_adi())
+    shutil.copy2(kaynak, hedef)
+    os.chmod(hedef, 0o755)
+    return hedef
+
+
+def vsix_uret():
+    npx = shutil.which("npx")
+    if not npx:
+        print("Node.js bulunamadı, .vsix üretilemedi. https://nodejs.org adresinden kur.")
+        return None
+    cikti = os.path.join(BUILD, "basit-dili.vsix")
+    subprocess.check_call(
+        [npx, "--yes", "@vscode/vsce", "package",
+         "--allow-missing-repository", "--skip-license", "-o", cikti],
+        cwd=EKLENTI,
+    )
+    return cikti
+
+
+def main(argv):
+    kaynak = derle()
+    if kaynak is None:
+        return 1
+    hedef = eklentiye_kopyala(kaynak)
+    print(f"Hazır: {hedef}")
+    if "--vsix" in argv:
+        paket = vsix_uret()
+        if paket:
+            print(f"VS Code paketi: {paket}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
