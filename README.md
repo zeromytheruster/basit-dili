@@ -15,6 +15,10 @@ her i icinde aralik(1, 6)
 bitti
 ```
 
+## Öğrenmek için
+
+Kısa bir başlangıç kitabı: [docs/temel-kitap.md](docs/temel-kitap.md). Yazdırmadan işlevlere kadar ana konuları anlatır. Kitaptaki her örnek testlerle doğrulanır.
+
 ## Hızlı başlangıç
 
 Python 3 gerekir (python.org). Proje Python 3.12 ile test edildi.
@@ -123,6 +127,7 @@ basit/
 │   └── cli.py            dosya çalıştırma, etkileşimli mod, --lint
 ├── ornekler/             hazır programlar (01'den 09'a, eklenti_ornegi/)
 ├── taslak/               kendi programın için boş şablon
+├── docs/temel-kitap.md   kısa başlangıç kitabı
 ├── testler/              otomatik testler
 ├── editor/vscode/        VS Code eklentisi
 └── CONTRIBUTING.md       eklenti yazma ve katkı kılavuzu
