@@ -7,6 +7,7 @@ Kullanım (proje klasöründe):
     pip install pyinstaller
     python build/derle.py            dosyayı üretir, eklentiye koyar
     python build/derle.py --vsix     ayrıca kurulabilir .vsix paketi üretir (Node.js gerekir)
+    python build/derle.py --kurulum  ayrıca Windows için tek tık kurulum (.exe) üretir (Inno Setup gerekir)
 
 Her işletim sistemi kendi dosyasını ister: Windows'ta basit-win.exe,
 macOS'ta basit-macos, Linux'ta basit-linux. Bu yüzden derleme, yapmak
@@ -79,16 +80,48 @@ def vsix_uret():
     return cikti
 
 
+def iscc_bul():
+    yol = shutil.which("ISCC")
+    if yol:
+        return yol
+    adaylar = [
+        os.path.join(os.environ.get("LOCALAPPDATA", ""), "Programs", "Inno Setup 6", "ISCC.exe"),
+        os.path.join(os.environ.get("ProgramFiles(x86)", ""), "Inno Setup 6", "ISCC.exe"),
+        os.path.join(os.environ.get("ProgramFiles", ""), "Inno Setup 6", "ISCC.exe"),
+    ]
+    for aday in adaylar:
+        if aday and os.path.isfile(aday):
+            return aday
+    return None
+
+
+def kurulum_uret():
+    if not windows_mu():
+        print("Inno Setup kurulumu yalnızca Windows'ta üretilebilir.")
+        return None
+    iscc = iscc_bul()
+    if not iscc:
+        print("Inno Setup 6 (ISCC.exe) bulunamadı. Kurmak için: winget install JRSoftware.InnoSetup")
+        return None
+    iss = os.path.join(BUILD, "kurulum.iss")
+    subprocess.check_call([iscc, iss], cwd=BUILD)
+    return os.path.join(BUILD, "basit-kurulum.exe")
+
+
 def main(argv):
     kaynak = derle()
     if kaynak is None:
         return 1
     hedef = eklentiye_kopyala(kaynak)
     print(f"Hazır: {hedef}")
-    if "--vsix" in argv:
+    if "--vsix" in argv or "--kurulum" in argv:
         paket = vsix_uret()
         if paket:
             print(f"VS Code paketi: {paket}")
+    if "--kurulum" in argv:
+        kurulum = kurulum_uret()
+        if kurulum:
+            print(f"Kurulum dosyası: {kurulum}")
     return 0
 
 

@@ -12,6 +12,7 @@ build/dist/
 build/work/
 build/*.spec
 build/*.vsix
+build/*.exe
 editor/vscode/bin/
 
 # VS Code eklentisi paketleri ve bağımlılıklar

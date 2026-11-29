@@ -55,6 +55,15 @@ function calistiriciBul(dosyaYolu) {
   if (basitPy) {
     return { komut: ayar.get("python") || "python", onEk: [basitPy] };
   }
+
+  // Son çare: sistem PATH'inde kurulu 'basit' komutu (ör. Inno Setup kurulumu)
+  const pathEnv = (process.env.PATH || "").split(path.delimiter);
+  const exeAdi = process.platform === "win32" ? "basit.exe" : "basit";
+  for (const dir of pathEnv) {
+    if (!dir) continue;
+    const aday = path.join(dir, exeAdi);
+    if (fs.existsSync(aday)) return { komut: aday, onEk: [] };
+  }
   return null;
 }
 

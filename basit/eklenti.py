@@ -16,6 +16,7 @@ Basit'te kullanmak için:  eklenti selamlama  ve sonra  selamla('Ali')
 Eklenti aranırken önce yerleşik eklentilere (basit/eklentiler/), sonra
 programın bulunduğu klasördeki eklentiler/ klasörüne bakılır.
 """
+from contextvars import ContextVar
 import importlib.util
 import os
 
@@ -23,8 +24,14 @@ from basit.hata import BasitHata
 
 # Çalışan yorumlayıcı. İşlev alan yerleşikler (donustur, suz vb.) onu kullanır.
 AKTIF = [None]
+_AKTIF_YORUMLAYICI = ContextVar("basit_aktif_yorumlayici", default=None)
 
 _DOSYA_ONBELLEGI = {}
+
+
+def aktif_yorumlayici():
+    """Geçerli bağlamda çalışan Yorumlayici örneğini döndürür."""
+    return _AKTIF_YORUMLAYICI.get() or AKTIF[0]
 
 
 class Eklenti:

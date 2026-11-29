@@ -3,7 +3,7 @@
 from basit.hata import BasitHata
 from basit.degerler import Islev, anahtar_kontrol, goster, ikili_islem, indeks_duzelt, sayi_mi, tur_adi
 from basit.cekirdek import KAYIT as CEKIRDEK_KAYIT
-from basit.eklenti import AKTIF, eklenti_bul
+from basit.eklenti import AKTIF, _AKTIF_YORUMLAYICI, eklenti_bul
 
 class Dur(Exception):
     pass
@@ -55,7 +55,11 @@ class Yorumlayici:
         AKTIF[0] = self
 
     def calistir(self, program):
-        self.blok(program, self.genel)
+        tok = _AKTIF_YORUMLAYICI.set(self)
+        try:
+            self.blok(program, self.genel)
+        finally:
+            _AKTIF_YORUMLAYICI.reset(tok)
 
     def blok(self, stmts, ortam):
         for s in stmts:
@@ -177,8 +181,13 @@ class Yorumlayici:
         if t == "eksi":
             v = self.hesapla(n[1], ortam)
             if not sayi_mi(v):
-                raise BasitHata(f"'-' işareti {tur_adi(v)} üzerinde kullanılamaz")
+                raise BasitHata(f"'-' işareti {tur_adi(v)} üzerinde kullanılamaz", kod="BAS401")
             return -v
+        if t == "arti":
+            v = self.hesapla(n[1], ortam)
+            if not sayi_mi(v):
+                raise BasitHata(f"'+' işareti {tur_adi(v)} üzerinde kullanılamaz", kod="BAS401")
+            return +v
         if t == "degil":
             return not self.hesapla(n[1], ortam)
         if t == "mantik":
@@ -206,26 +215,30 @@ class Yorumlayici:
         raise BasitHata(f"Bilinmeyen ifade: {t}")
 
     def cagir(self, f, args):
-        if isinstance(f, Islev):
-            if len(args) != len(f.params):
-                raise BasitHata(f"'{f.ad}' işlevi {len(f.params)} değer bekliyor, {len(args)} verildi")
-            yeni = Ortam(f.ortam)
-            for p, a in zip(f.params, args):
-                yeni.tanimla(p, a)
-            eski = (self.dongu, self.islevde)
-            self.dongu, self.islevde = 0, True
-            try:
-                self.blok(f.govde, yeni)
-            except Dondur as d:
-                return d.deger
-            finally:
-                self.dongu, self.islevde = eski
-            return None
-        if callable(f):
-            try:
-                return f(*args)
-            except (BasitHata, RecursionError, BrokenPipeError):
-                raise
-            except Exception as e:
-                raise BasitHata(f"'{getattr(f, 'basit_ad', '?')}' işlevi bu değerlerle çağrılamadı ({e})")
-        raise BasitHata(f"{tur_adi(f)} değeri çağrılamaz")
+        tok = _AKTIF_YORUMLAYICI.set(self)
+        try:
+            if isinstance(f, Islev):
+                if len(args) != len(f.params):
+                    raise BasitHata(f"'{f.ad}' işlevi {len(f.params)} değer bekliyor, {len(args)} verildi", kod="BAS403")
+                yeni = Ortam(f.ortam)
+                for p, a in zip(f.params, args):
+                    yeni.tanimla(p, a)
+                eski = (self.dongu, self.islevde)
+                self.dongu, self.islevde = 0, True
+                try:
+                    self.blok(f.govde, yeni)
+                except Dondur as d:
+                    return d.deger
+                finally:
+                    self.dongu, self.islevde = eski
+                return None
+            if callable(f):
+                try:
+                    return f(*args)
+                except (BasitHata, RecursionError, BrokenPipeError):
+                    raise
+                except Exception as e:
+                    raise BasitHata(f"'{getattr(f, 'basit_ad', '?')}' işlevi bu değerlerle çağrılamadı ({e})")
+            raise BasitHata(f"{tur_adi(f)} değeri çağrılamaz", kod="BAS404")
+        finally:
+            _AKTIF_YORUMLAYICI.reset(tok)

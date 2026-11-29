@@ -104,6 +104,7 @@ Basit'i Python kurmayan bilgisayarlarda da çalıştırmak için tek dosyaya pak
 pip install pyinstaller
 python build/derle.py            # basit-win.exe / basit-macos / basit-linux üretir
 python build/derle.py --vsix     # ayrıca kurulabilir VS Code paketi üretir (Node.js gerekir)
+python build/derle.py --kurulum  # ayrıca Windows tek-tık kurulum (.exe) üretir (Inno Setup gerekir)
 ```
 
 Dosya `editor/vscode/bin/` klasörüne konur ve eklenti onu kullanır. Her işletim sistemi kendi dosyasını ister, bu yüzden derlemeyi hedef sistemde yapman gerekir.

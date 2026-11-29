@@ -1,26 +1,63 @@
 """Parser: token listesinden soyut sözdizim ağacı (AST) kurar."""
 
-import re
-
 from basit.hata import BasitHata
 from basit.lexer import lexer
+
+
+def _ifade_sonu_bul(s, bas, satir):
+    """'{' sonrası eşleşen '}' konumunu bulur; iç içe {...} ve tırnakları dikkate alır."""
+    derinlik = 1
+    i = bas
+    n = len(s)
+    tirnak = None
+    while i < n:
+        c = s[i]
+        if tirnak:
+            if c == "\\" and i + 1 < n:
+                i += 2
+                continue
+            if c == tirnak:
+                tirnak = None
+        else:
+            if c in ("'", '"'):
+                tirnak = c
+            elif c == "{":
+                derinlik += 1
+            elif c == "}":
+                derinlik -= 1
+                if derinlik == 0:
+                    return i
+        i += 1
+    raise BasitHata("Metin içindeki '{' kapatılmadı", satir, kod="BAS105")
+
 
 def metin_dugumu(s, satir):
     """'Merhaba {isim}' gibi metinleri parçalara ayırır."""
     if "{" not in s:
         return ("sabit", s.replace("\x01", "{"))
-    parcalar = re.split(r"\{([^{}]*)\}", s)
     dugumler = []
-    for k, p in enumerate(parcalar):
-        if k % 2 == 0:
-            if p:
-                dugumler.append(("sabit", p.replace("\x01", "{")))
-        else:
+    i = 0
+    n = len(s)
+    tampon = []
+    while i < n:
+        c = s[i]
+        if c == "{":
+            if tampon:
+                dugumler.append(("sabit", "".join(tampon).replace("\x01", "{")))
+                tampon.clear()
+            son = _ifade_sonu_bul(s, i + 1, satir)
+            p = s[i + 1:son]
             a = Ayristirici(lexer(p, satir))
             e = a.ifade()
             if a.bak().t not in ("SATIR", "SON"):
-                raise BasitHata(f"Metin içindeki {{{p}}} ifadesi geçersiz", satir)
+                raise BasitHata(f"Metin içindeki {{{p}}} ifadesi geçersiz", satir, kod="BAS103")
             dugumler.append(("metinyap", e))
+            i = son + 1
+        else:
+            tampon.append(c)
+            i += 1
+    if tampon:
+        dugumler.append(("sabit", "".join(tampon).replace("\x01", "{")))
     return ("birlestir", dugumler)
 
 
@@ -271,6 +308,9 @@ class Ayristirici:
         if self.op("-"):
             self.ilerle()
             return ("eksi", self.birli())
+        if self.op("+"):
+            self.ilerle()
+            return ("arti", self.birli())
         return self.us()
 
     def us(self):

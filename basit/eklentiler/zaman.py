@@ -1,7 +1,9 @@
 """Zaman eklentisi."""
 import time
 
+from basit.degerler import sayi_mi
 from basit.eklenti import Eklenti
+from basit.hata import BasitHata
 
 KAYIT = Eklenti("zaman", "Zaman, tarih ve bekleme işlevleri")
 
@@ -13,6 +15,8 @@ def _simdi():
 
 @KAYIT.islev("bekle", "Belirtilen saniye kadar bekler")
 def _bekle(saniye):
+    if not sayi_mi(saniye) or saniye < 0:
+        raise BasitHata("bekle() negatif olmayan bir sayı ister", kod="BAS404")
     time.sleep(saniye)
 
 

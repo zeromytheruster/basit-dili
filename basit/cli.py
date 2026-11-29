@@ -11,8 +11,10 @@ from basit.ayristirici import Ayristirici
 from basit.yorumlayici import Yorumlayici
 from basit.degerler import goster
 from basit.eklentiler import YERLESIK
+from basit.guncelle import guncelle, guncelleme_kontrol
 
 def dosya_calistir(yol):
+    guncelleme_kontrol()
     try:
         with open(yol, encoding="utf-8") as f:
             kaynak = f.read()
@@ -42,6 +44,7 @@ def dosya_calistir(yol):
 
 def repl():
     print(f"Basit {__version__} - etkileşimli mod. Çıkmak için: cik")
+    guncelleme_kontrol()
     y = Yorumlayici(kok=os.getcwd())
     while True:
         try:
@@ -87,6 +90,7 @@ YARDIM = f"""Basit {__version__} - Türkçe programlama dili
 
   python basit.py program.basit    programı çalıştırır
   python basit.py                  etkileşimli mod
+  python basit.py --guncelle       yeni sürüm varsa günceller
   python basit.py --surum          sürümü gösterir
 
 Yerleşik eklentiler: {', '.join(sorted(YERLESIK))}
@@ -122,7 +126,15 @@ def lint_calistir(kaynak):
 def main():
     args = sys.argv[1:]
     if len(args) == 2 and args[0] == "--lint":
-        kaynak = sys.stdin.read() if args[1] == "-" else open(args[1], encoding="utf-8").read()
+        if args[1] == "-":
+            kaynak = sys.stdin.read()
+        else:
+            try:
+                with open(args[1], encoding="utf-8") as f:
+                    kaynak = f.read()
+            except OSError as e:
+                print(f"Dosya açılamadı: {e}")
+                return 1
         return lint_calistir(kaynak)
     if args and args[0] in ("--yardim", "-h", "--help"):
         print(YARDIM)
@@ -130,6 +142,8 @@ def main():
     if args and args[0] in ("--surum", "-v", "--version"):
         print(f"Basit {__version__}")
         return 0
+    if args and args[0] in ("--guncelle", "--update"):
+        return guncelle()
     if not args:
         return buyuk_yiginda_calistir(repl)
     if len(args) == 1 and args[0].endswith(".basit"):

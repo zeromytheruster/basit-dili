@@ -6,7 +6,7 @@ altındadır. Yeni çekirdek işlevi eklemek çoğu zaman gerekmez: bir eklenti 
 import math
 
 from basit.degerler import anahtar_kontrol, goster, indeks_duzelt, sayi_mi, tur_adi
-from basit.eklenti import AKTIF, Eklenti
+from basit.eklenti import Eklenti, aktif_yorumlayici
 from basit.eklentiler import YERLESIK
 from basit.hata import BasitHata
 
@@ -75,13 +75,13 @@ def _firlat(mesaj):
 def _uzunluk(x):
     if isinstance(x, (str, list, dict)):
         return len(x)
-    raise BasitHata("uzunluk() metin, liste ve sözlüklerde çalışır")
+    raise BasitHata("uzunluk() metin, liste ve sözlüklerde çalışır", kod="BAS404")
 
 
 @KAYIT.islev("ekle", "Listenin sonuna bir eleman ekler")
 def _ekle(liste, x):
     if not isinstance(liste, list):
-        raise BasitHata("ekle() ilk değer olarak liste ister")
+        raise BasitHata("ekle() ilk değer olarak liste ister", kod="BAS404")
     liste.append(x)
 
 
@@ -90,11 +90,11 @@ def _sil(kap, anahtar):
     if isinstance(kap, dict):
         anahtar_kontrol(anahtar)
         if anahtar not in kap:
-            raise BasitHata(f"Sözlükte {goster(anahtar, True)} anahtarı yok")
+            raise BasitHata(f"Sözlükte {goster(anahtar, True)} anahtarı yok", kod="BAS301")
         return kap.pop(anahtar)
     if isinstance(kap, list):
         return kap.pop(indeks_duzelt(kap, anahtar))
-    raise BasitHata("sil() liste veya sözlük ister")
+    raise BasitHata("sil() liste veya sözlük ister", kod="BAS404")
 
 
 @KAYIT.islev("al", "Liste ya da sözlükten eleman alır. Bulunamazsa üçüncü değeri verir")
@@ -107,20 +107,20 @@ def _al(kap, anahtar, varsayilan=None):
             return kap[indeks_duzelt(kap, anahtar)]
         except BasitHata:
             return varsayilan
-    raise BasitHata("al() liste veya sözlük ister")
+    raise BasitHata("al() liste veya sözlük ister", kod="BAS404")
 
 
 @KAYIT.islev("anahtarlar", "Sözlüğün anahtarlarını liste olarak verir")
 def _anahtarlar(s):
     if not isinstance(s, dict):
-        raise BasitHata("anahtarlar() sözlük ister")
+        raise BasitHata("anahtarlar() sözlük ister", kod="BAS404")
     return list(s.keys())
 
 
 @KAYIT.islev("degerler", "Sözlüğün değerlerini liste olarak verir")
 def _degerler(s):
     if not isinstance(s, dict):
-        raise BasitHata("degerler() sözlük ister")
+        raise BasitHata("degerler() sözlük ister", kod="BAS404")
     return list(s.values())
 
 
@@ -145,48 +145,83 @@ def _aralik(a, b=None, adim=1):
     return list(range(a, b, adim))
 
 
+def _tam_sayi_mi(x):
+    return isinstance(x, int) and not isinstance(x, bool)
+
+
+def _metin_mi(x, ad):
+    if not isinstance(x, str):
+        raise BasitHata(f"{ad}() metin ister", kod="BAS404")
+
+
 @KAYIT.islev("sirala", "Listenin küçükten büyüğe sıralanmış kopyasını verir")
 def _sirala(liste):
-    return sorted(liste)
+    if not isinstance(liste, list):
+        raise BasitHata("sirala() liste ister", kod="BAS404")
+    try:
+        return sorted(liste)
+    except TypeError:
+        raise BasitHata("sirala() farklı türdeki elemanları sıralayamaz", kod="BAS401")
 
 
 @KAYIT.islev("ters", "Metin ya da listenin ters çevrilmiş kopyasını verir")
 def _ters(x):
+    if not isinstance(x, (str, list)):
+        raise BasitHata("ters() metin veya liste ister", kod="BAS404")
     return x[::-1]
 
 
 @KAYIT.islev("dilim", "Metin ya da listenin parçasını alır: dilim(x, baslangic, bitis)")
 def _dilim(x, bas, son=None):
+    if not isinstance(x, (str, list)):
+        raise BasitHata("dilim() metin veya liste ister", kod="BAS404")
+    if not _tam_sayi_mi(bas) or (son is not None and not _tam_sayi_mi(son)):
+        raise BasitHata("dilim() başlangıç ve bitiş için tam sayı ister", kod="BAS401")
     return x[bas:son]
 
 
 # ---- işlev alan işlevler ----
 @KAYIT.islev("donustur", "Listedeki her elemana işlevi uygular, sonuçların listesini verir")
 def _donustur(liste, f):
-    return [AKTIF[0].cagir(f, [x]) for x in liste]
+    if not isinstance(liste, list):
+        raise BasitHata("donustur() ilk değer olarak liste ister", kod="BAS404")
+    y = aktif_yorumlayici()
+    return [y.cagir(f, [x]) for x in liste]
 
 
 @KAYIT.islev("suz", "Listeden işlevin doğru döndürdüğü elemanları seçer")
 def _suz(liste, f):
-    return [x for x in liste if AKTIF[0].cagir(f, [x])]
+    if not isinstance(liste, list):
+        raise BasitHata("suz() ilk değer olarak liste ister", kod="BAS404")
+    y = aktif_yorumlayici()
+    return [x for x in liste if y.cagir(f, [x])]
 
 
 @KAYIT.islev("indirge", "Listeyi tek değere indirir: indirge(liste, islev, baslangic)")
 def _indirge(liste, f, ilk):
+    if not isinstance(liste, list):
+        raise BasitHata("indirge() ilk değer olarak liste ister", kod="BAS404")
+    y = aktif_yorumlayici()
     sonuc = ilk
     for x in liste:
-        sonuc = AKTIF[0].cagir(f, [sonuc, x])
+        sonuc = y.cagir(f, [sonuc, x])
     return sonuc
 
 
 # ---- sayılar ----
 @KAYIT.islev("mutlak", "Sayının mutlak değerini verir")
 def _mutlak(x):
+    if not sayi_mi(x):
+        raise BasitHata("mutlak() sayı ister", kod="BAS404")
     return abs(x)
 
 
 @KAYIT.islev("yuvarla", "Sayıyı n ondalık basamağa yuvarlar (varsayılan 0)")
 def _yuvarla(x, n=0):
+    if not sayi_mi(x):
+        raise BasitHata("yuvarla() sayı ister", kod="BAS404")
+    if not _tam_sayi_mi(n):
+        raise BasitHata("yuvarla() basamak sayısı olarak tam sayı ister", kod="BAS401")
     k = 10 ** n
     r = math.copysign(math.floor(abs(x) * k + 0.5) / k, x)
     return int(r) if n == 0 else r
@@ -212,10 +247,12 @@ def _enkucuk(*a):
 
 @KAYIT.islev("toplam", "Sayı listesinin toplamını verir")
 def _toplam(liste):
+    if not isinstance(liste, list):
+        raise BasitHata("toplam() sadece sayı listesiyle çalışır", kod="BAS404")
     t = 0
     for x in liste:
         if not sayi_mi(x):
-            raise BasitHata("toplam() sadece sayı listesiyle çalışır")
+            raise BasitHata("toplam() sadece sayı listesiyle çalışır", kod="BAS404")
         t += x
     return t
 
@@ -223,11 +260,15 @@ def _toplam(liste):
 # ---- metinler ----
 @KAYIT.islev("birlestir", "Listedeki değerleri verilen ayırıcıyla birleştirip metin yapar")
 def _birlestir(liste, ayirac=""):
+    if not isinstance(liste, list):
+        raise BasitHata("birlestir() ilk değer olarak liste ister", kod="BAS404")
     return goster(ayirac).join(goster(x) for x in liste)
 
 
 @KAYIT.islev("bol", "Metni ayırıcıya göre parçalara böler. Ayırıcı boşsa harflere böler")
 def _bol(metin, ayirac=" "):
+    _metin_mi(metin, "bol")
+    _metin_mi(ayirac, "bol")
     if ayirac == "":
         return list(metin)
     return metin.split(ayirac)
@@ -235,36 +276,48 @@ def _bol(metin, ayirac=" "):
 
 @KAYIT.islev("degistir", "Metinde bir parçayı başka bir parçayla değiştirir")
 def _degistir(metin, eski, yeni):
+    _metin_mi(metin, "degistir")
+    _metin_mi(eski, "degistir")
+    _metin_mi(yeni, "degistir")
     return metin.replace(eski, yeni)
 
 
 @KAYIT.islev("kirp", "Metnin başındaki ve sonundaki boşlukları siler")
 def _kirp(metin):
+    _metin_mi(metin, "kirp")
     return metin.strip()
 
 
 @KAYIT.islev("baslar_mi", "Metin verilen parçayla başlıyor mu?")
 def _baslar_mi(metin, on):
+    _metin_mi(metin, "baslar_mi")
+    _metin_mi(on, "baslar_mi")
     return metin.startswith(on)
 
 
 @KAYIT.islev("biter_mi", "Metin verilen parçayla bitiyor mu?")
 def _biter_mi(metin, son):
+    _metin_mi(metin, "biter_mi")
+    _metin_mi(son, "biter_mi")
     return metin.endswith(son)
 
 
 @KAYIT.islev("bul", "Metinde parçanın konumunu verir, bulunamazsa -1")
 def _bul(metin, alt):
+    _metin_mi(metin, "bul")
+    _metin_mi(alt, "bul")
     return metin.find(alt)
 
 
 @KAYIT.islev("buyuk_harf", "Metni büyük harfe çevirir (Türkçe i/ı kuralına uyar)")
 def _buyuk(s):
+    _metin_mi(s, "buyuk_harf")
     return s.replace("i", "İ").replace("ı", "I").upper()
 
 
 @KAYIT.islev("kucuk_harf", "Metni küçük harfe çevirir (Türkçe I/İ kuralına uyar)")
 def _kucuk(s):
+    _metin_mi(s, "kucuk_harf")
     return s.replace("I", "ı").replace("İ", "i").lower()
 
 
