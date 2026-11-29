@@ -2,7 +2,8 @@
 
 from basit.hata import BasitHata
 from basit.degerler import Islev, anahtar_kontrol, goster, ikili_islem, indeks_duzelt, sayi_mi, tur_adi
-from basit.kutuphane import CEKIRDEK, MODULLER, YORUM
+from basit.cekirdek import KAYIT as CEKIRDEK_KAYIT
+from basit.eklenti import AKTIF, eklenti_bul
 
 class Dur(Exception):
     pass
@@ -44,13 +45,14 @@ class Ortam:
 
 
 class Yorumlayici:
-    def __init__(self):
+    def __init__(self, kok=None):
+        self.kok = kok  # proje klasörü: eklentiler/ burada aranır
         self.genel = Ortam()
-        for ad, f in CEKIRDEK.items():
+        for ad, f in CEKIRDEK_KAYIT.islevler.items():
             self.genel.tanimla(ad, f)
         self.dongu = 0
         self.islevde = False
-        YORUM[0] = self
+        AKTIF[0] = self
 
     def calistir(self, program):
         self.blok(program, self.genel)
@@ -152,9 +154,7 @@ class Yorumlayici:
                 raise BasitHata("'devam' sadece döngü içinde kullanılabilir")
             raise Devam()
         elif t == "eklenti":
-            if s[2] not in MODULLER:
-                raise BasitHata(f"'{s[2]}' adlı eklenti yok (mevcut: {', '.join(MODULLER)})")
-            for ad, v in MODULLER[s[2]].items():
+            for ad, v in eklenti_bul(s[2], self.kok).tumu().items():
                 ortam.tanimla(ad, v)
         else:
             raise BasitHata(f"Bilinmeyen deyim: {t}")

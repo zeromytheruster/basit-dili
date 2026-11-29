@@ -1,5 +1,6 @@
 """Komut satırı: dosya çalıştırma, etkileşimli mod ve --lint."""
 
+import os
 import sys
 import threading
 
@@ -9,7 +10,7 @@ from basit.lexer import lexer
 from basit.ayristirici import Ayristirici
 from basit.yorumlayici import Yorumlayici
 from basit.degerler import goster
-from basit.kutuphane import MODULLER
+from basit.eklentiler import YERLESIK
 
 def dosya_calistir(yol):
     try:
@@ -21,7 +22,7 @@ def dosya_calistir(yol):
     satirlar = kaynak.split("\n")
     try:
         program = Ayristirici(lexer(kaynak)).program()
-        Yorumlayici().calistir(program)
+        Yorumlayici(kok=os.path.dirname(os.path.abspath(yol))).calistir(program)
         return 0
     except BasitHata as e:
         print(f"\nHata (satır {e.satir}, {e.kod}): {e.mesaj}")
@@ -41,7 +42,7 @@ def dosya_calistir(yol):
 
 def repl():
     print(f"Basit {__version__} - etkileşimli mod. Çıkmak için: cik")
-    y = Yorumlayici()
+    y = Yorumlayici(kok=os.getcwd())
     while True:
         try:
             kod = input("basit> ")
@@ -88,7 +89,7 @@ YARDIM = f"""Basit {__version__} - Türkçe programlama dili
   python basit.py                  etkileşimli mod
   python basit.py --surum          sürümü gösterir
 
-Eklentiler: {', '.join(MODULLER)}
+Yerleşik eklentiler: {', '.join(sorted(YERLESIK))}
 """
 
 

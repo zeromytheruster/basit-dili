@@ -1,0 +1,8 @@
+# Proje eklentisi kullanımı.
+# Bu dosyanın yanındaki eklentiler/selamlama.py yüklenir.
+eklenti selamlama
+
+ad = sor('Adın ne? ')
+yaz(selamla(ad))
+yaz('Adın {kac_harf(ad)} harfli.')
+yaz(tatli_kelime)

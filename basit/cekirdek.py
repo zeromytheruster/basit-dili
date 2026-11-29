@@ -1,37 +1,30 @@
-"""Yerleşik işlevler ve eklentiler (matematik, rastgele, dosya, zaman)."""
+"""Çekirdek: her programda eklenti yüklemeden hazır bulunan işlevler.
 
+Eklenti gerektiren işlevler (matematik, rastgele, dosya, zaman) basit/eklentiler/
+altındadır. Yeni çekirdek işlevi eklemek çoğu zaman gerekmez: bir eklenti yaz.
+"""
 import math
-import os
-import random
-import time
 
-from basit.hata import BasitHata
 from basit.degerler import anahtar_kontrol, goster, indeks_duzelt, sayi_mi, tur_adi
+from basit.eklenti import AKTIF, Eklenti
+from basit.eklentiler import YERLESIK
+from basit.hata import BasitHata
 
-CEKIRDEK, MATEMATIK, RASTGELE, DOSYA, ZAMAN = {}, {}, {}, {}, {}
-YORUM = [None]  # aktif yorumlayıcı (işlev alan yerleşikler için)
-
-
-def ic(ad, sozluk=CEKIRDEK):
-    def d(f):
-        f.basit_ad = ad
-        sozluk[ad] = f
-        return f
-    return d
+KAYIT = Eklenti("cekirdek", "Her programda hazır işlevler")
 
 
 # ---- giriş / çıkış ----
-@ic("yaz")
+@KAYIT.islev("yaz", "Değerleri boşlukla ayırıp ekrana yazar, sonunda satır sonu koyar")
 def _yaz(*a):
     print(" ".join(goster(x) for x in a))
 
 
-@ic("yaz_bitisik")
+@KAYIT.islev("yaz_bitisik", "Değerleri ekrana yazar, sonunda satır sonu koymaz")
 def _yaz_bitisik(*a):
     print(" ".join(goster(x) for x in a), end="", flush=True)
 
 
-@ic("sor")
+@KAYIT.islev("sor", "Ekrana soru yazar ve kullanıcının girdiğini metin olarak verir")
 def _sor(soru=""):
     try:
         return input(goster(soru))
@@ -40,7 +33,7 @@ def _sor(soru=""):
 
 
 # ---- dönüşümler ----
-@ic("sayi")
+@KAYIT.islev("sayi", "Metni ya da değeri sayıya çevirir. Virgüllü yazımı da kabul eder (4,5)")
 def _sayi(x):
     if sayi_mi(x):
         return x
@@ -57,42 +50,42 @@ def _sayi(x):
     raise BasitHata(f"{goster(x, True)} sayıya çevrilemedi")
 
 
-@ic("tamsayi")
+@KAYIT.islev("tamsayi", "Değeri tam sayıya çevirir, ondalık kısmı atar")
 def _tamsayi(x):
     return int(_sayi(x))
 
 
-@ic("metin")
+@KAYIT.islev("metin", "Değeri metne çevirir")
 def _metin(x):
     return goster(x)
 
 
-@ic("tur")
+@KAYIT.islev("tur", "Değerin türünü verir: sayi, metin, mantik, liste, sozluk, bos, islev")
 def _tur(x):
     return tur_adi(x)
 
 
-@ic("firlat")
+@KAYIT.islev("firlat", "Verilen mesajla bir hata üretir. dene/yakala ile yakalanabilir")
 def _firlat(mesaj):
     raise BasitHata(goster(mesaj))
 
 
 # ---- liste / sözlük / metin ortak ----
-@ic("uzunluk")
+@KAYIT.islev("uzunluk", "Metin, liste ya da sözlüğün eleman sayısını verir")
 def _uzunluk(x):
     if isinstance(x, (str, list, dict)):
         return len(x)
     raise BasitHata("uzunluk() metin, liste ve sözlüklerde çalışır")
 
 
-@ic("ekle")
+@KAYIT.islev("ekle", "Listenin sonuna bir eleman ekler")
 def _ekle(liste, x):
     if not isinstance(liste, list):
         raise BasitHata("ekle() ilk değer olarak liste ister")
     liste.append(x)
 
 
-@ic("sil")
+@KAYIT.islev("sil", "Listeden sıradaki elemanı ya da sözlükten anahtarı siler, silineni verir")
 def _sil(kap, anahtar):
     if isinstance(kap, dict):
         anahtar_kontrol(anahtar)
@@ -104,7 +97,7 @@ def _sil(kap, anahtar):
     raise BasitHata("sil() liste veya sözlük ister")
 
 
-@ic("al")
+@KAYIT.islev("al", "Liste ya da sözlükten eleman alır. Bulunamazsa üçüncü değeri verir")
 def _al(kap, anahtar, varsayilan=None):
     if isinstance(kap, dict):
         anahtar_kontrol(anahtar)
@@ -117,21 +110,21 @@ def _al(kap, anahtar, varsayilan=None):
     raise BasitHata("al() liste veya sözlük ister")
 
 
-@ic("anahtarlar")
+@KAYIT.islev("anahtarlar", "Sözlüğün anahtarlarını liste olarak verir")
 def _anahtarlar(s):
     if not isinstance(s, dict):
         raise BasitHata("anahtarlar() sözlük ister")
     return list(s.keys())
 
 
-@ic("degerler")
+@KAYIT.islev("degerler", "Sözlüğün değerlerini liste olarak verir")
 def _degerler(s):
     if not isinstance(s, dict):
         raise BasitHata("degerler() sözlük ister")
     return list(s.values())
 
 
-@ic("icerir")
+@KAYIT.islev("icerir", "Metin, liste ya da sözlükte bir değerin olup olmadığını söyler")
 def _icerir(kap, x):
     if isinstance(kap, str) and not isinstance(x, str):
         raise BasitHata("Metnin içinde sadece metin aranabilir")
@@ -140,7 +133,7 @@ def _icerir(kap, x):
     return x in kap
 
 
-@ic("aralik")
+@KAYIT.islev("aralik", "Sayı dizisi üretir: aralik(n), aralik(a, b), aralik(a, b, adim)")
 def _aralik(a, b=None, adim=1):
     if b is None:
         a, b = 0, a
@@ -152,47 +145,47 @@ def _aralik(a, b=None, adim=1):
     return list(range(a, b, adim))
 
 
-@ic("sirala")
+@KAYIT.islev("sirala", "Listenin küçükten büyüğe sıralanmış kopyasını verir")
 def _sirala(liste):
     return sorted(liste)
 
 
-@ic("ters")
+@KAYIT.islev("ters", "Metin ya da listenin ters çevrilmiş kopyasını verir")
 def _ters(x):
     return x[::-1]
 
 
-@ic("dilim")
+@KAYIT.islev("dilim", "Metin ya da listenin parçasını alır: dilim(x, baslangic, bitis)")
 def _dilim(x, bas, son=None):
     return x[bas:son]
 
 
 # ---- işlev alan işlevler ----
-@ic("donustur")
+@KAYIT.islev("donustur", "Listedeki her elemana işlevi uygular, sonuçların listesini verir")
 def _donustur(liste, f):
-    return [YORUM[0].cagir(f, [x]) for x in liste]
+    return [AKTIF[0].cagir(f, [x]) for x in liste]
 
 
-@ic("suz")
+@KAYIT.islev("suz", "Listeden işlevin doğru döndürdüğü elemanları seçer")
 def _suz(liste, f):
-    return [x for x in liste if YORUM[0].cagir(f, [x])]
+    return [x for x in liste if AKTIF[0].cagir(f, [x])]
 
 
-@ic("indirge")
+@KAYIT.islev("indirge", "Listeyi tek değere indirir: indirge(liste, islev, baslangic)")
 def _indirge(liste, f, ilk):
     sonuc = ilk
     for x in liste:
-        sonuc = YORUM[0].cagir(f, [sonuc, x])
+        sonuc = AKTIF[0].cagir(f, [sonuc, x])
     return sonuc
 
 
 # ---- sayılar ----
-@ic("mutlak")
+@KAYIT.islev("mutlak", "Sayının mutlak değerini verir")
 def _mutlak(x):
     return abs(x)
 
 
-@ic("yuvarla")
+@KAYIT.islev("yuvarla", "Sayıyı n ondalık basamağa yuvarlar (varsayılan 0)")
 def _yuvarla(x, n=0):
     k = 10 ** n
     r = math.copysign(math.floor(abs(x) * k + 0.5) / k, x)
@@ -207,17 +200,17 @@ def _liste_ya_da_arg(a):
     return a
 
 
-@ic("enbuyuk")
+@KAYIT.islev("enbuyuk", "Verilen değerlerin ya da listenin en büyüğünü verir")
 def _enbuyuk(*a):
     return max(_liste_ya_da_arg(a))
 
 
-@ic("enkucuk")
+@KAYIT.islev("enkucuk", "Verilen değerlerin ya da listenin en küçüğünü verir")
 def _enkucuk(*a):
     return min(_liste_ya_da_arg(a))
 
 
-@ic("toplam")
+@KAYIT.islev("toplam", "Sayı listesinin toplamını verir")
 def _toplam(liste):
     t = 0
     for x in liste:
@@ -228,175 +221,67 @@ def _toplam(liste):
 
 
 # ---- metinler ----
-@ic("birlestir")
+@KAYIT.islev("birlestir", "Listedeki değerleri verilen ayırıcıyla birleştirip metin yapar")
 def _birlestir(liste, ayirac=""):
     return goster(ayirac).join(goster(x) for x in liste)
 
 
-@ic("bol")
+@KAYIT.islev("bol", "Metni ayırıcıya göre parçalara böler. Ayırıcı boşsa harflere böler")
 def _bol(metin, ayirac=" "):
     if ayirac == "":
         return list(metin)
     return metin.split(ayirac)
 
 
-@ic("degistir")
+@KAYIT.islev("degistir", "Metinde bir parçayı başka bir parçayla değiştirir")
 def _degistir(metin, eski, yeni):
     return metin.replace(eski, yeni)
 
 
-@ic("kirp")
+@KAYIT.islev("kirp", "Metnin başındaki ve sonundaki boşlukları siler")
 def _kirp(metin):
     return metin.strip()
 
 
-@ic("baslar_mi")
+@KAYIT.islev("baslar_mi", "Metin verilen parçayla başlıyor mu?")
 def _baslar_mi(metin, on):
     return metin.startswith(on)
 
 
-@ic("biter_mi")
+@KAYIT.islev("biter_mi", "Metin verilen parçayla bitiyor mu?")
 def _biter_mi(metin, son):
     return metin.endswith(son)
 
 
-@ic("bul")
+@KAYIT.islev("bul", "Metinde parçanın konumunu verir, bulunamazsa -1")
 def _bul(metin, alt):
     return metin.find(alt)
 
 
-@ic("buyuk_harf")
+@KAYIT.islev("buyuk_harf", "Metni büyük harfe çevirir (Türkçe i/ı kuralına uyar)")
 def _buyuk(s):
     return s.replace("i", "İ").replace("ı", "I").upper()
 
 
-@ic("kucuk_harf")
+@KAYIT.islev("kucuk_harf", "Metni küçük harfe çevirir (Türkçe I/İ kuralına uyar)")
 def _kucuk(s):
     return s.replace("I", "ı").replace("İ", "i").lower()
 
 
-# ---- eklenti matematik ----
-MATEMATIK["pi"] = math.pi
-MATEMATIK["e"] = math.e
-
-
-@ic("karekok", MATEMATIK)
-def _karekok(x):
-    if x < 0:
-        raise BasitHata("Negatif sayının karekökü alınamaz")
-    return math.sqrt(x)
-
-
-ic("sin", MATEMATIK)(lambda x: math.sin(x))
-ic("cos", MATEMATIK)(lambda x: math.cos(x))
-ic("tan", MATEMATIK)(lambda x: math.tan(x))
-
-
-@ic("log", MATEMATIK)
-def _log(x, taban=None):
-    if x <= 0:
-        raise BasitHata("log() sadece pozitif sayılarla çalışır")
-    return math.log(x) if taban is None else math.log(x, taban)
-
-
-@ic("taban", MATEMATIK)
-def _taban(x):
-    return math.floor(x)
-
-
-@ic("tavan", MATEMATIK)
-def _tavan(x):
-    return math.ceil(x)
-
-
-@ic("faktoriyel", MATEMATIK)
-def _faktoriyel(n):
-    if not isinstance(n, int) or n < 0:
-        raise BasitHata("faktoriyel() negatif olmayan tam sayı ister")
-    return math.factorial(n)
-
-
-# ---- eklenti rastgele ----
-@ic("rastgele", RASTGELE)
-def _rastgele(a, b):
-    return random.randint(a, b)
-
-
-@ic("sec", RASTGELE)
-def _sec(liste):
-    if not liste:
-        raise BasitHata("sec() boş listeden seçemez")
-    return random.choice(liste)
-
-
-@ic("karistir", RASTGELE)
-def _karistir(liste):
-    k = list(liste)
-    random.shuffle(k)
-    return k
-
-
-# ---- eklenti dosya ----
-@ic("dosya_oku", DOSYA)
-def _dosya_oku(yol):
-    try:
-        with open(yol, encoding="utf-8") as f:
-            return f.read()
-    except OSError:
-        raise BasitHata(f"Dosya okunamadı: {goster(yol)}")
-
-
-@ic("dosya_yaz", DOSYA)
-def _dosya_yaz(yol, metin):
-    try:
-        with open(yol, "w", encoding="utf-8") as f:
-            f.write(goster(metin))
-    except OSError:
-        raise BasitHata(f"Dosyaya yazılamadı: {goster(yol)}")
-
-
-@ic("dosya_ekle", DOSYA)
-def _dosya_ekle(yol, metin):
-    try:
-        with open(yol, "a", encoding="utf-8") as f:
-            f.write(goster(metin))
-    except OSError:
-        raise BasitHata(f"Dosyaya yazılamadı: {goster(yol)}")
-
-
-@ic("dosya_var_mi", DOSYA)
-def _dosya_var_mi(yol):
-    return os.path.exists(yol)
-
-
-@ic("dosya_sil", DOSYA)
-def _dosya_sil(yol):
-    try:
-        os.remove(yol)
-    except OSError:
-        raise BasitHata(f"Dosya silinemedi: {goster(yol)}")
-
-
-# ---- eklenti zaman ----
-@ic("simdi", ZAMAN)
-def _simdi():
-    return time.time()
-
-
-@ic("bekle", ZAMAN)
-def _bekle(saniye):
-    time.sleep(saniye)
-
-
-@ic("tarih", ZAMAN)
-def _tarih():
-    return time.strftime("%d.%m.%Y")
-
-
-@ic("saat", ZAMAN)
-def _saat():
-    return time.strftime("%H:%M:%S")
-
-
-MODULLER = {"matematik": MATEMATIK, "rastgele": RASTGELE,
-            "dosya": DOSYA, "zaman": ZAMAN}
+# ---- yardım ----
+@KAYIT.islev("yardim", "Bir işlevin ya da eklentinin ne yaptığını gösterir. Adsız çağrılırsa listeyi verir")
+def _yardim(ad=None):
+    if ad is None:
+        print("Çekirdek işlevler: " + ", ".join(sorted(KAYIT.islevler)))
+        print("Eklentiler: " + ", ".join(sorted(YERLESIK)) + "   (yardim('eklenti_adi') ile ayrıntı)")
+        return
+    if ad in YERLESIK:
+        k = YERLESIK[ad]
+        print(f"{ad}: {k.aciklama}")
+        for isim in sorted(k.belgeler):
+            print(f"  {isim} - {k.belgeler[isim]}")
+        return
+    if ad in KAYIT.belgeler:
+        print(f"{ad} - {KAYIT.belgeler[ad]}")
+        return
+    print(f"'{ad}' adında bir işlev ya da eklenti yok. Liste için yardim() yaz.")

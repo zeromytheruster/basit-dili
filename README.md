@@ -62,7 +62,7 @@ Mantık işleçleri `ve`, `veya`, `degil`; sabitler `dogru`, `yanlis`, `bos`. T�
 | `dosya` | `dosya_oku`, `dosya_yaz`, `dosya_ekle`, `dosya_var_mi`, `dosya_sil` |
 | `zaman` | `simdi`, `bekle`, `tarih`, `saat` |
 
-Yerleşik işlevlerin tamamı için `basit/kutuphane.py` dosyasına bakın.
+Her işlevin ne yaptığını `yardim('ad')` ile öğrenebilirsin. `yardim()` yazarsan tüm listeyi görürsün.
 
 ## Hata kodları
 
@@ -116,13 +116,16 @@ basit/
 │   ├── lexer.py          kaynak kodu token'lara ayırır
 │   ├── ayristirici.py    token'lardan sözdizim ağacı (AST) kurar
 │   ├── degerler.py       değer türleri, gösterim ve işleçler
-│   ├── kutuphane.py      yerleşik işlevler ve eklentiler
+│   ├── cekirdek.py       her programda hazır işlevler
+│   ├── eklenti.py        eklenti sistemi (Eklenti sınıfı, yükleyici)
+│   ├── eklentiler/       yerleşik eklentiler: matematik, rastgele, dosya, zaman
 │   ├── yorumlayici.py    AST'yi çalıştırır
 │   └── cli.py            dosya çalıştırma, etkileşimli mod, --lint
-├── ornekler/             hazır programlar (01'den 09'a)
+├── ornekler/             hazır programlar (01'den 09'a, eklenti_ornegi/)
 ├── taslak/               kendi programın için boş şablon
 ├── testler/              otomatik testler
-└── editor/vscode/        VS Code eklentisi
+├── editor/vscode/        VS Code eklentisi
+└── CONTRIBUTING.md       eklenti yazma ve katkı kılavuzu
 ```
 
 Dil mimarisi kısaca: kaynak kod **lexer** ile token'lara, **ayristirici** ile ağaca (AST) dönüşür ve **yorumlayici** ağacı çalıştırır. `eval` kullanılmaz.
@@ -135,9 +138,9 @@ python -m unittest discover -s testler -v
 
 Testler dilin temel işlemlerini, hata kodlarını, `--lint` çıktısını ve tüm örnek dosyaların sözdizimini denetler.
 
-## Katkı
+## Katkı ve eklentiler
 
-Hata bildirmek ya da öneride bulunmak için bir issue açabilirsin. Değişiklik göndermeden önce testlerin geçtiğinden emin ol.
+Kendi eklentini yazmak ve katkıda bulunmak için [CONTRIBUTING.md](CONTRIBUTING.md) dosyasına bak. Proje klasöründeki `eklentiler/` dizinine koyduğun bir eklenti, çekirdeğe dokunmadan `eklenti ad` ile kullanılabilir.
 
 ## Lisans
 
