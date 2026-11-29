@@ -88,9 +88,23 @@ Her hata bir kod ile birlikte verilir, örneğin `Hata (satır 2, BAS301): İnde
 
 ## Editör desteği (VS Code)
 
-`editor/vscode/` klasörü, `.basit` dosyaları için renklendirme, kırmızı hata işaretleri ve kod parçacıkları sağlayan bir VS Code eklentisi içerir. Kurulum için [editor/vscode/README.md](editor/vscode/README.md) dosyasına bakın.
+`editor/vscode/` klasörü, `.basit` dosyaları için renklendirme, kırmızı hata işaretleri, kod parçacıkları ve `Ctrl+F5` ile çalıştırma sağlayan bir VS Code eklentisi içerir. Kurulum için [editor/vscode/README.md](editor/vscode/README.md) dosyasına bakın.
 
-Hata denetimi, `basit.py --lint -` komutunu kullanır. Bu komut yalnızca sözdizimi hatalarını bulur, çalışma zamanı hataları için programı çalıştırmak gerekir.
+Eklenti, Python kurulu olmasa da çalışacak şekilde tasarlandı: programın kendisi tek bir çalıştırılabilir dosyaya paketlenebilir (aşağıya bak).
+
+## Python'sız çalıştırılabilir dosya
+
+Basit'i Python kurmayan bilgisayarlarda da çalıştırmak için tek dosyaya paketleyebilirsin:
+
+```
+pip install pyinstaller
+python build/derle.py            # basit-win.exe / basit-macos / basit-linux üretir
+python build/derle.py --vsix     # ayrıca kurulabilir VS Code paketi üretir (Node.js gerekir)
+```
+
+Dosya `editor/vscode/bin/` klasörüne konur ve eklenti onu kullanır. Her işletim sistemi kendi dosyasını ister, bu yüzden derlemeyi hedef sistemde yapman gerekir.
+
+Hata denetimi `--lint` modunu kullanır. Bu mod yalnızca sözdizimi hatalarını bulur, çalışma zamanı hataları için programı çalıştırmak gerekir.
 
 ## Projenin yapısı
 

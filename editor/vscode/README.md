@@ -2,26 +2,39 @@
 
 `.basit` dosyaları için:
 
-- **Renklendirme**: anahtar kelimeler, metinler, `{değişken}` ara değerleri, sayılar, işlev adları, yerleşik işlevler ve eklentiler ayrı renklerle gösterilir.
+- **Renklendirme**: anahtar kelimeler, metinler, `{değişken}` ara değerleri, sayılar, işlev adları, yerleşik işlevler ve eklentiler ayrı renklerde.
 - **Hata işaretleme**: sözdizimi hataları kırmızı dalgalı çizgiyle gösterilir. Üzerine gelince hata kodu ve açıklama görünür (ör. `BAS101`).
+- **Çalıştırma**: `Ctrl+F5` (Mac'te `Cmd+F5`) ya da editör başındaki ▶ düğmesi programı terminalde çalıştırır. Kaydedilmemiş dosya önce kaydedilir.
 - **Kod parçacıkları**: `eger`, `iken`, `her`, `islev`, `dene` yazıp Tab'a basarak blok iskeleti eklenir.
 
-## Kurulum (Windows)
+## Kurulum
 
-1. Bu klasörü VS Code eklentileri klasörüne kopyala:
-   `%USERPROFILE%\.vscode\extensions\basit-dili-0.1.0`
-2. VS Code'u tamamen kapatıp yeniden aç.
-3. Bir `.basit` dosyası aç. Renkler görünmeli.
+### Hazır paket ile (önerilen)
+1. `basit-dili-vscode-*.vsix` dosyasını indir.
+2. VS Code'da `Ctrl+Shift+X`, sağ üstteki `...` menüsü, **Install from VSIX...**, dosyayı seç.
+3. VS Code'u yeniden yükle (`Ctrl+Shift+P`, **Developer: Reload Window**).
 
-Alternatif: VS Code'da `editor/vscode` klasörünü aç ve `F5`'e bas. Yeni bir pencere açılır ve uzantı orada çalışır.
+### Depodan kendin derleyerek
+Proje klasöründe `python build/derle.py --vsix` çalıştır. Sonunda `build/basit-dili.vsix` oluşur.
+
+### Geliştirme modunda
+Bu klasörü VS Code'da aç ve `F5`'e bas. Yeni bir pencere açılır ve eklenti orada çalışır.
+
+## Çalıştırılabilir dosyayı nasıl bulur?
+
+Sırayla bakar:
+
+1. `basit.calistiriciYolu` ayarında gösterilen dosya.
+2. Eklentinin içindeki `bin/` klasörü (`basit-win.exe`, `basit-macos` ya da `basit-linux`). Python gerekmez.
+3. `.basit` dosyasının yakınındaki (ya da üst klasörlerdeki) `basit.py`. Bu durumda Python gerekir ve `basit.python` ayarındaki komut kullanılır.
 
 ## Ayarlar
 
-- `basit.python`: Python komutu. Varsayılan `python`. Çalışmazsa `py` ya da `python3` dene.
-- `basit.basitPy`: `basit.py` dosyasının tam yolu. Boş bırakırsan uzantı `.basit` dosyasının yakınında ve üst klasörlerde arar. Depo içinde kullanıyorsan ayara gerek yok.
+- `basit.calistiriciYolu`: Çalıştırılabilir dosyanın tam yolu. Boş bırakırsan yukarıdaki sıra kullanılır.
+- `basit.python`: `basit.py` ile çalışırken kullanılacak Python komutu. Varsayılan `python`.
 
 ## Sınırlar
 
-- Hata denetimi çalıştırmadan yapılır, yani yalnızca **sözdizimi** hatalarını yakalar: eksik `bitti`, kapanmayan tırnak, tanınmayan karakter, yanlış yerdeki ifade.
+- Hata denetimi çalıştırmadan yapılır, yalnızca **sözdizimi** hatalarını yakalar: eksik `bitti`, kapanmayan tırnak, tanınmayan karakter, yanlış yerdeki ifade.
 - `yaz(bilinmeyen)` gibi **tanımsız değişken** ya da `[1][5]` gibi **çalışma zamanı** hataları programı çalıştırana kadar görünmez.
 - Denetim, parser ilk hatada durur; dosyada birden fazla sözdizimi hatası varsa her seferinde biri gösterilir.

@@ -1,20 +1,32 @@
 {
   "name": "basit-dili",
   "displayName": "Basit Dili",
-  "description": "Basit (Türkçe programlama dili) için renklendirme, hata gösterimi ve kod parçacıkları",
+  "description": "Basit (Türkçe programlama dili): renklendirme, hata işaretleme, Ctrl+F5 ile çalıştırma",
   "version": "0.1.0",
   "publisher": "basit",
   "license": "MIT",
-  "engines": { "vscode": "^1.80.0" },
-  "categories": ["Programming Languages", "Linters"],
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters"
+  ],
   "main": "./extension.js",
-  "activationEvents": ["onLanguage:basit"],
+  "activationEvents": [
+    "onLanguage:basit"
+  ],
   "contributes": {
     "languages": [
       {
         "id": "basit",
-        "aliases": ["Basit", "basit"],
-        "extensions": [".basit"],
+        "aliases": [
+          "Basit",
+          "basit"
+        ],
+        "extensions": [
+          ".basit"
+        ],
         "configuration": "./language-configuration.json"
       }
     ],
@@ -26,7 +38,10 @@
       }
     ],
     "snippets": [
-      { "language": "basit", "path": "./snippets/basit.json" }
+      {
+        "language": "basit",
+        "path": "./snippets/basit.json"
+      }
     ],
     "configuration": {
       "title": "Basit",
@@ -34,14 +49,38 @@
         "basit.python": {
           "type": "string",
           "default": "python",
-          "description": "Basit'i çalıştıracak Python komutu (ör. python, py, python3)."
+          "description": "basit.py ile çalışmak için kullanılacak Python komutu. Yalnızca paketli çalıştırılabilir dosya yoksa kullanılır."
         },
-        "basit.basitPy": {
+        "basit.calistiriciYolu": {
           "type": "string",
           "default": "",
-          "description": "basit.py dosyasının tam yolu. Boş bırakılırsa .basit dosyasının yakınında aranır."
+          "description": "Basit çalıştırılabilir dosyasının tam yolu (basit-win.exe gibi). Boş bırakılırsa eklentinin bin/ klasörüne, sonra basit.py'ye bakılır."
         }
       }
+    },
+    "commands": [
+      {
+        "command": "basit.calistir",
+        "title": "Basit: Programı çalıştır",
+        "icon": "$(play)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "basit.calistir",
+        "key": "ctrl+f5",
+        "mac": "cmd+f5",
+        "when": "editorLangId == basit"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "basit.calistir",
+          "when": "editorLangId == basit",
+          "group": "navigation"
+        }
+      ]
     }
   }
 }
