@@ -54,6 +54,9 @@ def repl():
             return 0
         if kod.strip() in ("cik", "çık"):
             return 0
+        if kod.strip() in ("guncelle", "güncelle", "basit --guncelle"):
+            guncelle()
+            continue
         if not kod.strip():
             continue
         program = None

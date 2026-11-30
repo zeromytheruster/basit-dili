@@ -226,6 +226,18 @@ class Yorumlayici:
             return sol or bool(self.hesapla(n[3], ortam))
         if t == "ikili":
             return ikili_islem(n[1], self.hesapla(n[2], ortam), self.hesapla(n[3], ortam))
+        if t == "dilim":
+            nesne = self.hesapla(n[1], ortam)
+            if not isinstance(nesne, (list, str)):
+                raise BasitHata(f"{tur_adi(nesne)} değeri dilimlenemez", kod="BAS404")
+            bas = None if n[2] is None else self.hesapla(n[2], ortam)
+            son = None if n[3] is None else self.hesapla(n[3], ortam)
+            for sinir in (bas, son):
+                if sinir is not None and (not isinstance(sinir, int) or isinstance(sinir, bool)):
+                    raise BasitHata("Dilimleme sınırları tam sayı olmalı", kod="BAS401")
+            return nesne[bas:son]
+        if t == "islev_ifade":
+            return Islev("<isimsiz>", n[2], n[3], ortam)
         if t == "indeks":
             nesne = self.hesapla(n[1], ortam)
             idx = self.hesapla(n[2], ortam)
@@ -247,11 +259,15 @@ class Yorumlayici:
         tok = _AKTIF_YORUMLAYICI.set(self)
         try:
             if isinstance(f, Islev):
-                if len(args) != len(f.params):
-                    raise BasitHata(f"'{f.ad}' işlevi {len(f.params)} değer bekliyor, {len(args)} verildi", kod="BAS403")
+                en_az = sum(1 for _, v in f.params if v is None)
+                en_cok = len(f.params)
+                if not (en_az <= len(args) <= en_cok):
+                    beklenen = f"{en_az}" if en_az == en_cok else f"{en_az}-{en_cok}"
+                    raise BasitHata(f"'{f.ad}' işlevi {beklenen} değer bekliyor, {len(args)} verildi", kod="BAS403")
                 yeni = Ortam(f.ortam)
-                for p, a in zip(f.params, args):
-                    yeni.tanimla(p, a)
+                for idx, (p_ad, v_ast) in enumerate(f.params):
+                    deger = args[idx] if idx < len(args) else self.hesapla(v_ast, f.ortam)
+                    yeni.tanimla(p_ad, deger)
                 eski = (self.dongu, self.islevde)
                 self.dongu, self.islevde = 0, True
                 try:

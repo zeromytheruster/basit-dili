@@ -193,17 +193,7 @@ class Ayristirici:
                 if ad.t != "AD":
                     raise BasitHata("'islev' den sonra işlev adı gelmeli", sat)
                 self.bekle_op("(")
-                params = []
-                if not self.op(")"):
-                    while True:
-                        p = self.ilerle()
-                        if p.t != "AD":
-                            raise BasitHata("Parametre adı bekleniyordu", p.satir)
-                        params.append(p.v)
-                        if self.op(","):
-                            self.ilerle()
-                        else:
-                            break
+                params = self._parametre_listesi()
                 self.bekle_op(")")
                 self.satir_sonu()
                 govde = self.blok(sat)
@@ -350,6 +340,28 @@ class Ayristirici:
         self.bekle_op("}")
         return ("sozluk", ciftler)
 
+    def _parametre_listesi(self):
+        params = []
+        varsayilan_goruldu = False
+        if not self.op(")"):
+            while True:
+                p = self.ilerle()
+                if p.t != "AD":
+                    raise BasitHata("Parametre adı bekleniyordu", p.satir)
+                varsayilan = None
+                if self.op("="):
+                    self.ilerle()
+                    varsayilan = self.ifade()
+                    varsayilan_goruldu = True
+                elif varsayilan_goruldu:
+                    raise BasitHata("Varsayılan değerli parametreden sonra normal parametre gelemez", p.satir, kod="BAS103")
+                params.append((p.v, varsayilan))
+                if self.op(","):
+                    self.ilerle()
+                else:
+                    break
+        return params
+
     def sonek(self):
         e = self.asal()
         while True:
@@ -358,9 +370,21 @@ class Ayristirici:
                 e = ("cagri", e, self.liste_oku(")"))
             elif self.op("["):
                 self.ilerle()
-                idx = self.ifade()
-                self.bekle_op("]")
-                e = ("indeks", e, idx)
+                if self.op(":"):
+                    self.ilerle()
+                    son = None if self.op("]") else self.ifade()
+                    self.bekle_op("]")
+                    e = ("dilim", e, None, son)
+                else:
+                    idx = self.ifade()
+                    if self.op(":"):
+                        self.ilerle()
+                        son = None if self.op("]") else self.ifade()
+                        self.bekle_op("]")
+                        e = ("dilim", e, idx, son)
+                    else:
+                        self.bekle_op("]")
+                        e = ("indeks", e, idx)
             else:
                 return e
 
@@ -379,6 +403,13 @@ class Ayristirici:
                 return ("sabit", False)
             if tk.v == "bos":
                 return ("sabit", None)
+            if tk.v == "islev":
+                self.bekle_op("(")
+                params = self._parametre_listesi()
+                self.bekle_op(")")
+                self.bekle_op("->")
+                ifade_ast = self.ifade()
+                return ("islev_ifade", tk.satir, params, [("dondur", tk.satir, ifade_ast)])
         if tk.t == "OP":
             if tk.v == "(":
                 e = self.ifade()

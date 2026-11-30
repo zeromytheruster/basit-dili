@@ -108,6 +108,12 @@ const ISLEVLER = {
   ortam_degiskeni: ["ortam_degiskeni(ad, varsayilan=bos) (sistem)", "Ortam değişkeninin değerini verir."],
   argumanlar: ["argumanlar() (sistem)", "Komut satırından verilen argümanları liste olarak verir."],
   komut_calistir: ["komut_calistir(komut) (sistem)", "Sistem komutu çalıştırır; kod, cikti ve hata içeren sözlük verir."],
+
+  // duzenli eklentisi
+  eslesir_mi: ["eslesir_mi(desen, metin) (duzenli)", "Desenin metnin içinde geçip geçmediğini söyler."],
+  eslesen: ["eslesen(desen, metin) (duzenli)", "Metinde desene uyan ilk parçayı verir, yoksa bos döndürür."],
+  tumunu_bul: ["tumunu_bul(desen, metin) (duzenli)", "Metinde desene uyan tüm parçaları liste olarak verir."],
+  desen_degistir: ["desen_degistir(desen, yeni, metin) (duzenli)", "Metinde desene uyan tüm parçaları yeni metinle değiştirir."],
 };
 
 module.exports = { ANAHTARLAR, ISLEVLER };

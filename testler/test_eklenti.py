@@ -64,6 +64,29 @@ class YerlesikEklentiler(unittest.TestCase):
             self.assertIsNone(hata)
             self.assertEqual(out, "Merhaba Dünya\n")
 
+    def test_dilimleme_varsayilan_isimsiz_ve_duzenli(self):
+        out, hata = calistir(
+            "eklenti duzenli\n"
+            "sayilar = [10, 20, 30, 40]\n"
+            "yaz(sayilar[1:3], 'merhaba'[:3])\n"
+            "islev selam(ad='Dünya')\n"
+            "    dondur 'Selam ' + ad\n"
+            "bitti\n"
+            "yaz(selam(), selam('Ali'))\n"
+            "yaz(donustur([1, 2, 3], islev(x) -> x * 2))\n"
+            "m = '''satir1\n"
+            "satir2'''\n"
+            "yaz(eslesir_mi('satir2', m), tumunu_bul('[0-9]+', m))\n"
+        )
+        self.assertIsNone(hata)
+        self.assertEqual(
+            out,
+            "[20, 30] mer\n"
+            "Selam Dünya Selam Ali\n"
+            "[2, 4, 6]\n"
+            "dogru ['1', '2']\n",
+        )
+
 
 class ProjeEklentileri(unittest.TestCase):
     def proje_olustur(self, klasor, ad, icerik):

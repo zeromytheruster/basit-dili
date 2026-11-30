@@ -14,7 +14,7 @@ ALIAS = {
     "işlev": "islev", "döndür": "dondur", "değil": "degil",
     "doğru": "dogru", "boş": "bos", "içe_aktar": "ice_aktar",
 }
-OPS2 = ("==", "!=", "<=", ">=", "**", "//", "+=", "-=", "*=", "/=")
+OPS2 = ("==", "!=", "<=", ">=", "**", "//", "+=", "-=", "*=", "/=", "->")
 OPS1 = "+-*/%<>=()[]{},:"
 RAKAM = "0123456789"
 
@@ -64,6 +64,34 @@ def lexer(kaynak, satir0=1):
             i = j
             continue
         if c in "\"'":
+            if kaynak[i:i + 3] == c * 3:
+                uclu = c * 3
+                acilis = satir
+                j = i + 3
+                tampon = []
+                while True:
+                    if j >= n:
+                        raise BasitHata("Metin kapatılmadı", acilis)
+                    if kaynak[j:j + 3] == uclu:
+                        break
+                    ch = kaynak[j]
+                    if ch == "\n":
+                        satir += 1
+                        tampon.append("\n")
+                        j += 1
+                        continue
+                    if ch == "\\" and j + 1 < n:
+                        e = kaynak[j + 1]
+                        tampon.append({"n": "\n", "t": "\t", "\\": "\\",
+                                       "{": "\x01", "}": "}",
+                                       '"': '"', "'": "'"}.get(e, "\\" + e))
+                        j += 2
+                        continue
+                    tampon.append(ch)
+                    j += 1
+                tok_ekle("METIN", "".join(tampon))
+                i = j + 3
+                continue
             tirnak = c
             j = i + 1
             tampon = []

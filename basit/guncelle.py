@@ -13,7 +13,7 @@ from basit import __version__
 
 # GitHub deponu oluşturduktan sonra burayı "kullanici_adi/depo_adi" olarak güncelle:
 GITHUB_DEPO = "zeromytheruster/basit-dili"
-ONBELLEK_SURESI = 24 * 60 * 60  # 24 saat (saniye)
+ONBELLEK_SURESI = 60 * 60  # 1 saat (saniye)
 
 
 def _surum_demeti(s):
@@ -83,7 +83,8 @@ def guncelleme_kontrol():
     if yeni_surum and _surum_demeti(yeni_surum) > _surum_demeti(__version__):
         print(
             f"Basit'in yeni sürümü mevcut (v{yeni_surum})! "
-            f"github.com/{GITHUB_DEPO} linkinden veya 'basit --guncelle' ile güncelleyebilirsin!"
+            f"github.com/{GITHUB_DEPO} linkinden, etkileşimli modda 'guncelle' yazarak "
+            f"veya terminalde 'basit --guncelle' ile güncelleyebilirsin!"
         )
 
 
