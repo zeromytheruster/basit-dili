@@ -1,3 +1,6 @@
+![Uploading Basit Programlama Dili Logosu.png…]()
+
+
 # Basit
 
 **Basit**, Türkçe yazılan ve Türkçe hata mesajları veren bir programlama dilidir. Anahtar kelimeleri Türkçedir, değişkenler, işlevler, listeler, sözlükler, hata yakalama ve dosya işlemlerini destekler. Tek bir Python dosyasıyla çalışır.
