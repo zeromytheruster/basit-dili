@@ -1,4 +1,4 @@
-![Uploading Basit Programlama Dili Logosu.png…]()
+<img width="1672" height="941" alt="Basit Programlama Dili Logosu" src="https://github.com/user-attachments/assets/1eef4ca9-9343-4245-b81f-6848ed442a88" />
 
 
 # Basit
