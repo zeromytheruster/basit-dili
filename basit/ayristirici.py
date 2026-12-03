@@ -31,7 +31,7 @@ def _ifade_sonu_bul(s, bas, satir):
     raise BasitHata("Metin içindeki '{' kapatılmadı", satir, kod="BAS105")
 
 
-def metin_dugumu(s, satir):
+def metin_dugumu(s, satir, satirler=None):
     """'Merhaba {isim}' gibi metinleri parçalara ayırır."""
     if "{" not in s:
         return ("sabit", s.replace("\x01", "{"))
@@ -42,15 +42,16 @@ def metin_dugumu(s, satir):
     while i < n:
         c = s[i]
         if c == "{":
+            ifade_satiri = satirler[i] if satirler else satir
             if tampon:
                 dugumler.append(("sabit", "".join(tampon).replace("\x01", "{")))
                 tampon.clear()
-            son = _ifade_sonu_bul(s, i + 1, satir)
+            son = _ifade_sonu_bul(s, i + 1, ifade_satiri)
             p = s[i + 1:son]
-            a = Ayristirici(lexer(p, satir))
+            a = Ayristirici(lexer(p, ifade_satiri))
             e = a.ifade()
             if a.bak().t not in ("SATIR", "SON"):
-                raise BasitHata(f"Metin içindeki {{{p}}} ifadesi geçersiz", satir, kod="BAS103")
+                raise BasitHata(f"Metin içindeki {{{p}}} ifadesi geçersiz", ifade_satiri, kod="BAS103")
             dugumler.append(("metinyap", e))
             i = son + 1
         else:
@@ -393,7 +394,7 @@ class Ayristirici:
         if tk.t == "SAYI":
             return ("sabit", tk.v)
         if tk.t == "METIN":
-            return metin_dugumu(tk.v, tk.satir)
+            return metin_dugumu(tk.v, tk.satir, tk.satirler)
         if tk.t == "AD":
             return ("ad", tk.v)
         if tk.t == "ANAHTAR":

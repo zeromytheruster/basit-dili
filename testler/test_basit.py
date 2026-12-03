@@ -64,6 +64,11 @@ class Metinler(unittest.TestCase):
         out, _ = calistir("yaz('a\\tb')")
         self.assertEqual(out, "a\tb\n")
 
+    def test_cok_satirli_metin_ifadesinde_hata_satiri(self):
+        _, hata = calistir("yaz('''ilk satır\nikinci {bilinmeyen!}\nson satır''')")
+        self.assertIsNotNone(hata)
+        self.assertEqual(hata.satir, 2)
+
 
 class Kosullar(unittest.TestCase):
     def test_eger_degilse_zinciri(self):
@@ -121,6 +126,17 @@ yaz(t)
 
 
 class Islevler(unittest.TestCase):
+    def test_varsayilan_parametre_onceki_parametreyi_gorur(self):
+        kod = """
+islev varsayilan(a=2, b=a + 3)
+    dondur b
+bitti
+yaz(varsayilan(4), varsayilan())
+"""
+        out, hata = calistir(kod)
+        self.assertIsNone(hata)
+        self.assertEqual(out, "7 5\n")
+
     def test_ozyineleme(self):
         kod = """
 islev fib(n)

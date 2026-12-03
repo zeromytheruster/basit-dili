@@ -20,10 +20,10 @@ RAKAM = "0123456789"
 
 
 class Tok:
-    __slots__ = ("t", "v", "satir")
+    __slots__ = ("t", "v", "satir", "satirler")
 
-    def __init__(self, t, v, satir):
-        self.t, self.v, self.satir = t, v, satir
+    def __init__(self, t, v, satir, satirler=None):
+        self.t, self.v, self.satir, self.satirler = t, v, satir, satirler
 
 
 def lexer(kaynak, satir0=1):
@@ -32,8 +32,8 @@ def lexer(kaynak, satir0=1):
     satir = satir0
     derinlik = 0  # ( ) [ ] { } içinde satır sonları yok sayılır
 
-    def tok_ekle(t, v):
-        toks.append(Tok(t, v, satir))
+    def tok_ekle(t, v, satir_no=None, satirler=None):
+        toks.append(Tok(t, v, satir if satir_no is None else satir_no, satirler))
 
     while i < n:
         c = kaynak[i]
@@ -69,6 +69,12 @@ def lexer(kaynak, satir0=1):
                 acilis = satir
                 j = i + 3
                 tampon = []
+                metin_satirlari = []
+
+                def ekle(deger, kaynak_satiri):
+                    tampon.append(deger)
+                    metin_satirlari.extend([kaynak_satiri] * len(deger))
+
                 while True:
                     if j >= n:
                         raise BasitHata("Metin kapatılmadı", acilis)
@@ -76,20 +82,20 @@ def lexer(kaynak, satir0=1):
                         break
                     ch = kaynak[j]
                     if ch == "\n":
+                        ekle("\n", satir)
                         satir += 1
-                        tampon.append("\n")
                         j += 1
                         continue
                     if ch == "\\" and j + 1 < n:
                         e = kaynak[j + 1]
-                        tampon.append({"n": "\n", "t": "\t", "\\": "\\",
-                                       "{": "\x01", "}": "}",
-                                       '"': '"', "'": "'"}.get(e, "\\" + e))
+                        ekle({"n": "\n", "t": "\t", "\\": "\\",
+                              "{": "\x01", "}": "}",
+                              '"': '"', "'": "'"}.get(e, "\\" + e), satir)
                         j += 2
                         continue
-                    tampon.append(ch)
+                    ekle(ch, satir)
                     j += 1
-                tok_ekle("METIN", "".join(tampon))
+                tok_ekle("METIN", "".join(tampon), acilis, metin_satirlari)
                 i = j + 3
                 continue
             tirnak = c

@@ -54,6 +54,10 @@ python basit.py taslak/benim_programim.basit
 | Liste | `[1, 2, 3]`, `ekle(l, 4)`, `l[0]`, `l[-1]` |
 | Sözlük | `{'ad': 'Ali'}`, `s['ad']`, `anahtarlar(s)` |
 | İşlev | `islev topla(a, b)` … `dondur a + b` … `bitti` |
+| Varsayılan parametre | `islev selam(ad='Dünya')` … `bitti` |
+| Adsız işlev | `islev(x) -> x * 2` |
+| Dilimleme | `liste[1:3]`, `metin[:4]` |
+| Çok satırlı metin | `'''ilk satır` … `ikinci satır'''` |
 | Hata yakala | `dene` … `yakala h` … `bitti` |
 | Eklenti yükle | `eklenti matematik` |
 | Yorum | `# bu bir yorumdur` |
@@ -68,6 +72,10 @@ Mantık işleçleri `ve`, `veya`, `degil`; sabitler `dogru`, `yanlis`, `bos`. T�
 | `rastgele` | `rastgele(a, b)`, `sec(liste)`, `karistir(liste)` |
 | `dosya` | `dosya_oku`, `dosya_yaz`, `dosya_ekle`, `dosya_var_mi`, `dosya_sil` |
 | `zaman` | `simdi`, `bekle`, `tarih`, `saat` |
+| `json` | `json_coz`, `json_yap` |
+| `ag` | `ag_getir`, `ag_indir` |
+| `sistem` | `isletim_sistemi`, `ortam_degiskeni`, `argumanlar`, `komut_calistir` |
+| `duzenli` | `eslesir_mi`, `eslesen`, `tumunu_bul`, `desen_degistir` |
 
 Her işlevin ne yaptığını `yardim('ad')` ile öğrenebilirsin. `yardim()` yazarsan tüm listeyi görürsün.
 
@@ -126,7 +134,8 @@ basit/
 │   ├── degerler.py       değer türleri, gösterim ve işleçler
 │   ├── cekirdek.py       her programda hazır işlevler
 │   ├── eklenti.py        eklenti sistemi (Eklenti sınıfı, yükleyici)
-│   ├── eklentiler/       yerleşik eklentiler: matematik, rastgele, dosya, zaman
+│   ├── eklentiler/       yerleşik eklentiler: matematik, rastgele, dosya, zaman,
+│   │                     json, ag, sistem ve duzenli
 │   ├── yorumlayici.py    AST'yi çalıştırır
 │   └── cli.py            dosya çalıştırma, etkileşimli mod, --lint
 ├── ornekler/             hazır programlar (01'den 09'a, eklenti_ornegi/)

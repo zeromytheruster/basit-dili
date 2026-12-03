@@ -266,7 +266,7 @@ class Yorumlayici:
                     raise BasitHata(f"'{f.ad}' işlevi {beklenen} değer bekliyor, {len(args)} verildi", kod="BAS403")
                 yeni = Ortam(f.ortam)
                 for idx, (p_ad, v_ast) in enumerate(f.params):
-                    deger = args[idx] if idx < len(args) else self.hesapla(v_ast, f.ortam)
+                    deger = args[idx] if idx < len(args) else self.hesapla(v_ast, yeni)
                     yeni.tanimla(p_ad, deger)
                 eski = (self.dongu, self.islevde)
                 self.dongu, self.islevde = 0, True
