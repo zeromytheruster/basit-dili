@@ -58,7 +58,7 @@ jobs:
         include:
           - os: ubuntu-latest
             dosya: basit-linux
-          - os: macos-latest
+          - os: macos-15-intel
             dosya: basit-macos
     runs-on: ${{ matrix.os }}
     steps:
