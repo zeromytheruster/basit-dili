@@ -2,10 +2,12 @@
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
 import time
+import uuid
 import urllib.error
 import urllib.request
 
@@ -14,6 +16,7 @@ from basit import __version__
 # GitHub deponu oluşturduktan sonra burayı "kullanici_adi/depo_adi" olarak güncelle:
 GITHUB_DEPO = "zeromytheruster/basit-dili"
 ONBELLEK_SURESI = 60 * 60  # 1 saat (saniye)
+GUNCELLEME_BASLADI = 10  # REPL'e güncelleme için kapanması gerektiğini bildirir
 
 
 def _surum_demeti(s):
@@ -61,6 +64,129 @@ def _onbellege_yaz(surum):
             json.dump({"zaman": time.time(), "surum": surum}, f)
     except OSError:
         pass
+
+
+def _kurulum_gunluk_yolu(surum):
+    kok = os.environ.get("LOCALAPPDATA") or os.path.expanduser("~")
+    return os.path.join(kok, "Basit", f"guncelleme-{surum}.log")
+
+
+def _kurulum_indir(url, hedef, beklenen_boyut=None):
+    """Kurulum dosyasını geçici dosyaya indirir ve tamamlanınca hedefe taşır."""
+    gecici = hedef + ".indiriliyor"
+    try:
+        toplam = 0
+        with urllib.request.urlopen(url, timeout=60) as yanit, open(gecici, "wb") as dosya:
+            while True:
+                parca = yanit.read(1024 * 1024)
+                if not parca:
+                    break
+                dosya.write(parca)
+                toplam += len(parca)
+        if toplam == 0:
+            raise OSError("İndirilen kurulum dosyası boş.")
+        if beklenen_boyut is not None and toplam != beklenen_boyut:
+            raise OSError(
+                f"İndirilen dosyanın boyutu doğrulanamadı ({toplam}/{beklenen_boyut} bayt)."
+            )
+        with open(gecici, "rb") as dosya:
+            if dosya.read(2) != b"MZ":
+                raise OSError("İndirilen dosya geçerli bir Windows kurulum dosyası değil.")
+        os.replace(gecici, hedef)
+        return toplam
+    except Exception:
+        try:
+            os.remove(gecici)
+        except OSError:
+            pass
+        raise
+
+
+def _yardimci_komutu(pid, kurulum, gunluk):
+    """Çalışan dağıtım türüne uygun, ebeveyn bekleyen yardımcı komutunu kurar."""
+    if getattr(sys, "frozen", False):
+        yardimci = os.path.join(
+            tempfile.gettempdir(), f"basit-guncelleyici-{pid}-{uuid.uuid4().hex}.exe"
+        )
+        shutil.copy2(sys.executable, yardimci)
+        komut = [yardimci, "--_kurulum_yardimcisi", str(pid), kurulum, gunluk]
+        return yardimci, komut, yardimci
+
+    betik = os.path.abspath(sys.argv[0])
+    komut = [sys.executable, betik, "--_kurulum_yardimcisi", str(pid), kurulum, gunluk]
+    return sys.executable, komut, None
+
+
+def _kurulum_yardimcisi(pid, kurulum, gunluk, yardimci_dosyasi=None):
+    """Önce güncelleyici sürecinin bitmesini bekler, sonra sessiz kurulumu çalıştırır."""
+    import ctypes
+    from ctypes import wintypes
+
+    sonuc = 1
+    try:
+        kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        kernel32.OpenProcess.argtypes = (wintypes.DWORD, wintypes.BOOL, wintypes.DWORD)
+        kernel32.OpenProcess.restype = wintypes.HANDLE
+        kernel32.WaitForSingleObject.argtypes = (wintypes.HANDLE, wintypes.DWORD)
+        kernel32.WaitForSingleObject.restype = wintypes.DWORD
+        kernel32.CloseHandle.argtypes = (wintypes.HANDLE,)
+        kernel32.CloseHandle.restype = wintypes.BOOL
+
+        esleme = kernel32.OpenProcess(0x00100000, False, int(pid))  # SYNCHRONIZE
+        if esleme:
+            try:
+                bekleme = kernel32.WaitForSingleObject(esleme, 0xFFFFFFFF)  # INFINITE
+                if bekleme != 0:  # WAIT_OBJECT_0
+                    raise OSError(ctypes.get_last_error(), "Güncelleyici süreci beklenemedi")
+            finally:
+                kernel32.CloseHandle(esleme)
+        elif ctypes.get_last_error() != 87:  # ERROR_INVALID_PARAMETER: süreç zaten kapanmış
+            raise OSError(ctypes.get_last_error(), "Güncelleyici sürecine erişilemedi")
+
+        os.makedirs(os.path.dirname(gunluk), exist_ok=True)
+        komut = [
+            kurulum,
+            "/VERYSILENT",
+            "/SUPPRESSMSGBOXES",
+            "/NORESTART",
+            "/SP-",
+            "/CLOSEAPPLICATIONS",
+            "/NORESTARTAPPLICATIONS",
+            f"/LOG={gunluk}",
+        ]
+        kurucu = subprocess.Popen(
+            komut,
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            creationflags=0x00000008 | 0x00000200,  # DETACHED_PROCESS | NEW_PROCESS_GROUP
+        )
+        sonuc = kurucu.wait()
+        with open(gunluk, "a", encoding="utf-8") as f:
+            f.write(f"Kurulum çıkış kodu: {sonuc}\n")
+    except Exception as e:
+        try:
+            os.makedirs(os.path.dirname(gunluk), exist_ok=True)
+            with open(gunluk, "a", encoding="utf-8") as f:
+                f.write(f"Basit güncelleyici hatası: {e}\n")
+        except OSError:
+            pass
+    finally:
+        if yardimci_dosyasi:
+            try:
+                komut_son = (
+                    f'timeout /t 2 /nobreak >nul & del /f /q "{yardimci_dosyasi}"'
+                )
+                subprocess.Popen(
+                    [os.environ.get("COMSPEC", "cmd.exe"), "/d", "/c", komut_son],
+                    stdin=subprocess.DEVNULL,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    creationflags=0x00000008 | 0x00000200,
+                )
+            except OSError:
+                pass
+    return sonuc
 
 
 def guncelleme_kontrol():
@@ -117,16 +243,41 @@ def guncelle():
             ad = varlik.get("name", "")
             indirme_url = varlik.get("browser_download_url", "")
             if ad.lower().endswith(".exe") and "kurulum" in ad.lower() and indirme_url:
-                hedef = os.path.join(tempfile.gettempdir(), f"basit-kurulum-{yeni_surum}.exe")
+                hedef = os.path.join(
+                    tempfile.gettempdir(), f"basit-kurulum-{yeni_surum}-{os.getpid()}.exe"
+                )
                 print(f"İndiriliyor: {ad}...")
                 try:
-                    urllib.request.urlretrieve(indirme_url, hedef)
+                    _kurulum_indir(indirme_url, hedef, varlik.get("size"))
                 except Exception as e:
                     print(f"İndirme başarısız: {e}")
                     return 1
-                print("Güncelleme başlatılıyor...")
-                subprocess.Popen([hedef, "/SILENT", "/CLOSEAPPLICATIONS"])
-                return 0
+                gunluk = _kurulum_gunluk_yolu(yeni_surum)
+                try:
+                    _, komut, yardimci_dosyasi = _yardimci_komutu(
+                        os.getpid(), hedef, gunluk
+                    )
+                    secenekler = {
+                        "stdin": subprocess.DEVNULL,
+                        "stdout": subprocess.DEVNULL,
+                        "stderr": subprocess.DEVNULL,
+                        "close_fds": True,
+                    }
+                    if sys.platform.startswith("win"):
+                        secenekler["creationflags"] = 0x00000008 | 0x00000200
+                    subprocess.Popen(komut, **secenekler)
+                except Exception as e:
+                    if "yardimci_dosyasi" in locals() and yardimci_dosyasi:
+                        try:
+                            os.remove(yardimci_dosyasi)
+                        except OSError:
+                            pass
+                    print(f"Güncelleme başlatılamadı: {e}")
+                    print(f"İndirdiğin kurulum dosyasını elle çalıştırabilirsin: {hedef}")
+                    return 1
+                print("Kurulum, Basit kapandıktan sonra sessizce başlayacak.")
+                print(f"Kurulum günlüğü: {gunluk}")
+                return GUNCELLEME_BASLADI
 
     print(f"Bu sistem için otomatik kurulum bulunamadı. İndirme sayfası: https://github.com/{GITHUB_DEPO}/releases/latest")
-    return 0
+    return 1

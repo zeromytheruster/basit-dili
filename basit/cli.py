@@ -11,7 +11,12 @@ from basit.ayristirici import Ayristirici
 from basit.yorumlayici import Yorumlayici
 from basit.degerler import goster
 from basit.eklentiler import YERLESIK
-from basit.guncelle import guncelle, guncelleme_kontrol
+from basit.guncelle import (
+    GUNCELLEME_BASLADI,
+    _kurulum_yardimcisi,
+    guncelle,
+    guncelleme_kontrol,
+)
 
 def dosya_calistir(yol):
     guncelleme_kontrol()
@@ -55,7 +60,8 @@ def repl():
         if kod.strip() in ("cik", "çık"):
             return 0
         if kod.strip() in ("guncelle", "güncelle", "basit --guncelle"):
-            guncelle()
+            if guncelle() == GUNCELLEME_BASLADI:
+                return 0
             continue
         if not kod.strip():
             continue
@@ -128,6 +134,9 @@ def lint_calistir(kaynak):
 
 def main():
     args = sys.argv[1:]
+    if len(args) == 4 and args[0] == "--_kurulum_yardimcisi":
+        yardimci = sys.executable if getattr(sys, "frozen", False) else None
+        return _kurulum_yardimcisi(args[1], args[2], args[3], yardimci)
     if len(args) == 2 and args[0] == "--lint":
         if args[1] == "-":
             kaynak = sys.stdin.read()
@@ -146,7 +155,8 @@ def main():
         print(f"Basit {__version__}")
         return 0
     if args and args[0] in ("--guncelle", "--update"):
-        return guncelle()
+        sonuc = guncelle()
+        return 0 if sonuc == GUNCELLEME_BASLADI else sonuc
     if not args:
         return buyuk_yiginda_calistir(repl)
     if len(args) == 1 and args[0].endswith(".basit"):

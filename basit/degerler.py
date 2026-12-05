@@ -52,8 +52,38 @@ def goster(v, tirnak=False):
 
 
 def esit(a, b):
+    return _esit(a, b, set())
+
+
+def _esit(a, b, gorulen):
     if isinstance(a, bool) != isinstance(b, bool):
         return False
+    if isinstance(a, list) or isinstance(b, list):
+        if not isinstance(a, list) or not isinstance(b, list) or len(a) != len(b):
+            return False
+        cift = (id(a), id(b))
+        if cift in gorulen:
+            return True
+        gorulen.add(cift)
+        return all(_esit(x, y, gorulen) for x, y in zip(a, b))
+    if isinstance(a, dict) or isinstance(b, dict):
+        if not isinstance(a, dict) or not isinstance(b, dict) or len(a) != len(b):
+            return False
+        cift = (id(a), id(b))
+        if cift in gorulen:
+            return True
+        gorulen.add(cift)
+        eslesmeyen = list(b.items())
+        for anahtar, deger in a.items():
+            for i, (diger_anahtar, diger_deger) in enumerate(eslesmeyen):
+                if _esit(anahtar, diger_anahtar, gorulen):
+                    if not _esit(deger, diger_deger, gorulen):
+                        return False
+                    del eslesmeyen[i]
+                    break
+            else:
+                return False
+        return True
     return a == b
 
 

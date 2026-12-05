@@ -46,4 +46,7 @@ def _desen_degistir(desen, yeni, metin):
     _metin_kontrol(desen, "desen_degistir")
     _metin_kontrol(yeni, "desen_degistir")
     _metin_kontrol(metin, "desen_degistir")
-    return _derle(desen).sub(yeni, metin)
+    try:
+        return _derle(desen).sub(yeni, metin)
+    except re.error as e:
+        raise BasitHata(f"Geçersiz değiştirme kalıbı: {e}", kod="BAS401")

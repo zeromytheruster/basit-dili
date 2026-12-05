@@ -13,7 +13,8 @@ def _ag_getir(url, zaman_asimi=10):
     if not isinstance(url, str):
         raise BasitHata("ag_getir() URL olarak metin ister", kod="BAS404")
     try:
-        istek = urllib.request.Request(url, headers={"User-Agent": "Basit/1.1.5"})
+        from basit import __version__
+        istek = urllib.request.Request(url, headers={"User-Agent": f"Basit/{__version__}"})
         with urllib.request.urlopen(istek, timeout=zaman_asimi) as yanit:
             return yanit.read().decode("utf-8", errors="replace")
     except Exception as e:
