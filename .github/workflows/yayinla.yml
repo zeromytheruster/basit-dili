@@ -1,12 +1,8 @@
-name: Test ve Sürüm Yayınla
+name: Sürüm Yayınla
 
 on:
   push:
-    branches: [main]
     tags: ["v*"]
-  pull_request:
-    branches: [main]
-  workflow_dispatch:
 
 env:
   PYTHONUTF8: "1"
@@ -27,7 +23,6 @@ jobs:
 
   derle-windows:
     needs: test
-    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -52,8 +47,8 @@ jobs:
 
   derle-unix:
     needs: test
-    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
     strategy:
+      fail-fast: false
       matrix:
         include:
           - os: ubuntu-latest
@@ -77,7 +72,6 @@ jobs:
 
   yayinla:
     needs: [derle-windows, derle-unix]
-    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:
       contents: write
