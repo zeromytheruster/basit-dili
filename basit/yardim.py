@@ -25,7 +25,8 @@ hazır bir program oluşturabilirsin.""",
     basit --ide             Basit IDE'yi açar
     basit --lint dosya      Sözdizimini çalıştırmadan denetler
 
-Etkileşimli konsoldan cik yazarak çıkabilirsin. IDE kısayolları: Ctrl+N yeni,
+Etkileşimli modda ide yazarak editörü aç, kapatınca konsola dön. Konsoldan cik
+yazarak çıkabilirsin. IDE kısayolları: Ctrl+N yeni,
 Ctrl+O aç, Ctrl+S kaydet, F5 çalıştır, Ctrl+F bul.""",
     "dil": """DİLİN TEMELLERİ
 

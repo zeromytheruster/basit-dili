@@ -8,13 +8,16 @@ from unittest import mock
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from basit.guncelle import _kurulum_indir, _kurulum_yardimcisi, _yardimci_komutu
+from basit.guncelle import _kurulum_indir, _kurulum_yardimcisi, _surum_demeti, _yardimci_komutu
 from basit.degerler import esit
 from basit.eklentiler.duzenli import _desen_degistir
 from basit.hata import BasitHata
 
 
 class Guncelleme(unittest.TestCase):
+    def test_hotfix_surumu_onceki_yamadan_yeni_sayilir(self):
+        self.assertGreater(_surum_demeti("1.1.9.1"), _surum_demeti("1.1.9"))
+
     def test_indirme_boyutu_dogrulanip_hedefe_tasinir(self):
         with tempfile.TemporaryDirectory() as klasor:
             hedef = os.path.join(klasor, "kurulum.exe")

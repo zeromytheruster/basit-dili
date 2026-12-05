@@ -33,6 +33,8 @@ python basit.py --surum                      # sürüm
 python basit.py --ide                        # Basit masaüstü IDE'si
 ```
 
+Etkileşimli konsolda `ide` yazınca IDE açılır; kapatınca konsol çalışmaya devam eder.
+
 Kendi programını yazmak için `taslak/benim_programim.basit` dosyasını düzenle ve çalıştır:
 
 ```

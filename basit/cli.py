@@ -18,6 +18,9 @@ from basit.guncelle import (
     guncelleme_kontrol,
 )
 
+IDE_AC = 86  # REPL'den çıkıp IDE'yi ana iş parçacığında açma isteği
+
+
 def dosya_calistir(yol):
     guncelleme_kontrol()
     try:
@@ -48,7 +51,7 @@ def dosya_calistir(yol):
 
 
 def repl():
-    print(f"Basit {__version__} - etkileşimli mod. Çıkmak için: cik")
+    print(f"Basit {__version__} - etkileşimli mod. Çıkış: cik  ·  IDE: ide")
     guncelleme_kontrol()
     y = Yorumlayici(kok=os.getcwd())
     while True:
@@ -59,6 +62,8 @@ def repl():
             return 0
         if kod.strip() in ("cik", "çık"):
             return 0
+        if kod.strip().casefold() in ("ide", "duzenleyici", "düzenleyici", "editor", "editör"):
+            return IDE_AC
         if kod.strip() == "yardim":
             yardim_yazdir()
             continue
@@ -113,6 +118,7 @@ YARDIM = f"""Basit {__version__} - Türkçe programlama dili
 
 Yardım başlıkları: {', '.join(KONULAR)}
 Dil içinden yardim() veya yardim('islev_adi') yazabilirsin.
+Etkileşimli modda ide yazarak editörü açabilir, kapatınca konsola dönebilirsin.
 """
 
 
@@ -142,6 +148,16 @@ def lint_calistir(kaynak):
     return 0
 
 
+def _ideyi_ac():
+    try:
+        from basit.ide import IDE
+        return IDE().baslat()
+    except Exception as hata:
+        print(f"Basit IDE açılamadı: {hata}")
+        print("Masaüstü arayüzü için Python'un Tk desteği gerekir.")
+        return 1
+
+
 def main():
     args = sys.argv[1:]
     if len(args) == 4 and args[0] == "--_kurulum_yardimcisi":
@@ -167,14 +183,10 @@ def main():
     if args and args[0] in ("--yardim", "-h", "--help"):
         yardim_yazdir()
         return 0
-    if args and args[0] in ("--ide", "--duzenleyici", "--editor"):
-        try:
-            from basit.ide import IDE
-            return IDE().baslat()
-        except Exception as hata:
-            print(f"Basit IDE açılamadı: {hata}")
-            print("Masaüstü arayüzü için Python'un Tk desteği gerekir.")
-            return 1
+    ide_komutlari = ("--ide", "--duzenleyici", "--editor", "ide", "duzenleyici",
+                     "düzenleyici", "editor", "editör")
+    if len(args) == 1 and args[0].casefold() in ide_komutlari:
+        return _ideyi_ac()
     if args and args[0] in ("--surum", "-v", "--version"):
         print(f"Basit {__version__}")
         return 0
@@ -182,7 +194,11 @@ def main():
         sonuc = guncelle()
         return 0 if sonuc == GUNCELLEME_BASLADI else sonuc
     if not args:
-        return buyuk_yiginda_calistir(repl)
+        while True:
+            sonuc = buyuk_yiginda_calistir(repl)
+            if sonuc != IDE_AC:
+                return sonuc
+            _ideyi_ac()
     if len(args) == 1 and args[0].endswith(".basit"):
         return buyuk_yiginda_calistir(lambda: dosya_calistir(args[0]))
     print(YARDIM)
