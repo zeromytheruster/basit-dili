@@ -63,6 +63,24 @@ def derle():
     return os.path.join(BUILD, "dist", "basit" + uzanti)
 
 
+def ide_derle():
+    """Windows Başlat menüsü için konsolsuz masaüstü IDE'si üretir."""
+    if not windows_mu():
+        return None
+    komut = [
+        sys.executable, "-m", "PyInstaller",
+        "--onefile", "--windowed", "--clean", "--noconfirm",
+        "--name", "basit-ide",
+        "--paths", KOK,
+        "--distpath", os.path.join(BUILD, "dist"),
+        "--workpath", os.path.join(BUILD, "work-ide"),
+        "--specpath", BUILD,
+        os.path.join(KOK, "basit_ide.pyw"),
+    ]
+    subprocess.check_call(komut)
+    return os.path.join(BUILD, "dist", "basit-ide.exe")
+
+
 def eklentiye_kopyala(kaynak):
     os.makedirs(EKLENTI_BIN, exist_ok=True)
     hedef = os.path.join(EKLENTI_BIN, hedef_dosya_adi())
@@ -119,6 +137,8 @@ def main(argv):
         return 1
     hedef = eklentiye_kopyala(kaynak)
     print(f"Hazır: {hedef}")
+    if windows_mu():
+        print(f"Basit IDE: {ide_derle()}")
     if "--vsix" in argv or "--kurulum" in argv:
         paket = vsix_uret()
         if paket:

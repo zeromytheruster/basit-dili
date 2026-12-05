@@ -10,6 +10,7 @@ test_cikti.txt
 # Derleme çıktıları (python build/derle.py üretir)
 build/dist/
 build/work/
+build/work-ide/
 build/*.spec
 build/*.vsix
 build/*.exe

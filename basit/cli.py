@@ -10,7 +10,7 @@ from basit.lexer import lexer
 from basit.ayristirici import Ayristirici
 from basit.yorumlayici import Yorumlayici
 from basit.degerler import goster
-from basit.eklentiler import YERLESIK
+from basit.yardim import KONULAR, yardim_yazdir
 from basit.guncelle import (
     GUNCELLEME_BASLADI,
     _kurulum_yardimcisi,
@@ -59,6 +59,12 @@ def repl():
             return 0
         if kod.strip() in ("cik", "çık"):
             return 0
+        if kod.strip() == "yardim":
+            yardim_yazdir()
+            continue
+        if kod.strip().startswith("yardim "):
+            yardim_yazdir(kod.strip().split(None, 1)[1])
+            continue
         if kod.strip() in ("guncelle", "güncelle", "basit --guncelle"):
             if guncelle() == GUNCELLEME_BASLADI:
                 return 0
@@ -97,12 +103,16 @@ def repl():
 
 YARDIM = f"""Basit {__version__} - Türkçe programlama dili
 
-  python basit.py program.basit    programı çalıştırır
-  python basit.py                  etkileşimli mod
-  python basit.py --guncelle       yeni sürüm varsa günceller
-  python basit.py --surum          sürümü gösterir
+  basit program.basit       programı çalıştırır
+  basit                     etkileşimli konsolu açar
+  basit --yardim            kapsamlı yardım sayfası
+  basit --surum             sürümü gösterir
+  basit --guncelle          güncellemeleri denetler
+  basit --ide               Basit IDE'yi açar
+  basit --lint dosya.basit  sözdizimini denetler
 
-Yerleşik eklentiler: {', '.join(sorted(YERLESIK))}
+Yardım başlıkları: {', '.join(KONULAR)}
+Dil içinden yardim() veya yardim('islev_adi') yazabilirsin.
 """
 
 
@@ -148,9 +158,23 @@ def main():
                 print(f"Dosya açılamadı: {e}")
                 return 1
         return lint_calistir(kaynak)
-    if args and args[0] in ("--yardim", "-h", "--help"):
-        print(YARDIM)
+    if len(args) == 2 and args[0] in ("--yardim", "--help"):
+        yardim_yazdir(args[1])
         return 0
+    if args and args[0] in ("yardim", "yardım"):
+        yardim_yazdir(args[1] if len(args) > 1 else None)
+        return 0
+    if args and args[0] in ("--yardim", "-h", "--help"):
+        yardim_yazdir()
+        return 0
+    if args and args[0] in ("--ide", "--duzenleyici", "--editor"):
+        try:
+            from basit.ide import IDE
+            return IDE().baslat()
+        except Exception as hata:
+            print(f"Basit IDE açılamadı: {hata}")
+            print("Masaüstü arayüzü için Python'un Tk desteği gerekir.")
+            return 1
     if args and args[0] in ("--surum", "-v", "--version"):
         print(f"Basit {__version__}")
         return 0

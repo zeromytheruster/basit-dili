@@ -325,8 +325,13 @@ def _kucuk(s):
 @KAYIT.islev("yardim", "Bir işlevin ya da eklentinin ne yaptığını gösterir. Adsız çağrılırsa listeyi verir")
 def _yardim(ad=None):
     if ad is None:
-        print("Çekirdek işlevler: " + ", ".join(sorted(KAYIT.islevler)))
-        print("Eklentiler: " + ", ".join(sorted(YERLESIK)) + "   (yardim('eklenti_adi') ile ayrıntı)")
+        from basit.yardim import yardim_yazdir
+        yardim_yazdir()
+        return
+    from basit.yardim import yardim_metni
+    metin = yardim_metni(ad)
+    if metin is not None:
+        print(metin)
         return
     if ad in YERLESIK:
         k = YERLESIK[ad]

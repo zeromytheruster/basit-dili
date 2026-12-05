@@ -2,7 +2,7 @@
 ; Derlemek için: ISCC.exe build\kurulum.iss (veya: python build\derle.py --kurulum)
 
 #define UygulamaAdi "Basit"
-#define UygulamaSurumu "1.1.8"
+#define UygulamaSurumu "1.1.9"
 #define Yayinci "Basit"
 #define ExeAdi "basit.exe"
 
@@ -37,6 +37,7 @@ Name: "vscode"; Description: "VS Code kuruluysa Basit Dili eklentisini otomatik 
 
 [Files]
 Source: "..\editor\vscode\bin\basit-win.exe"; DestDir: "{app}"; DestName: "{#ExeAdi}"; Flags: ignoreversion
+Source: "dist\basit-ide.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\README.md"; DestDir: "{app}"; Flags: ignoreversion
 #if FileExists("basit-dili.vsix")
@@ -45,6 +46,7 @@ Source: "basit-dili.vsix"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\Basit (Etkileşimli Mod)"; Filename: "{app}\{#ExeAdi}"
+Name: "{group}\Basit IDE"; Filename: "{app}\basit-ide.exe"
 Name: "{group}\Basit'i Kaldır"; Filename: "{uninstallexe}"
 
 [Registry]

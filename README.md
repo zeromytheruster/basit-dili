@@ -30,6 +30,7 @@ Python 3 gerekir (python.org). Proje Python 3.12 ile test edildi.
 python basit.py ornekler/01_merhaba.basit    # bir program çalıştır
 python basit.py                              # etkileşimli mod (cik yazarak çık)
 python basit.py --surum                      # sürüm
+python basit.py --ide                        # Basit masaüstü IDE'si
 ```
 
 Kendi programını yazmak için `taslak/benim_programim.basit` dosyasını düzenle ve çalıştır:
@@ -77,7 +78,9 @@ Mantık işleçleri `ve`, `veya`, `degil`; sabitler `dogru`, `yanlis`, `bos`. T�
 | `sistem` | `isletim_sistemi`, `ortam_degiskeni`, `argumanlar`, `komut_calistir` |
 | `duzenli` | `eslesir_mi`, `eslesen`, `tumunu_bul`, `desen_degistir` |
 
-Her işlevin ne yaptığını `yardim('ad')` ile öğrenebilirsin. `yardim()` yazarsan tüm listeyi görürsün.
+Etkileşimli modda `yardim` veya `yardim()` yazınca kapsamlı yardım açılır. Bir işlevi
+`yardim('ad')` ile inceleyebilirsin. Masaüstü IDE için `basit --ide` komutunu kullan;
+editörde Ctrl+S kaydeder, F5 çalıştırır.
 
 ## Hata kodları
 
@@ -105,6 +108,10 @@ Her hata bir kod ile birlikte verilir, örneğin `Hata (satır 2, BAS301): İnde
 
 `editor/vscode/` klasörü, `.basit` dosyaları için renklendirme, kırmızı hata işaretleri, kod parçacıkları ve `Ctrl+F5` ile çalıştırma sağlayan bir VS Code eklentisi içerir. Kurulum için [editor/vscode/README.md](editor/vscode/README.md) dosyasına bakın.
 
+## Basit IDE
+
+`python basit.py --ide` komutu küçük masaüstü editörünü açar. Windows kurulumundan sonra Başlat menüsünde **Basit IDE** kısayolu bulunur. Renkli kod editörü, satır numaraları, sözdizimi denetimi, F5 ile çalıştırma, girdi/çıktı paneli, hızlı başlangıç örnekleri, konu konu yardım ve resmi paket indirme bağlantıları içerir. İsteğe bağlı Vim kipinde temel gezinme ve `:w`, `:q`, `:wq` komutları vardır.
+
 Eklenti, Python kurulu olmasa da çalışacak şekilde tasarlandı: programın kendisi tek bir çalıştırılabilir dosyaya paketlenebilir (aşağıya bak).
 
 ## Python'sız çalıştırılabilir dosya
@@ -127,6 +134,7 @@ Hata denetimi `--lint` modunu kullanır. Bu mod yalnızca sözdizimi hataların�
 ```
 basit/
 ├── basit.py              giriş noktası: python basit.py program.basit
+├── basit_ide.pyw         Windows için konsolsuz IDE başlangıcı
 ├── basit/                dilin kaynak kodu
 │   ├── hata.py           hata sınıfı ve hata kodları
 │   ├── lexer.py          kaynak kodu token'lara ayırır
@@ -137,7 +145,9 @@ basit/
 │   ├── eklentiler/       yerleşik eklentiler: matematik, rastgele, dosya, zaman,
 │   │                     json, ag, sistem ve duzenli
 │   ├── yorumlayici.py    AST'yi çalıştırır
-│   └── cli.py            dosya çalıştırma, etkileşimli mod, --lint
+│   ├── cli.py            dosya çalıştırma, etkileşimli mod ve komutlar
+│   ├── ide.py            masaüstü editörü, konsol ve paket sayfası
+│   └── yardim.py         konu konu çevrimdışı yardım içeriği
 ├── ornekler/             hazır programlar (01'den 09'a, eklenti_ornegi/)
 ├── taslak/               kendi programın için boş şablon
 ├── docs/temel-kitap.md   kısa başlangıç kitabı
