@@ -19,6 +19,7 @@ env:
 
 jobs:
   test:
+    if: github.event.deleted != true
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest]
@@ -32,6 +33,7 @@ jobs:
         run: python -m unittest discover -s testler -v
 
   derle-windows:
+    if: github.event.deleted != true
     needs: test
     runs-on: windows-latest
     steps:
@@ -56,6 +58,7 @@ jobs:
             build/basit-dili.vsix
 
   derle-unix:
+    if: github.event.deleted != true
     needs: test
     strategy:
       fail-fast: false
@@ -81,6 +84,7 @@ jobs:
           path: editor/vscode/bin/${{ matrix.dosya }}
 
   yayinla:
+    if: github.event.deleted != true
     needs: [derle-windows, derle-unix]
     runs-on: ubuntu-latest
     permissions:

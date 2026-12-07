@@ -1,3 +1,3 @@
 """Basit - Türkçe programlama dili."""
 
-__version__ = "1.1.9.2"
+__version__ = "1.2.0"
