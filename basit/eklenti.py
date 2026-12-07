@@ -17,8 +17,10 @@ Eklenti aranırken önce yerleşik eklentilere (basit/eklentiler/), sonra
 programın bulunduğu klasördeki eklentiler/ klasörüne bakılır.
 """
 from contextvars import ContextVar
+import hashlib
 import importlib.util
 import os
+import threading
 
 from basit.hata import BasitHata
 
@@ -27,6 +29,7 @@ AKTIF = [None]
 _AKTIF_YORUMLAYICI = ContextVar("basit_aktif_yorumlayici", default=None)
 
 _DOSYA_ONBELLEGI = {}
+_DOSYA_ONBELLEGI_KILIDI = threading.RLock()
 
 
 def aktif_yorumlayici():
@@ -44,7 +47,13 @@ class Eklenti:
 
     def islev(self, ad, aciklama=""):
         """Bir Python işlevini Basit işlevi olarak kaydeder (dekoratör)."""
+        self._ad_kontrol(ad)
+
         def kaydet(f):
+            if not callable(f):
+                raise TypeError(f"'{ad}' eklentisi için callable bir işlev gerekli")
+            if ad in self.islevler or ad in self.sabitler:
+                raise ValueError(f"'{ad}' adı eklentide birden fazla kez kullanılmış")
             f.basit_ad = ad
             self.islevler[ad] = f
             self.belgeler[ad] = aciklama
@@ -53,33 +62,75 @@ class Eklenti:
 
     def sabit(self, ad, deger, aciklama=""):
         """Bir sabit (ör. pi) kaydeder."""
+        self._ad_kontrol(ad)
+        if ad in self.islevler or ad in self.sabitler:
+            raise ValueError(f"'{ad}' adı eklentide birden fazla kez kullanılmış")
         self.sabitler[ad] = deger
         self.belgeler[ad] = aciklama
 
+    @staticmethod
+    def _ad_kontrol(ad):
+        if not isinstance(ad, str) or not ad.isidentifier():
+            raise ValueError("Eklenti işlevi ve sabit adı geçerli bir ad olmalı")
+
     def tumu(self):
+        cakisanlar = self.islevler.keys() & self.sabitler.keys()
+        if cakisanlar:
+            adlar = ", ".join(sorted(cakisanlar))
+            raise BasitHata(
+                f"Eklenti işlevi ve sabit adı çakışıyor: {adlar}", kod="BAS501"
+            )
         return {**self.islevler, **self.sabitler}
 
 
 def eklenti_dosyasindan(yol):
     """Verilen .py dosyasını yükler ve içindeki KAYIT nesnesini döndürür."""
-    anahtar = os.path.abspath(yol)
-    if anahtar in _DOSYA_ONBELLEGI:
-        return _DOSYA_ONBELLEGI[anahtar]
-
-    ad = os.path.splitext(os.path.basename(yol))[0]
+    anahtar = os.path.realpath(yol)
+    ad = os.path.splitext(os.path.basename(anahtar))[0]
     try:
-        spec = importlib.util.spec_from_file_location("basit_eklenti_" + ad, yol)
-        modul = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(modul)
-    except Exception as e:
-        raise BasitHata(f"'{ad}' eklentisi yüklenemedi: {e}", kod="BAS501")
+        imza = os.stat(anahtar)
+        dosya_imzasi = (imza.st_mtime_ns, imza.st_size)
+    except OSError as e:
+        raise BasitHata(f"'{ad}' eklentisi okunamadı: {e}", kod="BAS501")
 
-    kayit = getattr(modul, "KAYIT", None)
-    if not isinstance(kayit, Eklenti):
-        raise BasitHata(f"'{ad}' eklentisinde KAYIT = Eklenti(...) tanımlı değil", kod="BAS501")
+    with _DOSYA_ONBELLEGI_KILIDI:
+        onbellek = _DOSYA_ONBELLEGI.get(anahtar)
+        if onbellek and onbellek[0] == dosya_imzasi:
+            return onbellek[1]
 
-    _DOSYA_ONBELLEGI[anahtar] = kayit
-    return kayit
+        # Dosyanın tam yolu modül adına katılır; aynı adlı iki proje eklentisi
+        # birbirini ezmez. sys.modules kaydı dataclass gibi standart araçların
+        # modül bilgisine erişebilmesi için exec öncesinde yapılır.
+        karmasik = hashlib.sha256(os.fsencode(anahtar)).hexdigest()[:16]
+        modul_adi = f"basit_eklenti_{ad}_{karmasik}"
+        try:
+            spec = importlib.util.spec_from_file_location(modul_adi, anahtar)
+            if spec is None or spec.loader is None:
+                raise ImportError("Python modülü yükleyicisi bulunamadı")
+            modul = importlib.util.module_from_spec(spec)
+            import sys
+            sys.modules[modul_adi] = modul
+            try:
+                with open(anahtar, encoding="utf-8") as dosya:
+                    kaynak = dosya.read()
+                kod = compile(kaynak, anahtar, "exec")
+                exec(kod, modul.__dict__)
+            except Exception:
+                sys.modules.pop(modul_adi, None)
+                raise
+        except Exception as e:
+            raise BasitHata(f"'{ad}' eklentisi yüklenemedi: {e}", kod="BAS501")
+
+        kayit = getattr(modul, "KAYIT", None)
+        if not isinstance(kayit, Eklenti):
+            sys.modules.pop(modul_adi, None)
+            raise BasitHata(f"'{ad}' eklentisinde KAYIT = Eklenti(...) tanımlı değil", kod="BAS501")
+
+        eski = _DOSYA_ONBELLEGI.get(anahtar)
+        if eski:
+            sys.modules.pop(eski[2], None)
+        _DOSYA_ONBELLEGI[anahtar] = (dosya_imzasi, kayit, modul_adi)
+        return kayit
 
 
 def eklenti_bul(ad, kok=None):

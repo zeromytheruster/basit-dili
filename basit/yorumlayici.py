@@ -35,6 +35,15 @@ class Ortam:
             o = o.ust
         raise BasitHata(f"'{ad}' tanımlı değil (yazım hatası mı? eklenti mi eklenmedi?)")
 
+    def icerir(self, ad):
+        """Bu ortamda veya üst kapsamlarda adın tanımlı olup olmadığını söyler."""
+        o = self
+        while o is not None:
+            if ad in o.d:
+                return True
+            o = o.ust
+        return False
+
     def ata(self, ad, deger):
         o = self
         while o is not None:
@@ -163,7 +172,17 @@ class Yorumlayici:
                 raise BasitHata("'devam' sadece döngü içinde kullanılabilir")
             raise Devam()
         elif t == "eklenti":
-            for ad, v in eklenti_bul(s[2], self.kok).tumu().items():
+            disari_aktarilanlar = eklenti_bul(s[2], self.kok).tumu()
+            cakisanlar = [
+                ad for ad, deger in disari_aktarilanlar.items()
+                if ortam.icerir(ad) and ortam.bul(ad) is not deger
+            ]
+            if cakisanlar:
+                adlar = ", ".join(sorted(cakisanlar))
+                raise BasitHata(
+                    f"'{s[2]}' eklentisi mevcut adları ezemez: {adlar}", kod="BAS501"
+                )
+            for ad, v in disari_aktarilanlar.items():
                 ortam.tanimla(ad, v)
         elif t == "ice_aktar":
             yol = self.hesapla(s[2], ortam)

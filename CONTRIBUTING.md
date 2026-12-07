@@ -31,6 +31,8 @@ Kurallar:
 3. **Hata için `BasitHata` kullan.** `from basit.hata import BasitHata` ve `raise BasitHata("Türkçe mesaj")`. Böylece kullanıcı satır numarasıyla birlikte düzgün bir hata görür.
 4. **Yan etkisi olan işlevler açık olsun.** Dosya yazan ya da bekleyen işlevlerin adı bunu belli etsin (`dosya_yaz`, `bekle`).
 5. **Python'un içine girme.** Basit kullanıcıları Python bilmez; işlevleri Basit değerleri (sayı, metin, liste, sözlük, mantık) üzerinde çalışacak şekilde tasarla.
+6. **Adları ezme.** Eklenti içindeki işlev ve sabit adları geçerli, benzersiz adlar olmalı; programda veya çekirdekte zaten tanımlı bir adı eklentiyle değiştirme.
+7. **Güven sınırını açıkla.** Eklenti Python kodu çalıştırır. Kabuk komutu veya ağ erişimi gibi yan etkileri varsa açıklamasında belirt; `sistem.komut_calistir` gibi kabuk çalıştıran işlevleri yalnızca güvenilir girdilerle kullan.
 
 ### Yerleşik bir eklenti ekleme
 

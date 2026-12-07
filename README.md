@@ -172,6 +172,8 @@ Testler dilin temel işlemlerini, hata kodlarını, `--lint` çıktısını ve t
 
 Kendi eklentini yazmak ve katkıda bulunmak için [CONTRIBUTING.md](CONTRIBUTING.md) dosyasına bak. Proje klasöründeki `eklentiler/` dizinine koyduğun bir eklenti, çekirdeğe dokunmadan `eklenti ad` ile kullanılabilir.
 
+Proje eklentileri Python kodudur ve çalıştırıldığında bilgisayarındaki izinlerle işlem yapabilir. Yalnızca güvendiğin kaynaklardan eklenti kullan. Eklentiler çekirdek işlevleri veya programındaki mevcut adları ezemez.
+
 ## Lisans
 
 MIT. Ayrıntılar için [LICENSE](LICENSE) dosyasına bak.
