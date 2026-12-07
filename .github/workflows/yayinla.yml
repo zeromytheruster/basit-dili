@@ -3,6 +3,16 @@ name: Sürüm Yayınla
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: "Yayınlanacak mevcut sürüm etiketi (ör. v1.2.0)"
+        required: true
+        type: string
+      release_notes:
+        description: "Release sayfasında gösterilecek sürüm notları"
+        required: true
+        type: string
 
 env:
   PYTHONUTF8: "1"
@@ -83,5 +93,7 @@ jobs:
       - name: GitHub Release yayınla
         uses: softprops/action-gh-release@v2
         with:
-          generate_release_notes: true
+          tag_name: ${{ inputs.tag_name || github.ref_name }}
+          generate_release_notes: ${{ github.event_name != 'workflow_dispatch' }}
+          body: ${{ inputs.release_notes }}
           files: artifacts/*
