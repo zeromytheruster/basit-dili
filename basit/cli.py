@@ -91,6 +91,9 @@ def repl():
                 else:
                     print(f"Hata: {e.mesaj}")
                     break
+            except RecursionError:
+                print("Hata (BAS601): İfade çok fazla iç içe; parantez ve blok derinliğini azalt.")
+                break
         if program is None:
             continue
         try:
@@ -144,6 +147,13 @@ def lint_calistir(kaynak):
     except BasitHata as e:
         print(json.dumps({"satir": e.satir or 1, "kod": e.kod, "mesaj": e.mesaj},
                          ensure_ascii=False))
+        return 1
+    except RecursionError:
+        print(json.dumps({
+            "satir": 1,
+            "kod": "BAS601",
+            "mesaj": "İfade çok fazla iç içe; parantez ve blok derinliğini azalt.",
+        }, ensure_ascii=False))
         return 1
     return 0
 

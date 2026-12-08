@@ -1,5 +1,6 @@
 """Güncelleme indirme ve kurulum akışı testleri (ağ veya gerçek kurulum çalıştırmaz)."""
 import io
+import hashlib
 import os
 import sys
 import tempfile
@@ -17,14 +18,20 @@ from basit.hata import BasitHata
 class Guncelleme(unittest.TestCase):
     def test_hotfix_surumu_onceki_yamadan_yeni_sayilir(self):
         self.assertGreater(_surum_demeti("1.1.9.1"), _surum_demeti("1.1.9"))
+        self.assertGreater(_surum_demeti("1.2.1"), _surum_demeti("1.2.0"))
 
     def test_indirme_boyutu_dogrulanip_hedefe_tasinir(self):
         with tempfile.TemporaryDirectory() as klasor:
             hedef = os.path.join(klasor, "kurulum.exe")
+            veri = b"MZinstaller"
+            ozet = "sha256:" + hashlib.sha256(veri).hexdigest()
             with mock.patch("basit.guncelle.urllib.request.urlopen", return_value=io.BytesIO(b"MZinstaller")):
-                self.assertEqual(_kurulum_indir("https://ornek.invalid/setup", hedef, 11), 11)
+                self.assertEqual(_kurulum_indir(
+                    "https://github.com/zeromytheruster/basit-dili/releases/download/v1.2.1/basit-kurulum.exe",
+                    hedef, len(veri), ozet,
+                ), len(veri))
             with open(hedef, "rb") as dosya:
-                self.assertEqual(dosya.read(), b"MZinstaller")
+                self.assertEqual(dosya.read(), veri)
             self.assertFalse(os.path.exists(hedef + ".indiriliyor"))
 
     def test_boyut_uyusmazliginda_kismi_dosya_temizlenir(self):
@@ -32,7 +39,10 @@ class Guncelleme(unittest.TestCase):
             hedef = os.path.join(klasor, "kurulum.exe")
             with mock.patch("basit.guncelle.urllib.request.urlopen", return_value=io.BytesIO(b"MZbad")):
                 with self.assertRaisesRegex(OSError, "boyutu doğrulanamadı"):
-                    _kurulum_indir("https://ornek.invalid/setup", hedef, 10)
+                    _kurulum_indir(
+                        "https://github.com/zeromytheruster/basit-dili/releases/download/v1.2.1/basit-kurulum.exe",
+                        hedef, 10, "sha256:" + hashlib.sha256(b"MZbad!").hexdigest(),
+                    )
             self.assertFalse(os.path.exists(hedef))
             self.assertFalse(os.path.exists(hedef + ".indiriliyor"))
 
@@ -41,15 +51,62 @@ class Guncelleme(unittest.TestCase):
             hedef = os.path.join(klasor, "kurulum.exe")
             with mock.patch("basit.guncelle.urllib.request.urlopen", return_value=io.BytesIO(b"")):
                 with self.assertRaisesRegex(OSError, "boş"):
-                    _kurulum_indir("https://ornek.invalid/setup", hedef)
+                    _kurulum_indir(
+                        "https://github.com/zeromytheruster/basit-dili/releases/download/v1.2.1/basit-kurulum.exe",
+                        hedef, 1, "sha256:" + "0" * 64,
+                    )
 
     def test_html_hata_sayfasi_kurulum_diye_kaydedilmez(self):
         with tempfile.TemporaryDirectory() as klasor:
             hedef = os.path.join(klasor, "kurulum.exe")
-            with mock.patch("basit.guncelle.urllib.request.urlopen", return_value=io.BytesIO(b"<html>404</html>")):
+            veri = b"<html>404</html>"
+            with mock.patch("basit.guncelle.urllib.request.urlopen", return_value=io.BytesIO(veri)):
                 with self.assertRaisesRegex(OSError, "geçerli bir Windows"):
-                    _kurulum_indir("https://ornek.invalid/setup", hedef)
+                    _kurulum_indir(
+                        "https://github.com/zeromytheruster/basit-dili/releases/download/v1.2.1/basit-kurulum.exe",
+                        hedef, len(veri), "sha256:" + hashlib.sha256(veri).hexdigest(),
+                    )
             self.assertFalse(os.path.exists(hedef + ".indiriliyor"))
+
+    def test_sha256_uyusmazsa_mevcut_kurulum_dosyasi_korunur(self):
+        with tempfile.TemporaryDirectory() as klasor:
+            hedef = os.path.join(klasor, "kurulum.exe")
+            with open(hedef, "wb") as dosya:
+                dosya.write(b"MZonceki")
+            veri = b"MZdegistirilmis"
+            with mock.patch("basit.guncelle.urllib.request.urlopen", return_value=io.BytesIO(veri)):
+                with self.assertRaisesRegex(OSError, "SHA-256"):
+                    _kurulum_indir(
+                        "https://github.com/zeromytheruster/basit-dili/releases/download/v1.2.1/basit-kurulum.exe",
+                        hedef, len(veri), "sha256:" + "0" * 64,
+                    )
+            with open(hedef, "rb") as dosya:
+                self.assertEqual(dosya.read(), b"MZonceki")
+
+    def test_tahmin_edilebilir_eski_gecici_dosya_kullanilmaz(self):
+        with tempfile.TemporaryDirectory() as klasor:
+            hedef = os.path.join(klasor, "kurulum.exe")
+            eski_gecici = hedef + ".indiriliyor"
+            with open(eski_gecici, "wb") as dosya:
+                dosya.write(b"dokunma")
+            veri = b"MZinstaller"
+            with mock.patch("basit.guncelle.urllib.request.urlopen", return_value=io.BytesIO(veri)):
+                _kurulum_indir(
+                    "https://github.com/zeromytheruster/basit-dili/releases/download/v1.2.1/basit-kurulum.exe",
+                    hedef, len(veri), "sha256:" + hashlib.sha256(veri).hexdigest(),
+                )
+            with open(eski_gecici, "rb") as dosya:
+                self.assertEqual(dosya.read(), b"dokunma")
+            with open(hedef, "rb") as dosya:
+                self.assertEqual(dosya.read(), veri)
+
+    def test_resmi_github_disindaki_indirme_adresi_reddedilir(self):
+        with tempfile.TemporaryDirectory() as klasor:
+            with self.assertRaisesRegex(OSError, "resmi GitHub"):
+                _kurulum_indir(
+                    "https://github.com.evil.invalid/zeromytheruster/basit-dili/releases/download/v1.2.1/setup.exe",
+                    os.path.join(klasor, "kurulum.exe"), 11, "sha256:" + "0" * 64,
+                )
 
     def test_windows_yardimci_argumanlari_parent_pid_ve_kurulumu_tasir(self):
         with mock.patch("basit.guncelle.sys.frozen", True, create=True), \

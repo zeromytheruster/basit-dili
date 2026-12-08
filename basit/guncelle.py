@@ -1,7 +1,10 @@
 """Otomatik sürüm kontrolü ve GitHub Releases üzerinden güncelleme."""
 
+import hashlib
+import hmac
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -9,6 +12,7 @@ import tempfile
 import time
 import uuid
 import urllib.error
+import urllib.parse
 import urllib.request
 
 from basit import __version__
@@ -17,6 +21,8 @@ from basit import __version__
 GITHUB_DEPO = "zeromytheruster/basit-dili"
 ONBELLEK_SURESI = 60 * 60  # 1 saat (saniye)
 GUNCELLEME_BASLADI = 10  # REPL'e güncelleme için kapanması gerektiğini bildirir
+MAX_KURULUM_BOYUTU = 512 * 1024 * 1024
+MAX_KURULUM_INDIRME_SURESI = 30 * 60
 
 
 def _surum_demeti(s):
@@ -71,30 +77,58 @@ def _kurulum_gunluk_yolu(surum):
     return os.path.join(kok, "Basit", f"guncelleme-{surum}.log")
 
 
-def _kurulum_indir(url, hedef, beklenen_boyut=None):
-    """Kurulum dosyasını geçici dosyaya indirir ve tamamlanınca hedefe taşır."""
-    gecici = hedef + ".indiriliyor"
+def _kurulum_indir(url, hedef, beklenen_boyut, beklenen_sha256):
+    """GitHub kurulum varlığını boyut ve SHA-256 ile doğrulayıp atomik taşır."""
+    parca = urllib.parse.urlsplit(url)
+    beklenen_yol = f"/{GITHUB_DEPO}/releases/download/"
+    if (parca.scheme != "https" or parca.hostname != "github.com"
+            or parca.username or parca.password or not parca.path.startswith(beklenen_yol)):
+        raise OSError("Güncelleme bağlantısı resmi GitHub Release adresi değil.")
+    if (not isinstance(beklenen_boyut, int) or isinstance(beklenen_boyut, bool)
+            or beklenen_boyut <= 0 or beklenen_boyut > MAX_KURULUM_BOYUTU):
+        raise OSError("Kurulum dosyasının boyutu geçersiz veya güvenli sınırı aşıyor.")
+    if (not isinstance(beklenen_sha256, str)
+            or not re.fullmatch(r"sha256:[0-9a-fA-F]{64}", beklenen_sha256)):
+        raise OSError("GitHub varlığı için geçerli SHA-256 özeti bulunamadı.")
+
+    hedef = os.path.abspath(hedef)
+    hedef_klasoru = os.path.dirname(hedef)
+    fd, gecici = tempfile.mkstemp(prefix=".basit-kurulum-", suffix=".indiriliyor", dir=hedef_klasoru)
     try:
         toplam = 0
-        with urllib.request.urlopen(url, timeout=60) as yanit, open(gecici, "wb") as dosya:
+        ozet = hashlib.sha256()
+        son_zaman = time.monotonic() + MAX_KURULUM_INDIRME_SURESI
+        with os.fdopen(fd, "wb") as dosya, urllib.request.urlopen(url, timeout=60) as yanit:
             while True:
-                parca = yanit.read(1024 * 1024)
-                if not parca:
+                if time.monotonic() >= son_zaman:
+                    raise OSError("Kurulum indirmesi 30 dakika içinde tamamlanmadı.")
+                parca_veri = yanit.read(1024 * 1024)
+                if not parca_veri:
                     break
-                dosya.write(parca)
-                toplam += len(parca)
+                toplam += len(parca_veri)
+                if toplam > MAX_KURULUM_BOYUTU or toplam > beklenen_boyut:
+                    raise OSError("İndirilen kurulum dosyası beklenen boyutu aşıyor.")
+                dosya.write(parca_veri)
+                ozet.update(parca_veri)
         if toplam == 0:
             raise OSError("İndirilen kurulum dosyası boş.")
-        if beklenen_boyut is not None and toplam != beklenen_boyut:
+        if toplam != beklenen_boyut:
             raise OSError(
                 f"İndirilen dosyanın boyutu doğrulanamadı ({toplam}/{beklenen_boyut} bayt)."
             )
+        beklenen_ozet = beklenen_sha256.split(":", 1)[1].lower()
+        if not hmac.compare_digest(ozet.hexdigest(), beklenen_ozet):
+            raise OSError("İndirilen kurulum dosyasının SHA-256 özeti uyuşmuyor.")
         with open(gecici, "rb") as dosya:
             if dosya.read(2) != b"MZ":
                 raise OSError("İndirilen dosya geçerli bir Windows kurulum dosyası değil.")
         os.replace(gecici, hedef)
         return toplam
     except Exception:
+        try:
+            os.close(fd)
+        except OSError:
+            pass
         try:
             os.remove(gecici)
         except OSError:
@@ -242,13 +276,15 @@ def guncelle():
         for varlik in veri.get("assets", []):
             ad = varlik.get("name", "")
             indirme_url = varlik.get("browser_download_url", "")
-            if ad.lower().endswith(".exe") and "kurulum" in ad.lower() and indirme_url:
+            if ad.lower() == "basit-kurulum.exe" and indirme_url:
                 hedef = os.path.join(
                     tempfile.gettempdir(), f"basit-kurulum-{yeni_surum}-{os.getpid()}.exe"
                 )
                 print(f"İndiriliyor: {ad}...")
                 try:
-                    _kurulum_indir(indirme_url, hedef, varlik.get("size"))
+                    _kurulum_indir(
+                        indirme_url, hedef, varlik.get("size"), varlik.get("digest")
+                    )
                 except Exception as e:
                     print(f"İndirme başarısız: {e}")
                     return 1

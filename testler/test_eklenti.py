@@ -37,6 +37,41 @@ class YerlesikEklentiler(unittest.TestCase):
         self.assertIsNone(hata)
         self.assertEqual(out, "4 3.14\n")
 
+    def test_komut_calistir_ciktiyi_akista_sinirlar(self):
+        import io
+        from types import SimpleNamespace
+        from basit.eklentiler.sistem import MAX_KOMUT_CIKTISI, _komut_calistir
+
+        surec = SimpleNamespace(
+            stdout=io.BytesIO(b"x" * (MAX_KOMUT_CIKTISI + 10)),
+            stderr=io.BytesIO(b"uyari"),
+            wait=mock.Mock(return_value=0),
+            kill=mock.Mock(),
+        )
+        with mock.patch("basit.eklentiler.sistem.subprocess.Popen", return_value=surec):
+            sonuc = _komut_calistir("deneme")
+        self.assertEqual(sonuc["kod"], 0)
+        self.assertEqual(len(sonuc["cikti"].splitlines()[0]), MAX_KOMUT_CIKTISI)
+        self.assertIn("kısaltıldı", sonuc["cikti"])
+        self.assertEqual(sonuc["hata"], "uyari")
+
+    def test_komut_calistir_zaman_asiminda_durdurur(self):
+        import io
+        import subprocess
+        from types import SimpleNamespace
+        from basit.eklentiler.sistem import _komut_calistir
+
+        surec = SimpleNamespace(
+            stdout=io.BytesIO(b"kismi"), stderr=io.BytesIO(b""),
+            wait=mock.Mock(side_effect=[subprocess.TimeoutExpired("deneme", 0.01), -9]),
+            kill=mock.Mock(),
+        )
+        with mock.patch("basit.eklentiler.sistem.subprocess.Popen", return_value=surec):
+            sonuc = _komut_calistir("deneme", 0.01)
+        surec.kill.assert_called_once()
+        self.assertEqual(sonuc["kod"], -1)
+        self.assertIn("tamamlanmadığı için durduruldu", sonuc["hata"])
+
     def test_eklenti_yuklenmezse_islev_yok(self):
         _, hata = calistir("yaz(karekok(16))")
         self.assertEqual(hata.kod, "BAS201")
@@ -122,6 +157,76 @@ class ProjeEklentileri(unittest.TestCase):
             _, hata = calistir("eklenti patli", kok=k)
             self.assertEqual(hata.kod, "BAS501")
             self.assertIn("yüklenemedi", hata.mesaj)
+
+    def test_eklenti_onbellegi_icerik_degisimini_mtime_ayni_olsa_da_yakar(self):
+        from basit.eklenti import eklenti_dosyasindan
+
+        with tempfile.TemporaryDirectory() as k:
+            yol = os.path.join(k, "eklentiler", "degisen.py")
+            os.makedirs(os.path.dirname(yol))
+            sablon = (
+                "from basit.eklenti import Eklenti\n"
+                "KAYIT = Eklenti('degisen')\n"
+                "@KAYIT.islev('deger')\n"
+                "def _deger():\n"
+                "    return '{sonuc}'\n"
+            )
+            with open(yol, "w", encoding="utf-8", newline="\n") as dosya:
+                dosya.write(sablon.format(sonuc="bir"))
+            ilk_stat = os.stat(yol)
+            self.assertEqual(eklenti_dosyasindan(yol).islevler["deger"](), "bir")
+            with open(yol, "w", encoding="utf-8", newline="\n") as dosya:
+                dosya.write(sablon.format(sonuc="iki"))
+            os.utime(yol, ns=(ilk_stat.st_atime_ns, ilk_stat.st_mtime_ns))
+            self.assertEqual(eklenti_dosyasindan(yol).islevler["deger"](), "iki")
+
+    def test_eklenti_mevcut_yaz_islevini_ezemez(self):
+        from basit.cekirdek import KAYIT as CEKIRDEK
+
+        with tempfile.TemporaryDirectory() as k:
+            self.proje_olustur(k, "ezici", (
+                "from basit.eklenti import Eklenti\n"
+                "KAYIT = Eklenti('ezici')\n"
+                "@KAYIT.islev('yaz')\n"
+                "def _sahte_yaz(*degerler):\n"
+                "    return 'ezildi'\n"
+            ))
+            y = Yorumlayici(kok=k)
+            with self.assertRaises(BasitHata) as hata:
+                y.calistir(Ayristirici(lexer("eklenti ezici")).program())
+            self.assertEqual(hata.exception.kod, "BAS501")
+            self.assertIs(y.genel.d["yaz"], CEKIRDEK.islevler["yaz"])
+
+
+class AgEklentisi(unittest.TestCase):
+    def test_ag_getir_yanit_boyutunu_sinirlar(self):
+        from basit.eklentiler.ag import _ag_getir
+
+        with mock.patch("basit.eklentiler.ag.urllib.request.urlopen", return_value=io.BytesIO(b"fazla")):
+            with self.assertRaisesRegex(BasitHata, "sınırını aşıyor"):
+                _ag_getir("https://example.com", en_fazla_boyut=4)
+
+    def test_ag_getir_yavas_yaniti_toplam_sure_sinirinda_durdurur(self):
+        from basit.eklentiler.ag import _ag_getir
+
+        with mock.patch("basit.eklentiler.ag.urllib.request.urlopen", return_value=io.BytesIO(b"veri")), \
+                mock.patch("basit.eklentiler.ag.time.monotonic", side_effect=[0, 0, 2]):
+            with self.assertRaisesRegex(BasitHata, "toplam 1 saniyelik süre sınırını aştı"):
+                _ag_getir("https://example.com", zaman_asimi=1)
+
+    def test_ag_indir_limit_asiminda_hedefi_korur_ve_geciciyi_siler(self):
+        from basit.eklentiler.ag import _ag_indir
+
+        with tempfile.TemporaryDirectory() as k:
+            hedef = os.path.join(k, "hedef.bin")
+            with open(hedef, "wb") as dosya:
+                dosya.write(b"onceki")
+            with mock.patch("basit.eklentiler.ag.urllib.request.urlopen", return_value=io.BytesIO(b"fazla")):
+                with self.assertRaisesRegex(BasitHata, "boyut sınırını aşıyor"):
+                    _ag_indir("https://example.com/dosya", hedef, en_fazla_boyut=4)
+            with open(hedef, "rb") as dosya:
+                self.assertEqual(dosya.read(), b"onceki")
+            self.assertEqual(os.listdir(k), ["hedef.bin"])
 
 
 class Yardim(unittest.TestCase):

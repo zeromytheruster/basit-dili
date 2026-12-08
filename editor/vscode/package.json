@@ -2,7 +2,7 @@
   "name": "basit-dili",
   "displayName": "Basit Dili",
   "description": "Basit (Türkçe programlama dili): renklendirme, hata işaretleme, Ctrl+F5 ile çalıştırma",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "publisher": "basit",
   "repository": {
     "type": "git",

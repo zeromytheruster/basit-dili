@@ -30,6 +30,7 @@ _AKTIF_YORUMLAYICI = ContextVar("basit_aktif_yorumlayici", default=None)
 
 _DOSYA_ONBELLEGI = {}
 _DOSYA_ONBELLEGI_KILIDI = threading.RLock()
+MAX_EKLENTI_BOYUTU = 2 * 1024 * 1024
 
 
 def aktif_yorumlayici():
@@ -88,10 +89,15 @@ def eklenti_dosyasindan(yol):
     anahtar = os.path.realpath(yol)
     ad = os.path.splitext(os.path.basename(anahtar))[0]
     try:
-        imza = os.stat(anahtar)
-        dosya_imzasi = (imza.st_mtime_ns, imza.st_size)
+        with open(anahtar, "rb") as dosya:
+            kaynak = dosya.read(MAX_EKLENTI_BOYUTU + 1)
     except OSError as e:
         raise BasitHata(f"'{ad}' eklentisi okunamadı: {e}", kod="BAS501")
+    if len(kaynak) > MAX_EKLENTI_BOYUTU:
+        raise BasitHata(
+            f"'{ad}' eklentisi {MAX_EKLENTI_BOYUTU} bayt boyut sınırını aşıyor", kod="BAS501"
+        )
+    dosya_imzasi = hashlib.sha256(kaynak).digest()
 
     with _DOSYA_ONBELLEGI_KILIDI:
         onbellek = _DOSYA_ONBELLEGI.get(anahtar)
@@ -99,8 +105,8 @@ def eklenti_dosyasindan(yol):
             return onbellek[1]
 
         # Dosyanın tam yolu modül adına katılır; aynı adlı iki proje eklentisi
-        # birbirini ezmez. sys.modules kaydı dataclass gibi standart araçların
-        # modül bilgisine erişebilmesi için exec öncesinde yapılır.
+        # birbirini ezmez. İçerik özeti, mtime/uzunluk aynı kalsa bile değişikliği
+        # yakalar. sys.modules kaydı dataclass gibi araçlar için exec öncesinde yapılır.
         karmasik = hashlib.sha256(os.fsencode(anahtar)).hexdigest()[:16]
         modul_adi = f"basit_eklenti_{ad}_{karmasik}"
         try:
@@ -111,8 +117,6 @@ def eklenti_dosyasindan(yol):
             import sys
             sys.modules[modul_adi] = modul
             try:
-                with open(anahtar, encoding="utf-8") as dosya:
-                    kaynak = dosya.read()
                 kod = compile(kaynak, anahtar, "exec")
                 exec(kod, modul.__dict__)
             except Exception:

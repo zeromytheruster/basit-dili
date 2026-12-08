@@ -2,7 +2,7 @@
 ; Derlemek için: ISCC.exe build\kurulum.iss (veya: python build\derle.py --kurulum)
 
 #define UygulamaAdi "Basit"
-#define UygulamaSurumu "1.2.0"
+#define UygulamaSurumu "1.2.1"
 #define Yayinci "Basit"
 #define ExeAdi "basit.exe"
 

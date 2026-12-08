@@ -73,12 +73,14 @@ Programda eklenti kullanmak için önce yükle:
 
 Yerleşik eklentiler: ag, dosya, duzenli, json, matematik, rastgele, sistem, zaman.
 İşlev listesi: yardim('matematik') gibi eklenti adını ver.
+ag_getir(url) yanıtı 16 MiB, ag_indir(url, yol) dosyayı 512 MiB ile sınırlar;
+ikisi de en_fazla_boyut parametresiyle daha düşük bir sınır alabilir.
 
 Proje eklentileri, programın yanında eklentiler/ad.py dosyası olarak bulunur.
 Python eklentileri bilgisayarında kod çalıştırır; yalnızca güvendiğin kaynaktan ekle.
 Eklenti mevcut işlev veya değişken adlarını sessizce ezemez. sistem eklentisindeki
 komut_calistir(komut, zaman_asimi=30) kabuk komutu çalıştırır; yalnızca güvendiğin
-komutları kullan ve süreyi saniye cinsinden belirt.
+komutları kullan ve süreyi saniye cinsinden belirt. Çıktı akışları ayrı ayrı 1 MiB ile sınırlıdır.
 IDE'deki Paketler sayfasından resmi Basit ve VS Code paketlerine ulaşabilirsin.""",
     "ide": """BASİT IDE
 

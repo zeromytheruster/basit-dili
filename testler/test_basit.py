@@ -265,6 +265,12 @@ class Lint(unittest.TestCase):
         self.assertEqual(satirlar[0]["kod"], "BAS101")
         self.assertEqual(satirlar[0]["satir"], 1)
 
+    def test_asiri_ic_ice_ifade_lint_prosesini_dusurmez(self):
+        kaynak = "(" * 2000 + "1" + ")" * 2000
+        kod, satirlar = self.lint(kaynak)
+        self.assertEqual(kod, 1)
+        self.assertEqual(satirlar[0]["kod"], "BAS601")
+
     def test_temiz_kod(self):
         kod, satirlar = self.lint("yaz('merhaba')\n")
         self.assertEqual((kod, satirlar), (0, []))
