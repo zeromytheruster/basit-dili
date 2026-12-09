@@ -1,0 +1,37 @@
+name: Siteyi GitHub Pages'te yayınla
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  yayinla:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Depoyu al
+        uses: actions/checkout@v4
+      - name: GitHub Pages'i hazırla
+        uses: actions/configure-pages@v5
+      - name: Site dosyalarını yükle
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - name: Siteyi yayınla
+        id: deployment
+        uses: actions/deploy-pages@v4
