@@ -112,6 +112,7 @@ def repl():
 YARDIM = f"""Basit {__version__} - Türkçe programlama dili
 
   basit program.basit       programı çalıştırır
+  python basit3d.py program.basit3d   3B sahne programını çalıştırır
   basit                     etkileşimli konsolu açar
   basit --yardim            kapsamlı yardım sayfası
   basit --surum             sürümü gösterir
@@ -209,6 +210,9 @@ def main():
             if sonuc != IDE_AC:
                 return sonuc
             _ideyi_ac()
+    if len(args) == 1 and args[0].casefold().endswith(".basit3d"):
+        # Panda3D penceresi ana iş parçacığında başlatılmalıdır.
+        return dosya_calistir(args[0])
     if len(args) == 1 and args[0].endswith(".basit"):
         return buyuk_yiginda_calistir(lambda: dosya_calistir(args[0]))
     print(YARDIM)

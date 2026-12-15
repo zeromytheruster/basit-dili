@@ -381,7 +381,7 @@ class IDE:
             return
         yol = filedialog.askopenfilename(
             parent=self.root, title="Basit programı aç",
-            filetypes=(("Basit programları", "*.basit"), ("Metin dosyaları", "*.txt"),
+            filetypes=(("Basit programları", ("*.basit", "*.basit3d")), ("Metin dosyaları", "*.txt"),
                        ("Tüm dosyalar", "*.*")),
         )
         if yol:
@@ -396,7 +396,7 @@ class IDE:
             yol = filedialog.asksaveasfilename(
                 parent=self.root, title="Basit programını kaydet", defaultextension=".basit",
                 initialfile="programim.basit",
-                filetypes=(("Basit programı", "*.basit"), ("Tüm dosyalar", "*.*")),
+                filetypes=(("Basit programları", ("*.basit", "*.basit3d")), ("Tüm dosyalar", "*.*")),
             )
             if not yol:
                 return False

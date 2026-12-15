@@ -1,10 +1,11 @@
 """Yerleşik eklentiler. Yeni bir yerleşik eklenti eklemek için:
 1) bu klasöre bir modül ekle, içinde KAYIT = Eklenti(...) olsun,
 2) aşağıdaki YERLESIK sözlüğüne kaydet."""
-from basit.eklentiler import ag, dosya, duzenli, json_eklenti, matematik, rastgele, sistem, zaman
+from basit.eklentiler import ag, basit3d, dosya, duzenli, json_eklenti, matematik, rastgele, sistem, zaman
 
 YERLESIK = {
     "ag": ag.KAYIT,
+    "basit3d": basit3d.KAYIT,
     "dosya": dosya.KAYIT,
     "duzenli": duzenli.KAYIT,
     "json": json_eklenti.KAYIT,

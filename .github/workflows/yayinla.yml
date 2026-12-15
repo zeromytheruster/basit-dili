@@ -2,6 +2,7 @@ name: Sürüm Yayınla
 
 on:
   push:
+    branches: [main]
     tags: ["v*"]
   workflow_dispatch:
     inputs:
@@ -47,6 +48,7 @@ jobs:
       - name: Bağımlılıkları kur
         run: |
           pip install pyinstaller
+          pip install -r basit3d-gereksinimler.txt
           choco install innosetup -y
       - name: Windows kurulumu ve VSIX derle
         run: python build/derle.py --kurulum
@@ -77,14 +79,20 @@ jobs:
       - name: PyInstaller ile derle
         run: |
           pip install pyinstaller
+          pip install -r basit3d-gereksinimler.txt
           python build/derle.py
+          cp editor/vscode/bin/Panda3D-LICENSE.txt editor/vscode/bin/Panda3D-LICENSE-${{ matrix.dosya }}.txt
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.dosya }}
-          path: editor/vscode/bin/${{ matrix.dosya }}
+          path: |
+            editor/vscode/bin/${{ matrix.dosya }}
+            editor/vscode/bin/Panda3D-LICENSE-${{ matrix.dosya }}.txt
 
   yayinla:
-    if: github.event.deleted != true
+    if: >-
+      github.event.deleted != true &&
+      (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch')
     needs: [derle-windows, derle-unix]
     runs-on: ubuntu-latest
     permissions:

@@ -2,7 +2,7 @@
   "name": "basit-dili",
   "displayName": "Basit Dili",
   "description": "Basit (Türkçe programlama dili): renklendirme, hata işaretleme, Ctrl+F5 ile çalıştırma",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "publisher": "basit",
   "repository": {
     "type": "git",
@@ -30,7 +30,8 @@
           "basit"
         ],
         "extensions": [
-          ".basit"
+          ".basit",
+          ".basit3d"
         ],
         "configuration": "./language-configuration.json"
       }
@@ -78,7 +79,7 @@
             "properties": {
               "program": {
                 "type": "string",
-                "description": "Çalıştırılacak .basit dosyası"
+                "description": "Çalıştırılacak .basit veya .basit3d dosyası"
               }
             }
           }
@@ -94,7 +95,7 @@
         "configurationSnippets": [
           {
             "label": "Basit: Dosyayı çalıştır",
-            "description": "Açık .basit dosyasını terminalde çalıştırır",
+            "description": "Açık Basit programını terminalde çalıştırır",
             "body": {
               "type": "basit",
               "request": "launch",

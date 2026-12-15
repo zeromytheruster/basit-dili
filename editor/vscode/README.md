@@ -1,11 +1,15 @@
 # Basit Dili - VS Code Uzantısı
 
-`.basit` dosyaları için:
+`.basit` ve `.basit3d` dosyaları için:
 
 - **Renklendirme**: anahtar kelimeler, metinler, `{değişken}` ara değerleri, sayılar, işlev adları, yerleşik işlevler ve eklentiler ayrı renklerde.
 - **Hata işaretleme**: sözdizimi hataları kırmızı dalgalı çizgiyle gösterilir. Üzerine gelince hata kodu ve açıklama görünür (ör. `BAS101`).
-- **Çalıştırma**: `F5`, `Ctrl+F5` ya da üstteki ▶ düğmesi, açık `.basit` dosyasını entegre terminalde çalıştırır. Dosya kaydedilmemişse VS Code önce kaydeder.
+- **Çalıştırma**: `F5`, `Ctrl+F5` ya da üstteki ▶ düğmesi, açık Basit dosyasını entegre terminalde çalıştırır. Dosya kaydedilmemişse VS Code önce kaydeder.
 - **Kod parçacıkları**: `eger`, `iken`, `her`, `islev`, `dene` yazıp Tab'a basarak blok iskeleti eklenir.
+
+`.basit3d` dosyalarını çalıştırmak için seçili Python ortamında Panda3D
+kurulmuş olmalıdır. Resmi VSIX çalıştırıcısı motoru paketin içinde taşır.
+Panda3D'nin BSD lisans metni VSIX paketine dahil edilir.
 
 Hata ayıklayıcı (breakpoint, adım adım) yoktur. F5 yalnızca programı çalıştırır.
 

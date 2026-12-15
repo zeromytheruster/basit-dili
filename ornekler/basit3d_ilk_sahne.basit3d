@@ -1,0 +1,9 @@
+# Basit3D ilk sahne: python basit.py ornekler/basit3d_ilk_sahne.basit3d
+eklenti basit3d
+sahne('İlk Basit3D sahnem', 960, 640, '#182235')
+zemin('zemin', 0, 12, 'gri')
+kutu('kutu', -2, 0, 1, 'turkuaz', 1.5, 1.5, 1.5)
+kure('top', 2, 0, 1, 'turuncu', 1.2)
+animasyon('kutu', 'donus', 0, 0, 360, 4)
+animasyon('top', 'konum', 2, 0, 3, 2)
+basit3d_oynat()

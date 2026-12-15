@@ -89,7 +89,7 @@ class BasitAdapter {
 
   calistir() {
     if (!this.program) {
-      this.olay("output", { category: "stderr", output: "Basit: çalıştırılacak .basit dosyası belirtilmedi.\n" });
+      this.olay("output", { category: "stderr", output: "Basit: çalıştırılacak .basit veya .basit3d dosyası belirtilmedi.\n" });
       this.olay("terminated");
       return;
     }

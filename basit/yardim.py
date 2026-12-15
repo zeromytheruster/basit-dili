@@ -91,6 +91,19 @@ indirme bağlantılarını, Yardım sayfası dil rehberini açar.
 Kısayollar: Ctrl+N yeni, Ctrl+O aç, Ctrl+S kaydet, Ctrl+F bul, F5 çalıştır.
 İsteğe bağlı Vim kipinde Esc normal kipi, i yazma kipini açar; :w kaydeder,
 :q çıkar, :wq kaydedip çıkar.""",
+    "basit3d": """BASİT3D
+
+3B sahne örneği: ornekler/basit3d_ilk_sahne.basit3d
+Çalıştır: python basit3d.py ornekler/basit3d_ilk_sahne.basit3d
+Şekiller: kutu(...), kure(...), zemin(...)
+Dönüşüm: konum(...), donus(...), olcek(...)
+Animasyon: animasyon(ad, 'konum'|'donus'|'olcek', x, y, z, saniye)
+Matematik: vektor_uzunlugu(x, y, z), mesafe3(x1, y1, z1, x2, y2, z2)
+Sahne penceresini aç: basit3d_oynat()
+
+Pencere motoru için Python 3.12–3.14 ve Panda3D gerekir:
+python -m pip install -r basit3d-gereksinimler.txt
+Ayrıntılı başvuru: docs/basit3d.md. Bu ilk sürümde tuş girdisi ve çarpışma yok.""",
 }
 
 

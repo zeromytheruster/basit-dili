@@ -79,6 +79,11 @@ Mantık işleçleri `ve`, `veya`, `degil`; sabitler `dogru`, `yanlis`, `bos`. T�
 | `ag` | `ag_getir`, `ag_indir` |
 | `sistem` | `isletim_sistemi`, `ortam_degiskeni`, `argumanlar`, `komut_calistir` |
 | `duzenli` | `eslesir_mi`, `eslesen`, `tumunu_bul`, `desen_degistir` |
+| `basit3d` | Basit3D 3B sahneleri, temel şekiller, animasyon ve vektör hesabı |
+
+Basit3D örneği ve kurulum adımları için [docs/basit3d.md](docs/basit3d.md) dosyasına bakın.
+3B pencere motoru `python -m pip install -r basit3d-gereksinimler.txt` komutuyla kurulur.
+`.basit3d` dosyaları `python basit3d.py dosya.basit3d` komutuyla çalıştırılır.
 
 Etkileşimli modda `yardim` veya `yardim()` yazınca kapsamlı yardım açılır. Bir işlevi
 `yardim('ad')` ile inceleyebilirsin. Masaüstü IDE için `basit --ide` komutunu kullan;
@@ -108,7 +113,7 @@ Her hata bir kod ile birlikte verilir, örneğin `Hata (satır 2, BAS301): İnde
 
 ## Editör desteği (VS Code)
 
-`editor/vscode/` klasörü, `.basit` dosyaları için renklendirme, kırmızı hata işaretleri, kod parçacıkları ve `Ctrl+F5` ile çalıştırma sağlayan bir VS Code eklentisi içerir. Kurulum için [editor/vscode/README.md](editor/vscode/README.md) dosyasına bakın.
+`editor/vscode/` klasörü, `.basit` ve `.basit3d` dosyaları için renklendirme, kırmızı hata işaretleri, kod parçacıkları ve `Ctrl+F5` ile çalıştırma sağlayan bir VS Code eklentisi içerir. Kurulum için [editor/vscode/README.md](editor/vscode/README.md) dosyasına bakın.
 
 ## Basit IDE
 
@@ -121,11 +126,14 @@ Eklenti, Python kurulu olmasa da çalışacak şekilde tasarlandı: programın k
 Basit'i Python kurmayan bilgisayarlarda da çalıştırmak için tek dosyaya paketleyebilirsin:
 
 ```
-pip install pyinstaller
+pip install pyinstaller -r basit3d-gereksinimler.txt
 python build/derle.py            # basit-win.exe / basit-macos / basit-linux üretir
 python build/derle.py --vsix     # ayrıca kurulabilir VS Code paketi üretir (Node.js gerekir)
 python build/derle.py --kurulum  # ayrıca Windows tek-tık kurulum (.exe) üretir (Inno Setup gerekir)
 ```
+
+Çalıştırıcı Panda3D'yi de içerdiğinden Basit3D sahneleri yayımlanan paketlerde çalışır.
+Panda3D'nin BSD lisansı kurulum klasöründe ve VS Code paketinin `bin/` klasöründe bulunur.
 
 Dosya `editor/vscode/bin/` klasörüne konur ve eklenti onu kullanır. Her işletim sistemi kendi dosyasını ister, bu yüzden derlemeyi hedef sistemde yapman gerekir.
 

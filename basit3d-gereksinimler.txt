@@ -1,0 +1,3 @@
+# Basit3D'nin isteğe bağlı pencere ve 3B çizim motoru.
+# Panda3D 1.10.16, CPython 3.12–3.14 ve yaygın masaüstü sistemleri destekler.
+panda3d==1.10.16

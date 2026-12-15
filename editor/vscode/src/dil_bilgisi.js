@@ -109,6 +109,19 @@ const ISLEVLER = {
   argumanlar: ["argumanlar() (sistem)", "Komut satırından verilen argümanları liste olarak verir."],
   komut_calistir: ["komut_calistir(komut) (sistem)", "Sistem komutu çalıştırır; kod, cikti ve hata içeren sözlük verir."],
 
+  // basit3d eklentisi
+  sahne: ["sahne(baslik, genislik, yukseklik, arka_plan)", "3B pencere ve arka planını ayarlar (basit3d)."],
+  kutu: ["kutu(ad, x, y, z, renk, en, yukseklik, derinlik)", "3B kutu oluşturur (basit3d)."],
+  kure: ["kure(ad, x, y, z, renk, boyut)", "3B küre oluşturur (basit3d)."],
+  zemin: ["zemin(ad, y, boyut, renk)", "Yatay sahne zemini oluşturur (basit3d)."],
+  konum: ["konum(ad, x, y, z)", "3B nesnenin konumunu ayarlar (basit3d)."],
+  donus: ["donus(ad, x, y, z)", "3B nesnenin dönüşünü dereceyle ayarlar (basit3d)."],
+  olcek: ["olcek(ad, x, y, z)", "3B nesnenin boyutunu ayarlar (basit3d)."],
+  animasyon: ["animasyon(ad, ozellik, x, y, z, saniye)", "Nesneyi konum, dönüş veya ölçü hedefinde canlandırır (basit3d)."],
+  vektor_uzunlugu: ["vektor_uzunlugu(x, y, z)", "3B vektör uzunluğunu hesaplar (basit3d)."],
+  mesafe3: ["mesafe3(x1, y1, z1, x2, y2, z2)", "İki 3B nokta arasındaki uzaklığı verir (basit3d)."],
+  basit3d_oynat: ["basit3d_oynat()", "Sahne penceresini açar (basit3d)."],
+
   // duzenli eklentisi
   eslesir_mi: ["eslesir_mi(desen, metin) (duzenli)", "Desenin metnin içinde geçip geçmediğini söyler."],
   eslesen: ["eslesen(desen, metin) (duzenli)", "Metinde desene uyan ilk parçayı verir, yoksa bos döndürür."],

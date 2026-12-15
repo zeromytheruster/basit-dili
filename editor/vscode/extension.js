@@ -3,8 +3,9 @@
 // - F5 / Ctrl+F5 / ▶ ile programı entegre terminalde çalıştırır (src/adapter.js).
 // Çalıştırılabilir dosya şu sırayla aranır:
 //   1) basit.calistiriciYolu ayarı
-//   2) eklentinin içindeki bin/ klasörü (Python gerekmez)
-//   3) .basit dosyasının yakınındaki basit.py (Python gerekir)
+//   2) .basit3d dosyasının yakınındaki basit3d.py (Python ve Panda3D gerekir)
+//   3) eklentinin içindeki bin/ klasörü (Python gerekmez)
+//   4) .basit dosyasının yakınındaki basit.py (Python gerekir)
 const vscode = require("vscode");
 const path = require("path");
 const fs = require("fs");
@@ -35,12 +36,31 @@ function basitPyBul(dosyaYolu) {
   return null;
 }
 
+function basit3dPyBul(dosyaYolu) {
+  let klasor = path.dirname(dosyaYolu);
+  for (let i = 0; i < 5; i++) {
+    const aday = path.join(klasor, "basit3d.py");
+    if (fs.existsSync(aday)) return aday;
+    const ust = path.dirname(klasor);
+    if (ust === klasor) break;
+    klasor = ust;
+  }
+  return null;
+}
+
 // Hangi programla çalışılacağını döndürür: { komut, onEk } ya da null.
 function calistiriciBul(dosyaYolu) {
   const ayar = vscode.workspace.getConfiguration("basit");
 
   const elle = ayar.get("calistiriciYolu");
   if (elle && fs.existsSync(elle)) return { komut: elle, onEk: [] };
+
+  if (dosyaYolu.toLowerCase().endsWith(".basit3d")) {
+    const basit3dPy = basit3dPyBul(dosyaYolu);
+    if (basit3dPy) {
+      return { komut: ayar.get("python") || "python", onEk: [basit3dPy] };
+    }
+  }
 
   if (eklentiKlasoru) {
     const paket = path.join(eklentiKlasoru, "bin", platformDosyasi());

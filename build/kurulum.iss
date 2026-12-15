@@ -2,7 +2,7 @@
 ; Derlemek için: ISCC.exe build\kurulum.iss (veya: python build\derle.py --kurulum)
 
 #define UygulamaAdi "Basit"
-#define UygulamaSurumu "1.2.1"
+#define UygulamaSurumu "1.2.2"
 #define Yayinci "Basit"
 #define ExeAdi "basit.exe"
 
@@ -39,6 +39,7 @@ Name: "vscode"; Description: "VS Code kuruluysa Basit Dili eklentisini otomatik 
 Source: "..\editor\vscode\bin\basit-win.exe"; DestDir: "{app}"; DestName: "{#ExeAdi}"; Flags: ignoreversion
 Source: "dist\basit-ide.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\third_party_licenses\Panda3D-LICENSE.txt"; DestDir: "{app}\licenses"; Flags: ignoreversion
 Source: "..\README.md"; DestDir: "{app}"; Flags: ignoreversion
 #if FileExists("basit-dili.vsix")
 Source: "basit-dili.vsix"; DestDir: "{app}"; Flags: ignoreversion

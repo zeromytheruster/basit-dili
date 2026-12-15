@@ -4,7 +4,7 @@ Basit'i Python'a ihtiyaç duymayan tek dosyalık bir çalıştırılabilir dosya
 çevirir ve VS Code eklentisinin içindeki bin/ klasörüne koyar.
 
 Kullanım (proje klasöründe):
-    pip install pyinstaller
+    pip install pyinstaller -r basit3d-gereksinimler.txt
     python build/derle.py            dosyayı üretir, eklentiye koyar
     python build/derle.py --vsix     ayrıca kurulabilir .vsix paketi üretir (Node.js gerekir)
     python build/derle.py --kurulum  ayrıca Windows için tek tık kurulum (.exe) üretir (Inno Setup gerekir)
@@ -27,6 +27,7 @@ KOK = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 BUILD = os.path.join(KOK, "build")
 EKLENTI = os.path.join(KOK, "editor", "vscode")
 EKLENTI_BIN = os.path.join(EKLENTI, "bin")
+PANDA3D_LISANSI = os.path.join(KOK, "third_party_licenses", "Panda3D-LICENSE.txt")
 
 
 def windows_mu():
@@ -48,11 +49,23 @@ def derle():
         print("PyInstaller bulunamadı. Önce şunu çalıştır: pip install pyinstaller")
         return None
 
+    try:
+        import panda3d  # noqa: F401
+    except ImportError:
+        print("Basit3D motoru bulunamadı. Önce şunu çalıştır: "
+              "pip install -r basit3d-gereksinimler.txt")
+        return None
+
     komut = [
         sys.executable, "-m", "PyInstaller",
         "--onefile", "--clean", "--noconfirm",
         "--name", "basit",
         "--paths", KOK,
+        "--collect-all", "panda3d",
+        "--collect-submodules", "direct.showbase",
+        "--collect-submodules", "direct.interval",
+        "--collect-submodules", "direct.task",
+        "--add-data", PANDA3D_LISANSI + os.pathsep + "licenses",
         "--distpath", os.path.join(BUILD, "dist"),
         "--workpath", os.path.join(BUILD, "work"),
         "--specpath", BUILD,
@@ -83,6 +96,7 @@ def ide_derle():
 
 def eklentiye_kopyala(kaynak):
     os.makedirs(EKLENTI_BIN, exist_ok=True)
+    shutil.copy2(PANDA3D_LISANSI, os.path.join(EKLENTI_BIN, "Panda3D-LICENSE.txt"))
     hedef = os.path.join(EKLENTI_BIN, hedef_dosya_adi())
     shutil.copy2(kaynak, hedef)
     os.chmod(hedef, 0o755)
