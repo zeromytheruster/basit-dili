@@ -343,3 +343,43 @@ def _yardim(ad=None):
         print(f"{ad} - {KAYIT.belgeler[ad]}")
         return
     print(f"'{ad}' adında bir işlev ya da eklenti yok. Liste için yardim() yaz.")
+
+
+# Liste yardımcılarının Basit adları ve yardım metinleri.
+from basit import degerler as _degerler
+
+for _ad in (
+    "liste_boyu", "liste_en_buyuk", "liste_en_kucuk", "liste_toplam",
+    "liste_ortalama", "liste_carpim", "liste_sirali_mi", "liste_terstir",
+    "liste_basla", "liste_bitir", "liste_iceriyor_mi", "liste_index",
+    "liste_birlestir", "liste_kes", "liste_ayir", "liste_duplikat_sil",
+    "liste_uzat", "liste_sirala",
+):
+    _f = getattr(_degerler, _ad)
+    # Kayıt dekoratörü işlevin adını da saklar.
+    KAYIT.islev(_ad, _f.__doc__)(_f)
+
+
+@KAYIT.islev("liste_map", "Listedeki her elemana işlevi uygular")
+def _liste_map(liste, f):
+    return _donustur(liste, f)
+
+
+@KAYIT.islev("liste_filtrele", "İşlevin doğru bulduğu liste elemanlarını seçer")
+def _liste_filtrele(liste, f):
+    return _suz(liste, f)
+
+
+@KAYIT.islev("liste_her_icinde", "Her eleman için indis, eleman ve işlev sonucunu verir")
+def _liste_her_icinde(liste, f):
+    if not isinstance(liste, list):
+        raise BasitHata("liste_her_icinde() liste ister", kod="BAS404")
+    y = aktif_yorumlayici()
+    return [[i, x, y.cagir(f, [x])] for i, x in enumerate(liste)]
+
+
+@KAYIT.islev("liste_max_min", "Listenin en büyük ve en küçük elemanını verir")
+def _liste_max_min(liste):
+    if not isinstance(liste, list) or not liste:
+        raise BasitHata("liste_max_min() boş olmayan liste ister", kod="BAS404")
+    return [_enbuyuk(liste), _enkucuk(liste)]

@@ -80,6 +80,7 @@ Mantık işleçleri `ve`, `veya`, `degil`; sabitler `dogru`, `yanlis`, `bos`. T�
 | `sistem` | `isletim_sistemi`, `ortam_degiskeni`, `argumanlar`, `komut_calistir` |
 | `duzenli` | `eslesir_mi`, `eslesen`, `tumunu_bul`, `desen_degistir` |
 | `basit3d` | Basit3D 3B sahneleri, temel şekiller, animasyon ve vektör hesabı |
+| `grafik` | Geometri hesapları, mesafe, üçgen ve çokgen alanı |
 
 Basit3D örneği ve kurulum adımları için [docs/basit3d.md](docs/basit3d.md) dosyasına bakın.
 3B pencere motoru `python -m pip install -r basit3d-gereksinimler.txt` komutuyla kurulur.

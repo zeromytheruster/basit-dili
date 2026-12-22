@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basit — Türkçe Programlama Dili</title>
+  <meta name="description" content="Basit: Türkçe yazılan, Türkçe hata mesajları veren, tek dosyalı modern bir programlama dili. Öğren, kodla, geliştir." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/png" href="../Basit Programlama Dili Logosu.png" />
+</head>
+<body>
+
+  <div id="giris-ekrani" class="giris-ekrani">
+    <span>BASİT</span>
+  </div>
+
+  <header class="ust-bilgi">
+    <div class="ust-bilgi-icerik">
+      <a href="index.html" class="marka">
+        <img src="../Basit Programlama Dili Logosu.png" alt="Basit" />
+        Basit
+      </a>
+      <ul class="ust-bilgi-linkler">
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="ogrenme.html">Öğren</a></li>
+        <li><a href="ornekler.html">Örnekler</a></li>
+        <li><a href="playground.html">Online Editör</a></li>
+        <li><a href="cv.html">Proje CV'si</a></li>
+        <li><a href="github.html">GitHub</a></li>
+      </ul>
+      <a href="https://github.com" target="_blank" rel="noopener" class="ust-bilgi-linkli-tus">İndir</a>
+      <button class="hamburger" aria-label="Menü">☰</button>
+    </div>
+  </header>
+  <div class="ust-soluk"></div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <span class="hero-etiket">Türkçe Programlama Dili</span>
+      <h1>Basit ile programlamaya başla</h1>
+      <p>
+        Basit, Türkçe anahtar kelimelere ve Türkçe hata mesajlarına sahip modern bir programlama dilidir.
+        Öğrenciler, eğitimciler ve Türkçe konuşan geliştiriciler için tasarlanmıştır.
+        Tek bir Python dosyasıyla çalışır, <code>eval</code> kullanmaz; lexer → ayıştırıcı → yorumlayıcı
+        mimarisiyle güvenli ve şeffaf bir şekilde çalışır.
+      </p>
+      <div class="hero-butonlar">
+        <a href="ogrenme.html" class="tus-ana">Öğrenmeye Başla</a>
+        <a href="ornekler.html" class="tus-ikincil">Örnekleri İncele</a>
+      </div>
+
+      <div class="kod-kutusu">
+        <div class="kod-kutusu-baslik">
+          <span>ornekler/01_merhaba.basit</span>
+          <div class="noktalar">
+            <div class="nokta"></div>
+            <div class="nokta"></div>
+            <div class="nokta"></div>
+          </div>
+        </div>
+        <div class="kod-kutusu-icerik">
+          <span class="kod-satiri"><span class="cmt"># İlk programım</span></span>
+          <span class="kod-satiri"><span class="var">isim</span> = <span class="fn">sor</span>('<span class="str">Adın ne? </span>')</span>
+          <span class="kod-satiri"><span class="fn">yaz</span>('<span class="str">Merhaba {isim}! Basit'e hoş geldin.</span>')</span>
+          <span class="kod-satiri"><span class="var">yas</span> = <span class="fn">sayi</span>(<span class="fn">sor</span>('<span class="str">Kaç yaşındasın? </span>'))</span>
+          <span class="kod-satiri"><span class="fn">yaz</span>('<span class="str">Gelecek yıl {yas + 1} yaşında olacaksın.</span>')</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEDEN BASIT -->
+    <section class="bolge" id="neden">
+      <div class="kapsayici">
+        <div class="baslik-blok orta">
+          <span class="ust-baslik">Neden Basit?</span>
+          <h2>Öğrenmesi Kolay, Güçlü, Sade</h2>
+          <p>
+            Basit, programlamaya ilk adımını atan bir öğrenci için anlaşılır, deneyimli bir geliştirici için ise
+            yeterince güçlü bir dildir. Aşağıda onun temel özelliklerini ve bu özelliklerin ne anlama geldiğini bulabilirsin.
+          </p>
+        </div>
+
+        <div class="ozellik-izgara">
+          <div class="kart">
+            <div class="kart-no">01</div>
+            <h3>Türkçe Anahtar Kelimeler</h3>
+            <p>
+              Tüm komutlar Türkçedir: <code>yaz</code>, <code>sor</code>, <code>islev</code>, <code>eger</code>,
+              <code>bitti</code>, <code>degilse</code>, <code>tekrar</code>, <code>iken</code>, <code>her</code>,
+              <code>dondur</code>. İngilizce bilme zorunluluğu yoktur. Türkçe karakterli yazımlar da kabul edilir
+              (<code>eğer</code>, <code>işlev</code>, <code>değilse</code>).
+            </p>
+          </div>
+
+          <div class="kart">
+            <div class="kart-no">02</div>
+            <h3>Türkçe Hata Mesajları</h3>
+            <p>
+              Her hata satır numarası ve koduyla birlikte verilir. Örneğin
+              <code>Hata (satır 2, BAS301): İndeks sınır dışında</code>. Hata kodları dilin türünü söyler:
+              1 yazım, 2 tanımsız isim, 3 sınır/bölme, 4 tür hataları. Böylece hata ayıklama hızlı ve anlaşılır olur.
+            </p>
+          </div>
+
+          <div class="kart">
+            <div class="kart-no">03</div>
+            <h3>Eklenti Sistemi</h3>
+            <p>
+              Yerleşik eklentiler: <code>matematik</code>, <code>rastgele</code>, <code>dosya</code>,
+              <code>zaman</code>, <code>json</code>, <code>ag</code>, <code>sistem</code>, <code>duzenli</code>.
+              Eklentiler <code>eklenti ad</code> ile yüklenir. Kendi eklentinizi Python ile yazabilirsiniz;
+              çekirdeğe dokunmadan programınıza eklersiniz.
+            </p>
+          </div>
+
+          <div class="kart">
+            <div class="kart-no">04</div>
+            <h3>Editör Desteği</h3>
+            <p>
+              VS Code eklentisi ile <code>.basit</code> dosyalarına renklendirme, kırmızı hata işaretleri,
+              kod parçacıkları ve <code>Ctrl+F5</code> ile çalıştırma desteği sunar. Ayrıca masaüstü
+              <code>Basit IDE</code> ile renkli editör, satır numaraları ve F5 ile çalıştırma vardır.
+            </p>
+          </div>
+
+          <div class="kart">
+            <div class="kart-no">05</div>
+            <h3>Tek Dosya, Sıfır Kurulum</h3>
+            <p>
+              Tüm dil <code>basit.py</code> içinde barındırılır. Python kurmayan bilgisayarlar için
+              PyInstaller ile tek dosyalık çalıştırılabilir (<code>.exe</code>) üretebilirsiniz.
+              <code>eval</code> kullanılmaz; mimari açık ve denetlenebilirdir.
+            </p>
+          </div>
+
+          <div class="kart">
+            <div class="kart-no">06</div>
+            <h3>MIT Lisansı</h3>
+            <p>
+              Özgür ve açık kaynaklıdır. Kendi projelerinizde, okulunuzda veya iş yerinizde serbestçe
+              kullanabilir, değiştirebilir ve dağıtabilirsiniz. Telif hakkı © 2026 Kürşat.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DİL ÖZETİ -->
+    <section class="bolge" id="dil">
+      <div class="kapsayici">
+        <div class="baslik-blok">
+          <span class="ust-baslik">Dil Referansı</span>
+          <h2>En Kullanılan Komutlar</h2>
+          <p>
+            Basit'te her işlem tek bir satırda yazılır. Aşağıda dilin en çok kullanılan yapıları ve
+            bunların Türkçe karşılıkları yer alıyor. Her biri, ne işe yaradığını ve nasıl kullanıldığını anlatır.
+          </p>
+        </div>
+
+        <div class="tablo-kapsayici">
+          <table>
+            <thead>
+              <tr>
+                <th>Ne yapmak istiyorsun</th>
+                <th>Yaz</th>
+                <th>Açıklama</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Ekrana yazdır</td>
+                <td><code>yaz('Merhaba')</code></td>
+                <td>Verilen değerleri boşlukla ayırıp ekrana yazar, sonunda satır sonu koyar.</td>
+              </tr>
+              <tr>
+                <td>Kullanıcıdan al</td>
+                <td><code>ad = sor('Adın? ')</code></td>
+                <td>Ekrana soru yazar ve kullanıcının girdiğini metin olarak verir.</td>
+              </tr>
+              <tr>
+                <td>Sayıya çevir</td>
+                <td><code>n = sayi(sor('Sayı: '))</code></td>
+                <td>Metni ya da değeri sayıya çevirir. Virgüllü yazımı da kabul eder (4,5).</td>
+              </tr>
+              <tr>
+                <td>Koşul</td>
+                <td><code>eger x &gt; 3</code> … <code>degilse</code> … <code>bitti</code></td>
+                <td>Koşula göre dallanma yapar. <code>eger</code>, <code>degilse eger</code>, <code>degilse</code> kullanılır.</td>
+              </tr>
+              <tr>
+                <td>Sabit sayıda tekrar</td>
+                <td><code>tekrar 3 kez</code> … <code>bitti</code></td>
+                <td>Bir bloğu belirli sayıda çalıştırır.</td>
+              </tr>
+              <tr>
+                <td>Listede dolaş</td>
+                <td><code>her m icinde liste</code> … <code>bitti</code></td>
+                <td>Listedeki her eleman için işlem yapar.</td>
+              </tr>
+              <tr>
+                <td>Koşul sürdükçe</td>
+                <td><code>iken x &lt; 10</code> … <code>bitti</code></td>
+                <td>Koşul doğru olduğu sürece bloğu tekrarlar.</td>
+              </tr>
+              <tr>
+                <td>Liste</td>
+                <td><code>[1, 2, 3]</code>, <code>ekle(l, 4)</code>, <code>l[0]</code></td>
+                <td>Sıralı değerler topluluğu. İndeks 0'dan başlar, <code>-1</code> sondadır.</td>
+              </tr>
+              <tr>
+                <td>Sözlük</td>
+                <td><code>{'ad': 'Ali'}</code>, <code>s['ad']</code></td>
+                <td>Anahtar ile değer eşleştirir. <code>anahtarlar(s)</code> anahtarları listeler.</td>
+              </tr>
+              <tr>
+                <td>İşlev</td>
+                <td><code>islev topla(a, b)</code> … <code>dondur a + b</code> … <code>bitti</code></td>
+                <td>Bir işe isim verir, sonuç <code>dondur</code> ile geri verilir.</td>
+              </tr>
+              <tr>
+                <td>Varsayılan parametre</td>
+                <td><code>islev selam(ad='Dünya')</code> … <code>bitti</code></td>
+                <td>Parametre verilmezse varsayılan değer kullanılır.</td>
+              </tr>
+              <tr>
+                <td>Adsız işlev</td>
+                <td><code>islev(x) -&gt; x * 2</code></td>
+                <td>Kısa, tek satırlık işlev tanımı.</td>
+              </tr>
+              <tr>
+                <td>Dilimleme</td>
+                <td><code>liste[1:3]</code>, <code>metin[:4]</code></td>
+                <td>Liste ve metinlerden alt dizi alır.</td>
+              </tr>
+              <tr>
+                <td>Hata yakala</td>
+                <td><code>dene</code> … <code>yakala h</code> … <code>bitti</code></td>
+                <td>Programı çökmeden hataları yönetir.</td>
+              </tr>
+              <tr>
+                <td>Hata üret</td>
+                <td><code>firlat('Mesaj')</code></td>
+                <td>Verilen mesajla bir hata üretir; <code>dene/yakala</code> ile yakalanabilir.</td>
+              </tr>
+              <tr>
+                <td>Eklenti yükle</td>
+                <td><code>eklenti matematik</code></td>
+                <td><code>karekok</code>, <code>sin</code>, <code>pi</code> gibi işlevleri ekler.</td>
+              </tr>
+              <tr>
+                <td>Yorum</td>
+                <td><code># bu bir yorumdur</code></td>
+                <td><code>#</code> işaretinden sonrası okunmaz.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="bilgi-kutu" style="max-width:900px; margin:2rem auto 0;">
+          <strong>Mantık işleçleri:</strong> <code>ve</code>, <code>veya</code>, <code>degil</code>.
+          <strong>Sabitler:</strong> <code>dogru</code>, <code>yanlis</code>, <code>bos</code>.
+          Türkçe karakterli yazımlar da kabul edilir (<code>eğer</code>, <code>işlev</code>, <code>değilse</code>).
+        </div>
+      </div>
+    </section>
+
+    <!-- EKLENTİLER -->
+    <section class="bolge" id="eklentiler">
+      <div class="kapsayici">
+        <div class="baslik-blok">
+          <span class="ust-baslik">Eklenti Sistemi</span>
+          <h2>Dilinizi Genişletin</h2>
+          <p>
+            Basit'te birçok işlev eklentilerdedir. Eklenti, işlevlerini ve sabitlerini bir Python modülünde
+            toplayan bir yapıdır. <code>eklenti ad</code> ile yüklenir ve programınızda doğrudan kullanılır.
+          </p>
+        </div>
+
+        <div class="tablo-kapsayici">
+          <table>
+            <thead>
+              <tr>
+                <th>Eklenti</th>
+                <th>İçerik</th>
+                <th>Açıklama</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>matematik</code></td>
+                <td><code>pi</code>, <code>e</code>, <code>karekok</code>, <code>sin</code>, <code>cos</code>, <code>tan</code>, <code>log</code>, <code>taban</code>, <code>tavan</code>, <code>faktoriyel</code></td>
+                <td>Matematiksel işlemler ve sabitler.</td>
+              </tr>
+              <tr>
+                <td><code>rastgele</code></td>
+                <td><code>rastgele(a, b)</code>, <code>sec(liste)</code>, <code>karistir(liste)</code></td>
+                <td>Rastgele sayı üretimi ve liste işlemleri.</td>
+              </tr>
+              <tr>
+                <td><code>dosya</code></td>
+                <td><code>dosya_oku</code>, <code>dosya_yaz</code>, <code>dosya_ekle</code>, <code>dosya_var_mi</code>, <code>dosya_sil</code></td>
+                <td>Dosya okuma ve yazma işlemleri.</td>
+              </tr>
+              <tr>
+                <td><code>zaman</code></td>
+                <td><code>simdi</code>, <code>bekle</code>, <code>tarih</code>, <code>saat</code></td>
+                <td>Zaman ve tarih işlemleri.</td>
+              </tr>
+              <tr>
+                <td><code>json</code></td>
+                <td><code>json_coz</code>, <code>json_yap</code></td>
+                <td>JSON verisi ayrıştırma ve oluşturma.</td>
+              </tr>
+              <tr>
+                <td><code>ag</code></td>
+                <td><code>ag_getir</code>, <code>ag_indir</code></td>
+                <td>Ağ üzerinden veri indirme.</td>
+              </tr>
+              <tr>
+                <td><code>sistem</code></td>
+                <td><code>isletim_sistemi</code>, <code>ortam_degiskeni</code>, <code>argumanlar</code>, <code>komut_calistir</code></td>
+                <td>Sistem bilgisi ve komut çalıştırma.</td>
+              </tr>
+              <tr>
+                <td><code>duzenli</code></td>
+                <td><code>eslesir_mi</code>, <code>eslesen</code>, <code>tumunu_bul</code>, <code>desen_degistir</code></td>
+                <td>Düzenli ifade (regex) işlemleri.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- İNDİR -->
+    <section class="bolge" id="indir">
+      <div class="kapsayici">
+        <div class="baslik-blok orta">
+          <span class="ust-baslik">Hemen Başla</span>
+          <h2>Kurulum ve İlk Adım</h2>
+          <p>
+            Python 3 gereklidir (3.12 ile test edildi). Aşağıdaki komutlarla projeyi indirip
+            ilk programınızı çalıştırabilirsiniz.
+          </p>
+        </div>
+
+        <div class="detay-izgara" style="max-width:900px; margin:0 auto;">
+          <div class="detay-kart">
+            <h4>1 · Projeyi İndir</h4>
+            <pre>git clone https://github.com/kullanici/basit-dili.git
+cd basit-dili</pre>
+          </div>
+          <div class="detay-kart">
+            <h4>2 · Programı Çalıştır</h4>
+            <pre>python basit.py ornekler/01_merhaba.basit</pre>
+          </div>
+          <div class="detay-kart">
+            <h4>3 · IDE'yi Aç</h4>
+            <pre>python basit.py --ide</pre>
+          </div>
+          <div class="detay-kart">
+            <h4>4 · Etkileşimli Mod</h4>
+            <pre>python basit.py
+# cik yazarak çık</pre>
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-top:2.5rem;">
+          <a href="https://github.com" target="_blank" rel="noopener" class="tus-ana">GitHub'dan İndir</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="alt-bilgi">
+    <div class="alt-icerik">
+      <div>
+        <div class="alt-bas">Basit</div>
+        <p style="color:var(--gr-40); font-size:0.92rem; line-height:1.8;">
+          Türkçe yazılan, Türkçe hata mesajları veren modern bir programlama dili.
+          Tek dosyalı, eklenti destekli ve MIT lisanslıdır.
+        </p>
+      </div>
+      <div>
+        <div class="alt-bas">Sayfalar</div>
+        <ul class="alt-liste">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="ogrenme.html">Öğren</a></li>
+          <li><a href="ornekler.html">Örnekler</a></li>
+          <li><a href="playground.html">Online Editör</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="alt-bas">Kaynaklar</div>
+        <ul class="alt-liste">
+          <li><a href="cv.html">Proje CV'si</a></li>
+          <li><a href="github.html">GitHub</a></li>
+          <li><a href="https://github.com" target="_blank" rel="noopener">Kaynak Kod</a></li>
+          <li><a href="../CONTRIBUTING.md">Katkı Rehberi</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="alt-cizgi">
+      <div class="sosyal">
+        <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+        <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter">Twitter</a>
+      </div>
+      <p>© 2026 Kürşat · MIT Lisansı · Basit Programlama Dili</p>
+    </div>
+  </footer>
+
+  <button id="asistan-ac" class="asistan-ac" title="AI Asistanı">AI</button>
+  <div id="asistan-kutu" class="asistan-kutu gizli">
+    <div class="asistan-bas">
+      <span>Basit AI Asistanı</span>
+      <button id="asistan-kapat" class="asistan-kapat" aria-label="Kapat">✕</button>
+    </div>
+    <div id="asistan-sohbet" class="asistan-sohbet">
+      <div class="so-msg bot">Merhaba. Basit hakkında sorularını bekliyorum. Kurulum, örnek, eklenti, hata kodları veya katkı konularında yardımcı olabilirim.</div>
+    </div>
+    <form id="asistan-giris">
+      <input id="asistan-input" type="text" placeholder="Sorunu yazın…" />
+      <button type="submit">➤</button>
+    </form>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

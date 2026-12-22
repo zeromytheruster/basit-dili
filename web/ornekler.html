@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Örnekler — Basit Programlama Dili</title>
+  <meta name="description" content="Basit dilinde hazır örnek programlar: merhaba, rehber, sayı tahmin, not ortalaması, asal sayılar, kelime sayacı, görev listesi, FizzBuzz, hesap makinesi ve eklenti örneği." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/png" href="../Basit Programlama Dili Logosu.png" />
+</head>
+<body>
+
+  <div id="giris-ekrani" class="giris-ekrani">
+    <span>BASİT</span>
+  </div>
+
+  <header class="ust-bilgi">
+    <div class="ust-bilgi-icerik">
+      <a href="index.html" class="marka">
+        <img src="../Basit Programlama Dili Logosu.png" alt="Basit" />
+        Basit
+      </a>
+      <ul class="ust-bilgi-linkler">
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="ogrenme.html">Öğren</a></li>
+        <li><a href="ornekler.html">Örnekler</a></li>
+        <li><a href="playground.html">Online Editör</a></li>
+        <li><a href="cv.html">Proje CV'si</a></li>
+        <li><a href="github.html">GitHub</a></li>
+      </ul>
+      <a href="https://github.com" target="_blank" rel="noopener" class="ust-bilgi-linkli-tus">İndir</a>
+      <button class="hamburger" aria-label="Menü">☰</button>
+    </div>
+  </header>
+  <div class="ust-soluk"></div>
+
+  <main>
+    <section class="bolge" style="border-top:none;">
+      <div class="kapsayici">
+        <div class="baslik-blok orta">
+          <span class="ust-baslik">Hazır Programlar</span>
+          <h2>Örnek Kod Arşivi</h2>
+          <p>
+            Dilin sunduğu her özelliği gösteren, gerçek ve çalıştırılabilir örnekler. Her örnek
+            hangi konuyu içerdiğini ve ne işe yaradığını açıklar. "Yükle &amp; Dene" ile online editörde açabilirsin;
+            "Görüntüle" ile kodun tamamını inceleyebilirsin.
+          </p>
+        </div>
+
+        <div class="ornek-izgara">
+
+          <!-- 01 -->
+          <div class="ornek-kart">
+            <div class="ornek-kart-bas">
+              <h4>01 · Merhaba Dünya</h4>
+              <span class="ornek-rozet">Başlangıç</span>
+            </div>
+            <div class="ornek-kart-govde">
+              <p>
+                <strong>Ne yapıyor:</strong> Kullanıcıdan isim ve yaş alıp ekrana selam veren ilk program.
+                <code>sor</code> ile girdi alır, <code>sayi</code> ile metni sayıya çevirir,
+                <code>{}</code> ile metnin içine ifade koyar.
+              </p>
+              <div class="ornek-kod"># İlk programım
+isim = sor('Adın ne? ')
+yaz('Merhaba {isim}! Basit'e hoş geldin.')
+yas = sayi(sor('Kaç yaşındasın? '))
+yaz('Gelecek yıl {yas + 1} yaşında olacaksın.')</div>
+            </div>
+            <div class="ornek-alt">
+              <button class="birincil">Yükle &amp; Dene</button>
+              <button>Görüntüle</button>
+            </div>
+          </div>
+
+          <!-- 02 -->
+          <div class="ornek-kart">
+            <div class="ornek-kart-bas">
+              <h4>02 · Telefon Rehberi</h4>
+              <span class="ornek-rozet">Ara Seviye</span>
+            </div>
+            <div class="ornek-kart-govde">
+              <p>
+                <strong>Ne yapıyor:</strong> Sözlük, işlevler ve menü tabanlı etkileşimli bir telefon rehberi.
+                Kişileri sözlükte saklar, ekler, arar ve listeler. <code>iken dogru</code> ile sonsuz menü döngüsü kurar.
+              </p>
+              <div class="ornek-kod"># Telefon rehberi: sözlük, döngü, menü
+rehber = {}
+
+islev ekle_kisi()
+    ad = sor('Ad: ')
+    tel = sor('Telefon: ')
+    rehber[ad] = tel
+    yaz('Kaydedildi:', ad)
+bitti
+
+islev ara_kisi()
+    ad = sor('Aranan ad: ')
+    eger icerir(rehber, ad)
+        yaz('{ad}: {rehber[ad]}')
+    degilse
+        yaz('Bulunamadı.')
+    bitti
+bitti
+
+iken dogru
+    yaz('1) Ekle  2) Ara  3) Listele  4) Çıkış')
+    secim = sor('Seçim: ')
+    eger secim == '1'
+        ekle_kisi()
+    degilse eger secim == '2'
+        ara_kisi()
+    degilse eger secim == '3'
+        listele()
+    degilse eger secim == '4'
+        yaz('Görüşürüz!')
+        dur
+    degilse
+        yaz('Geçersiz seçim.')
+    bitti
+bitti</div>
+            </div>
+            <div class="ornek-alt">
+              <button class="birincil">Yükle &amp; Dene</button>
+              <button>Görüntüle</button>
+            </div>
+          </div>
+
+          <!-- 03 -->
+          <div class="ornek-kart">
+            <div class="ornek-kart-bas">
+              <h4>03 · Sayı Tahmin Oyunu</h4>
+              <span class="ornek-rozet">Oyun</span>
+            </div>
+            <div class="ornek-kart-govde">
+              <p>
+                <strong>Ne yapıyor:</strong> 1-100 arasında rastgele bir sayı tutar ve kullanıcıya
+                ipuçları verir. <code>dene/yakala</code> ile hatalı girdiyi yakalar,
+                <code>devam</code> ile turu atlar, <code>dur</code> ile oyunu bitirir.
+              </p>
+              <div class="ornek-kod"># Sayı tahmin oyunu
+eklenti rastgele
+
+gizli = rastgele(1, 100)
+deneme = 0
+yaz('1 ile 100 arasında bir sayı tuttum.')
+
+iken dogru
+    dene
+        tahmin = sayi(sor('Tahminin: '))
+    yakala mesaj
+        yaz('Lütfen bir sayı gir.')
+        devam
+    bitti
+    deneme += 1
+    eger tahmin &lt; gizli
+        yaz('Daha büyük!')
+    degilse eger tahmin &gt; gizli
+        yaz('Daha küçük!')
+    degilse
+        yaz('Tebrikler! {deneme} denemede buldun.')
+        dur
+    bitti
+bitti</div>
+            </div>
+            <div class="ornek-alt">
+              <button class="birincil">Yükle &amp; Dene</button>
+              <button>Görüntüle</button>
+            </div>
+          </div>
+
+          <!-- 04 -->
+          <div class="ornek-kart">
+            <div class="ornek-kart-bas">
+              <h4>04 · Not Ortalaması</h4>
+              <span class="ornek-rozet">Listeler</span>
+            </div>
+            <div class="ornek-kart-govde">
+              <p>
+                <strong>Ne yapıyor:</strong> Kullanıcıdan notlar alır, 0-100 aralığını kontrol eder,
+                ortalama, en yüksek ve en düşüğü hesaplar. <code>firlat</code> ile hata üretir,
+                <code>dene/yakala</code> ile yakalar.
+              </p>
+              <div class="ornek-kod"># Not ortalaması: liste, toplam, en büyük/küçük
+islev gectimi(n)
+    dondur n &gt;= 50
+bitti
+
+notlar = []
+iken dogru
+    girdi = sor('Not (bitirmek için boş bırak): ')
+    eger girdi == ''
+        dur
+    bitti
+    dene
+        n = sayi(girdi)
+        eger n &lt; 0 veya n &gt; 100
+            firlat('Not 0-100 arasında olmalı')
+        bitti
+        ekle(notlar, n)
+    yakala hata
+        yaz('Geçersiz:', hata)
+    bitti
+bitti
+
+eger uzunluk(notlar) == 0
+    yaz('Hiç not girilmedi.')
+degilse
+    ort = toplam(notlar) / uzunluk(notlar)
+    yaz('Notlar:', sirala(notlar))
+    yaz('Ortalama:', yuvarla(ort, 2))
+    yaz('En yüksek:', enbuyuk(notlar), '| En düşük:', enkucuk(notlar))
+bitti</div>
+            </div>
+            <div class="ornek-alt">
+              <button class="birincil">Yükle &amp; Dene</button>
+              <button>Görüntüle</button>
+            </div>
+          </div>
+
+          <!-- 05 -->
+          <div class="ornek-kart">
+            <div class="ornek-kart-bas">
+              <h4>05 · Asal Sayılar</h4>
+              <span class="ornek-rozet">Matematik</span>
+            </div>
+            <div class="ornek-kart-govde">
+              <p>
+                <strong>Ne yapıyor:</strong> Belirli bir limite kadar asal sayıları bulur ve toplar.
+                <code>suz</code> işlevi bir listede koşula uyanları filtreler.
+                Özyineleme ve <code>aralik</code> kullanır.
+              </p>
+              <div class="ornek-kod"># Asal sayılar
+eklenti matematik
+
+islev asal_mi(n)
+    eger n &lt; 2
+        dondur yanlis
+    bitti
+    i = 2
+    iken i * i &lt;= n
+        eger n % i == 0
+            dondur yanlis
+        bitti
+        i += 1
+    bitti
+    dondur dogru
+bitti
+
+limit = 60
+asallar = suz(aralik(1, limit + 1), asal_mi)
+yaz('{limit} sayısına kadar {uzunluk(asallar)} asal sayı var:')
+yaz(asallar)
+yaz('Toplamları:', toplam(asallar))</div>
+            </div>
+            <div class="ornek-alt">
+              <button class="birincil">Yükle &amp; Dene</button>
+              <button>Görüntüle</button>
+            </div>
+          </div>
+
+          <!-- 06 -->
+          <div class="ornek-kart">
+            <div class="ornek-kart-bas">
+              <h4>06 · Kelime Sayacı</h4>
+              <span class="ornek-rozet">Sözlükler</span>
+            </div>
+            <div class="ornek-kart-govde">
+              <p>
+                <strong>Ne yapıyor:</strong> Bir metindeki kelime sıklıklarını sözlükle tutar ve
+                sıralı olarak listeler. <code>bol</code> metni parçalar, <code>al</code> varsayılan değer döndürür.
+              </p>
+              <div class="ornek-kod"># Kelime sayacı: sözlük ile sıklık tablosu
+metin_ = 'bir elma bir armut bir elma daha elma'
+sayac = {}
+her kelime icinde bol(metin_, ' ')
+    sayac[kelime] = al(sayac, kelime, 0) + 1
+bitti
+
+yaz('Kelime sıklıkları:')
+her kelime icinde sirala(anahtarlar(sayac))
+    yaz('  {kelime}: {"*" * sayac[kelime]} ({sayac[kelime]})')
+bitti</div>
+            </div>
+            <div class="ornek-alt">
+              <button class="birincil">Yükle &amp; Dene</button>
+              <button>Görüntüle</button>
+            </div>
+          </div>
+
+          <!-- 07 -->
+          <div class="ornek-kart">
+            <div class="ornek-kart-bas">
+              <h4>07 · Görev Listesi</h4>
+              <span class="ornek-rozet">Dosya İşlemleri</span>
+            </div>
+            <div class="ornek-kart-govde">
+              <p>
+                <strong>Ne yapıyor:</strong> Görevleri metin dosyasında kalıcı olarak saklar.
+                <code>eklenti dosya</code> ile <code>dosya_oku</code>, <code>dosya_yaz</code>,
+                <code>dosya_var_mi</code> kullanılır. Ekle, sil ve çıkış komutlarıyla çalışır.
+              </p>
+              <div class="ornek-kod"># Görev listesi: dosyada kalıcı saklama
+eklenti dosya
+DOSYA = 'gorevler.txt'
+
+islev yukle()
+    eger degil dosya_var_mi(DOSYA)
+        dondur []
+    bitti
+    icerik = kirp(dosya_oku(DOSYA))
+    eger icerik == ''
+        dondur []
+    bitti
+    dondur bol(icerik, '\n')
+bitti
+
+islev kaydet(gorevler)
+    dosya_yaz(DOSYA, birlestir(gorevler, '\n'))
+bitti
+
+gorevler = yukle()
+yaz('Kayıtlı {uzunluk(gorevler)} görev var.')
+iken dogru
+    yaz('')
+    sira = 1
+    her g icinde gorevler
+        yaz('  {sira}. {g}')
+        sira += 1
+    bitti
+    komut = sor('(e)kle, (s)il, (q) çıkış: ')
+    eger komut == 'e'
+        ekle(gorevler, sor('Görev: '))
+        kaydet(gorevler)
+    degilse eger komut == 's'
+        dene
+            sil(gorevler, sayi(sor('Kaçıncı? ')) - 1)
+            kaydet(gorevler)
+        yakala h
+            yaz('Silinemedi:', h)
+        bitti
+    degilse eger komut == 'q'
+        dur
+    bitti
+bitti</div>
+            </div>
+            <div class="ornek-alt">
+              <button class="birincil">Yükle &amp; Dene</button>
+              <button>Görüntüle</button>
+            </div>
+          </div>
+
+          <!-- 08 -->
+          <div class="ornek-kart">
+            <div class="ornek-kart-bas">
+              <h4>08 · Dil Göstergesi</h4>
+              <span class="ornek-rozet">İleri Seviye</span>
+            </div>
+            <div class="ornek-kart-govde">
+              <p>
+                <strong>Ne yapıyor:</strong> Fibonacci, faktöriyel, FizzBuzz, kapanışlar (closure)
+                ve metin işlemleri demosu. Dilin tüm gücünü tek bir programda gösterir.
+              </p>
+              <div class="ornek-kod"># Basit dilinin gösterisi
+eklenti matematik
+
+islev fib(n)
+    eger n &lt; 2
+        dondur n
+    bitti
+    dondur fib(n - 1) + fib(n - 2)
+bitti
+
+yaz('fib(20) =', fib(20))
+
+sayilar = []
+her i icinde aralik(1, 16)
+    eger i % 15 == 0
+        ekle(sayilar, 'FizzBuzz')
+    degilse eger i % 3 == 0
+        ekle(sayilar, 'Fizz')
+    degilse eger i % 5 == 0
+        ekle(sayilar, 'Buzz')
+    degilse
+        ekle(sayilar, i)
+    bitti
+bitti
+yaz(sayilar)
+
+n = 0
+toplam_ = 0
+iken dogru
+    n += 1
+    eger n % 2 == 0
+        devam
+    bitti
+    eger n &gt; 9
+        dur
+    bitti
+    toplam_ += n
+bitti
+yaz('Tek sayıların toplamı:', toplam_)</div>
+            </div>
+            <div class="ornek-alt">
+              <button class="birincil">Yükle &amp; Dene</button>
+              <button>Görüntüle</button>
+            </div>
+          </div>
+
+          <!-- 09 -->
+          <div class="ornek-kart">
+            <div class="ornek-kart-bas">
+              <h4>09 · Hesap Makinesi</h4>
+              <span class="ornek-rozet">Uygulama</span>
+            </div>
+            <div class="ornek-kart-govde">
+              <p>
+                <strong>Ne yapıyor:</strong> Toplama, çıkarma ve karekök işlemleri yapan basit
+                hesap makinesi. <code>eklenti matematik</code> ile <code>karekok</code> kullanılır.
+                Kullanıcı seçimine göre dallanır.
+              </p>
+              <div class="ornek-kod"># Hesap makinesi
+eklenti matematik
+
+yaz("İşlem seç: Toplama / Çıkarma / Karekök")
+secim = sor("Seçim: ")
+
+eger secim == "Toplama"
+    a = sayi(sor("Birinci sayı: "))
+    b = sayi(sor("İkinci sayı: "))
+    yaz("Sonuç: {a + b}")
+degilse eger secim == "Çıkarma"
+    a = sayi(sor("Birinci sayı: "))
+    b = sayi(sor("İkinci sayı: "))
+    yaz("Sonuç: {a - b}")
+degilse eger secim == "Karekök"
+    a = sayi(sor("Sayı: "))
+    yaz("Sonuç: {karekok(a)}")
+degilse
+    yaz("Bilinmeyen işlem: {secim}")
+bitti</div>
+            </div>
+            <div class="ornek-alt">
+              <button class="birincil">Yükle &amp; Dene</button>
+              <button>Görüntüle</button>
+            </div>
+          </div>
+
+          <!-- Eklenti -->
+          <div class="ornek-kart">
+            <div class="ornek-kart-bas">
+              <h4>Eklenti Örneği</h4>
+              <span class="ornek-rozet">Eklenti Sistemi</span>
+            </div>
+            <div class="ornek-kart-govde">
+              <p>
+                <strong>Ne yapıyor:</strong> Programın yanında bulunan <code>eklentiler/selamlama.py</code>
+                eklentisinin kullanımı. Kullanıcı kendi eklentisini yazabilir; çekirdeğe dokunmadan
+                <code>eklenti ad</code> ile yükler.
+              </p>
+              <div class="ornek-kod"># Proje eklentisi kullanımı
+eklenti selamlama
+
+ad = sor('Adın ne? ')
+yaz(selamla(ad))
+yaz('Adın {kac_harf(ad)} harfli.')
+yaz(tatli_kelime)</div>
+            </div>
+            <div class="ornek-alt">
+              <button class="birincil">Yükle &amp; Dene</button>
+              <button>Görüntüle</button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Çalıştırma -->
+        <div class="baslik-blok orta" style="margin-top:5rem;">
+          <span class="ust-baslik">Çalıştırma</span>
+          <h2>Terminalden Çalıştır</h2>
+          <p>
+            Python 3 kuruluysa herhangi bir örnek şu komutla çalışır. Ayrıca <code>--ide</code> ile
+            masaüstü editörü, <code>--lint</code> ile sözdizimi denetimi yapabilirsin.
+          </p>
+        </div>
+
+        <div class="detay-izgara" style="max-width:900px; margin:0 auto;">
+          <div class="detay-kart">
+            <h4>Örnek Çalıştır</h4>
+            <pre>python basit.py ornekler/01_merhaba.basit</pre>
+          </div>
+          <div class="detay-kart">
+            <h4>Etkileşimli Mod</h4>
+            <pre>python basit.py
+# cik yazarak çık</pre>
+          </div>
+          <div class="detay-kart">
+            <h4>Sözdizimi Denetimi</h4>
+            <pre>python basit.py --lint dosya.basit</pre>
+          </div>
+          <div class="detay-kart">
+            <h4>Masaüstü IDE</h4>
+            <pre>python basit.py --ide</pre>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="alt-bilgi">
+    <div class="alt-icerik">
+      <div>
+        <div class="alt-bas">Basit</div>
+        <p style="color:var(--gr-40); font-size:0.92rem; line-height:1.8;">
+          Türkçe yazılan, Türkçe hata mesajları veren modern bir programlama dili.
+          Tek dosyalı, eklenti destekli ve MIT lisanslıdır.
+        </p>
+      </div>
+      <div>
+        <div class="alt-bas">Sayfalar</div>
+        <ul class="alt-liste">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="ogrenme.html">Öğren</a></li>
+          <li><a href="ornekler.html">Örnekler</a></li>
+          <li><a href="playground.html">Online Editör</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="alt-bas">Kaynaklar</div>
+        <ul class="alt-liste">
+          <li><a href="cv.html">Proje CV'si</a></li>
+          <li><a href="github.html">GitHub</a></li>
+          <li><a href="https://github.com" target="_blank" rel="noopener">Kaynak Kod</a></li>
+          <li><a href="../CONTRIBUTING.md">Katkı Rehberi</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="alt-cizgi">
+      <div class="sosyal">
+        <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+        <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter">Twitter</a>
+      </div>
+      <p>© 2026 Kürşat · MIT Lisansı · Basit Programlama Dili</p>
+    </div>
+  </footer>
+
+  <button id="asistan-ac" class="asistan-ac" title="AI Asistanı">AI</button>
+  <div id="asistan-kutu" class="asistan-kutu gizli">
+    <div class="asistan-bas">
+      <span>Basit AI Asistanı</span>
+      <button id="asistan-kapat" class="asistan-kapat" aria-label="Kapat">✕</button>
+    </div>
+    <div id="asistan-sohbet" class="asistan-sohbet">
+      <div class="so-msg bot">Merhaba. Hangi örneği çalıştırmak istersin? "Yükle &amp; Dene" ile online editörde açabilirsin.</div>
+    </div>
+    <form id="asistan-giris">
+      <input id="asistan-input" type="text" placeholder="Sorunu yazın…" />
+      <button type="submit">➤</button>
+    </form>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

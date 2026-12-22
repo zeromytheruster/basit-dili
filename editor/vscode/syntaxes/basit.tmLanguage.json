@@ -10,6 +10,7 @@
     { "include": "#mantik" },
     { "include": "#sabit" },
     { "include": "#eklenti" },
+    { "include": "#yeni-islevler" },
     { "include": "#yerlesik" },
     { "include": "#sayi" },
     { "include": "#operator" },
@@ -17,6 +18,10 @@
     { "include": "#degisken" }
   ],
   "repository": {
+    "yeni-islevler": {
+      "name": "support.function.builtin.basit",
+      "match": "(?<![\\p{L}\\p{N}_])(liste_[a-z_]+|mesafe|ucgen|pik|cizgi|dikdortgen|daire|alan_heron|ortak_kok|metin_uzunlugu|kelime_basliklari|sadece_bitis|gunu_al|ayi_al|yili_al)(?![\\p{L}\\p{N}_])"
+    },
     "yorum": {
       "name": "comment.line.number-sign.basit",
       "match": "#.*$"

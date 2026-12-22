@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Editör — Basit Programlama Dili</title>
+  <meta name="description" content="Basit dilinde kod yazın, çalıştırın ve deneyin. Tarayıcı tabanlı simülasyon editörü ve yapay zeka asistanı." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/png" href="../Basit Programlama Dili Logosu.png" />
+</head>
+<body>
+
+  <div id="giris-ekrani" class="giris-ekrani">
+    <span>BASİT</span>
+  </div>
+
+  <header class="ust-bilgi">
+    <div class="ust-bilgi-icerik">
+      <a href="index.html" class="marka">
+        <img src="../Basit Programlama Dili Logosu.png" alt="Basit" />
+        Basit
+      </a>
+      <ul class="ust-bilgi-linkler">
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="ogrenme.html">Öğren</a></li>
+        <li><a href="ornekler.html">Örnekler</a></li>
+        <li><a href="playground.html">Online Editör</a></li>
+        <li><a href="cv.html">Proje CV'si</a></li>
+        <li><a href="github.html">GitHub</a></li>
+      </ul>
+      <a href="https://github.com" target="_blank" rel="noopener" class="ust-bilgi-linkli-tus">İndir</a>
+      <button class="hamburger" aria-label="Menü">☰</button>
+    </div>
+  </header>
+  <div class="ust-soluk"></div>
+
+  <main>
+    <section class="bolge" style="border-top:none;">
+      <div class="kapsayici">
+        <div class="baslik-blok orta">
+          <span class="ust-baslik">Tarayıcı Tabanlı Editör</span>
+          <h2>Basit Online Editör</h2>
+          <p>
+            Basit kodunu yaz, anında çalıştır ve sonucu gör. Örnekler sayfasından "Yükle &amp; Dene"
+            ile hazır programları buraya taşıyabilirsin. Bu editör bir simülasyon modudur;
+            gerçek dil davranışı için projeyi indirip <code>python basit.py</code> ile çalıştır.
+          </p>
+        </div>
+
+        <div class="editorkutu">
+          <div class="panel">
+            <div class="panel-bas">
+              <span>Kod Editörü</span>
+              <span id="editore-bas" style="color:var(--gr-50);">yeni dosya.basit</span>
+            </div>
+            <textarea id="kod-alani" class="kod-alani" spellcheck="false"># Basit dilinde ilk programım
+isim = sor('Adın ne? ')
+yaz('Merhaba {isim}! Basit editörde çalışıyor.')
+yas = sayi(sor('Kaç yaşındasın? '))
+yaz('{yas + 1} yaşına birazdan gireceksin')
+
+islev kare(x)
+    dondur x * x
+bitti
+
+yaz('Kare: ', kare(5))</textarea>
+          </div>
+          <div class="panel">
+            <div class="panel-bas">
+              <span>Çıktı / Konsol</span>
+              <span style="color:var(--gr-50);">Simülasyon modu</span>
+            </div>
+            <div id="cikti-alani" class="cikti-alani">
+              <div class="cikti-satir basari">[basit] Yorumlayıcı başlatıldı. Kodunu yaz ve "Çalıştır"ı bas.</div>
+              <div class="cikti-satir">[ipucu] Ctrl+Enter ile de çalıştırabilirsin.</div>
+            </div>
+          </div>
+          <div class="aksiyon-satir">
+            <button id="calistir-tus" class="calistir">▶ Simülasyonu çalıştır</button>
+            <button id="temizle-tus" class="temizle">Temizle</button>
+          </div>
+        </div>
+
+        <!-- İpuçları -->
+        <div class="detay-izgara" style="max-width:900px; margin:3rem auto 0;">
+          <div class="detay-kart">
+            <h4>Kısayollar</h4>
+            <ul>
+              <li><code>Ctrl + Enter</code> — Kodu çalıştır</li>
+              <li><code>#</code> — Yorum satırı</li>
+              <li><code>yaz()</code> — Ekrana yazdır</li>
+              <li><code>sor()</code> — Kullanıcıdan al</li>
+            </ul>
+          </div>
+          <div class="detay-kart">
+            <h4>Türkçe Anahtar Kelimeler</h4>
+            <ul>
+              <li><code>islev</code> — İşlev tanımla</li>
+              <li><code>dondur</code> — Sonuç ver</li>
+              <li><code>eger</code> / <code>degilse</code> — Koşul</li>
+              <li><code>tekrar</code>, <code>iken</code>, <code>her</code> — Döngü</li>
+              <li><code>dene</code> / <code>yakala</code> — Hata yakala</li>
+            </ul>
+          </div>
+          <div class="detay-kart">
+            <h4>Gerçek Çalıştırma</h4>
+            <ul>
+              <li>Projeyi GitHub'dan indir</li>
+              <li>Python 3.12+ kur</li>
+              <li><code>python basit.py dosya.basit</code></li>
+              <li>IDE için: <code>python basit.py --ide</code></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="alt-bilgi">
+    <div class="alt-icerik">
+      <div>
+        <div class="alt-bas">Basit</div>
+        <p style="color:var(--gr-40); font-size:0.92rem; line-height:1.8;">
+          Türkçe yazılan, Türkçe hata mesajları veren modern bir programlama dili.
+          Tek dosyalı, eklenti destekli ve MIT lisanslıdır.
+        </p>
+      </div>
+      <div>
+        <div class="alt-bas">Sayfalar</div>
+        <ul class="alt-liste">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="ogrenme.html">Öğren</a></li>
+          <li><a href="ornekler.html">Örnekler</a></li>
+          <li><a href="playground.html">Online Editör</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="alt-bas">Kaynaklar</div>
+        <ul class="alt-liste">
+          <li><a href="cv.html">Proje CV'si</a></li>
+          <li><a href="github.html">GitHub</a></li>
+          <li><a href="https://github.com" target="_blank" rel="noopener">Kaynak Kod</a></li>
+          <li><a href="../CONTRIBUTING.md">Katkı Rehberi</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="alt-cizgi">
+      <div class="sosyal">
+        <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+        <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter">Twitter</a>
+      </div>
+      <p>© 2026 Kürşat · MIT Lisansı · Basit Programlama Dili</p>
+    </div>
+  </footer>
+
+  <button id="asistan-ac" class="asistan-ac" title="AI Asistanı">AI</button>
+  <div id="asistan-kutu" class="asistan-kutu gizli">
+    <div class="asistan-bas">
+      <span>Basit AI Asistanı</span>
+      <button id="asistan-kapat" class="asistan-kapat" aria-label="Kapat">✕</button>
+    </div>
+    <div id="asistan-sohbet" class="asistan-sohbet">
+      <div class="so-msg bot">Merhaba. Kod yazarken sana rehberlik ediyorum. "islev nasıl tanımlanır?" veya "eger nasıl kullanılır?" gibi sorular sorabilirsin.</div>
+    </div>
+    <form id="asistan-giris">
+      <input id="asistan-input" type="text" placeholder="Sorunu yazın…" />
+      <button type="submit">➤</button>
+    </form>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

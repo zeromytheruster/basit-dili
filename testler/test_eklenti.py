@@ -229,6 +229,24 @@ class AgEklentisi(unittest.TestCase):
             self.assertEqual(os.listdir(k), ["hedef.bin"])
 
 
+class ZamanEklentisi(unittest.TestCase):
+    def test_tarihten_gun_ay_yil_alir(self):
+        from basit.eklentiler.zaman import _ayi_al, _gunu_al, _yili_al
+
+        self.assertEqual((_gunu_al("09.12.2026"), _ayi_al("09.12.2026"),
+                          _yili_al("09.12.2026")), (9, 12, 2026))
+        with self.assertRaises(BasitHata):
+            _gunu_al("31.02.2026")
+
+    def test_gun_adi_haftanin_gunune_dogru_eslenir(self):
+        from types import SimpleNamespace
+        from basit.eklentiler.zaman import _gun_adi
+
+        with mock.patch("basit.eklentiler.zaman.time.localtime",
+                        return_value=SimpleNamespace(tm_wday=0)):
+            self.assertEqual(_gun_adi(), "Pazartesi")
+
+
 class Yardim(unittest.TestCase):
     def test_islev_aciklamasi(self):
         out, hata = calistir("yardim('sil')")

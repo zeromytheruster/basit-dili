@@ -1,4 +1,4 @@
-# Basit3D (1.2.2)
+# Basit3D (1.2.3)
 
 Basit3D, Basit programlarında temel şekiller, 3B konum ve dönüş, ölçek,
 animasyon ve vektör hesabı tanımlar. Sahne tanımlama ve matematik işlevleri

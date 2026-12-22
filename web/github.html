@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub — Basit Programlama Dili</title>
+  <meta name="description" content="Basit programlama dili GitHub sayfası: kaynak kod, kurulum, katkı rehberi ve proje dosya yapısı." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/png" href="../Basit Programlama Dili Logosu.png" />
+</head>
+<body>
+
+  <div id="giris-ekrani" class="giris-ekrani">
+    <span>BASİT</span>
+  </div>
+
+  <header class="ust-bilgi">
+    <div class="ust-bilgi-icerik">
+      <a href="index.html" class="marka">
+        <img src="../Basit Programlama Dili Logosu.png" alt="Basit" />
+        Basit
+      </a>
+      <ul class="ust-bilgi-linkler">
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="ogrenme.html">Öğren</a></li>
+        <li><a href="ornekler.html">Örnekler</a></li>
+        <li><a href="playground.html">Online Editör</a></li>
+        <li><a href="cv.html">Proje CV'si</a></li>
+        <li><a href="github.html">GitHub</a></li>
+      </ul>
+      <a href="https://github.com" target="_blank" rel="noopener" class="ust-bilgi-linkli-tus">Repoya Git</a>
+      <button class="hamburger" aria-label="Menü">☰</button>
+    </div>
+  </header>
+  <div class="ust-soluk"></div>
+
+  <main>
+    <section class="bolge" style="border-top:none;">
+      <div class="kapsayici">
+        <div class="baslik-blok orta">
+          <span class="ust-baslik">Kaynak Kod</span>
+          <h2>GitHub Deposu</h2>
+          <p>
+            Basit'in tamamı açık kaynaklıdır. Kaynak kod, örnekler, testler, IDE ve derleme
+            araçları GitHub üzerinden erişilebilir. Depoyu klonlayabilir, inceleyebilir ve
+            katkıda bulunabilirsiniz.
+          </p>
+        </div>
+
+        <div class="g kutu" style="max-width:900px; margin:0 auto;">
+          <div class="github-bas" style="display:flex; align-items:center; gap:1rem; font-size:1.35rem; font-weight:700; margin-bottom:1.5rem;">
+            <span style="font-family:monospace; font-size:0.85rem; color:var(--gr-50);">📦</span>
+            Basit / basit-dili
+          </div>
+
+          <div class="stat-satir">
+            <div class="stat"><b>3.12+</b><span>Python Sürümü</span></div>
+            <div class="stat"><b>MIT</b><span>Lisans</span></div>
+            <div class="stat"><b>8</b><span>Yerleşik Eklenti</span></div>
+            <div class="stat"><b>9</b><span>Örnek Program</span></div>
+            <div class="stat"><b>15</b><span>Hata Kodu</span></div>
+          </div>
+
+          <h3 style="font-size:1.05rem; font-weight:700; margin-bottom:1rem;">Klonlama</h3>
+          <pre>git clone https://github.com/kullanici/basit-dili.git
+cd basit-dili</pre>
+
+          <h3 style="font-size:1.05rem; font-weight:700; margin:2rem 0 1rem;">İlk Programı Çalıştır</h3>
+          <pre>python basit.py ornekler/01_merhaba.basit</pre>
+
+          <h3 style="font-size:1.05rem; font-weight:700; margin:2rem 0 1rem;">Testleri Çalıştır</h3>
+          <pre>python -m unittest discover -s testler -v</pre>
+
+          <div class="bilgi-kutu">
+            <strong>Güvenlik notu:</strong> Eklentiler Python kodu çalıştırır ve bilgisayarınızdaki
+            izinlerle işlem yapabilir. Yalnızca güvendiğiniz kaynaklardan eklenti kullanın.
+          </div>
+        </div>
+
+        <!-- Dosya Yapısı -->
+        <div style="max-width:900px; margin:4rem auto 0;">
+          <div class="baslik-blok">
+            <span class="ust-baslik">Dosya Yapısı</span>
+            <h2>Proje Nasıl Düzenlenmiş?</h2>
+            <p>
+              Basit, net bir dosya yapısına sahiptir. Kaynak kod <code>basit/</code> altında,
+              örnekler <code>ornekler/</code>, testler <code>testler/</code>, dokümanlar
+              <code>docs/</code> altında toplanmıştır.
+            </p>
+          </div>
+          <pre>basit/
+├── basit.py              # giriş noktası: python basit.py program.basit
+├── basit_ide.pyw         # konsolsuz IDE başlangıcı (Windows)
+├── basit/                # dilin kaynak kodu
+│   ├── hata.py           # hata sınıfı ve hata kodları
+│   ├── lexer.py          # kaynak kodu token'lara ayırır
+│   ├── ayristirici.py    # token'lardan AST kurar
+│   ├── degerler.py       # değer türleri, gösterim ve işleçler
+│   ├── cekirdek.py       # her programda hazır işlevler
+│   ├── eklenti.py        # eklenti sistemi (Eklipi sınıfı, yükleyici)
+│   ├── eklentiler/       # yerleşik eklentiler
+│   ├── yorumlayici.py    # AST'yi çalıştırır
+│   ├── cli.py            # dosya çalıştırma, etkileşimli mod
+│   ├── ide.py            # masaüstü editörü, konsol
+│   └── yardim.py         # konu konu çevrimdışı yardım
+├── ornekler/             # 01'den 09'a hazır programlar
+├── taslak/               # kendi programın için şablon
+├── docs/temel-kitap.md   # kısa başlangıç kitabı
+├── testler/              # otomatik testler
+├── editor/vscode/        # VS Code eklentisi
+├── build/                # derleme araçları (PyInstaller, Inno Setup)
+├── CONTRIBUTING.md       # eklenti yazma ve katkı kılavuzu
+└── LICENSE               # MIT lisansı</pre>
+        </div>
+
+        <!-- Katkı -->
+        <div style="max-width:900px; margin:4rem auto 0;">
+          <div class="baslik-blok">
+            <span class="ust-baslik">Katkı</span>
+            <h2>Nasıl Katkıda Bulunurum?</h2>
+            <p>
+              Basit'e katkıda bulunmak isteyenler için adım adım rehber. Yeni eklenti yazabilir,
+              hata raporlayabilir veya dokümantasyonu iyileştirebilirsiniz.
+            </p>
+          </div>
+
+          <div class="accordion">
+            <div class="acc-kart">
+              <div class="acc-baslik">
+                <span><span class="no">01</span> Depoyu Çatalla ve Dal Aç</span>
+                <span class="acc-ok">+</span>
+              </div>
+              <div class="acc-govde">
+                <p>
+                  Projeyi çatallayın (fork) ve yeni bir dal açın. Dal adı, yaptığınız değişikliği
+                  yansıtmalıdır (ör. <code>eklenti-adi</code> veya <code>hata-duzeltmesi</code>).
+                </p>
+                <pre>git checkout -b eklenti-adi</pre>
+              </div>
+            </div>
+
+            <div class="acc-kart">
+              <div class="acc-baslik">
+                <span><span class="no">02</span> Değişikliği Yap ve Testleri Çalıştır</span>
+                <span class="acc-ok">+</span>
+              </div>
+              <div class="acc-govde">
+                <p>
+                  Değişikliğinizi yapın ve tüm testlerin geçtiğinden emin olun. Testler dilin
+                  temel işlemlerini, hata kodlarını ve örnek dosyaların sözdizimini denetler.
+                </p>
+                <pre>python -m unittest discover -s testler -v</pre>
+              </div>
+            </div>
+
+            <div class="acc-kart">
+              <div class="acc-baslik">
+                <span><span class="no">03</span> Yeni Eklenti Ekle</span>
+                <span class="acc-ok">+</span>
+              </div>
+              <div class="acc-govde">
+                <p>
+                  Yeni bir eklenti yazıyorsanız <code>basit/eklentiler/ad.py</code> dosyasını
+                  oluşturun, <code>YERLESIK</code> sözlüğüne ekleyin ve <code>testler/test_eklenti.py</code>
+                  içine en az bir test ekleyin.
+                </p>
+                <pre># basit/eklentiler/ad.py
+from basit.eklenti import Eklenti
+
+KAYIT = Eklenti("ad", "Eklentinin açıklaması")
+
+@KAYIT.islev("islev_adi", "İşlevin açıklaması")
+def _islev(x):
+    return x * 2</pre>
+              </div>
+            </div>
+
+            <div class="acc-kart">
+              <div class="acc-baslik">
+                <span><span class="no">04</span> Pull Request Aç</span>
+                <span class="acc-ok">+</span>
+              </div>
+              <div class="acc-govde">
+                <p>
+                  Pull request açarken şunları belirtin: eklenen işlevler ve ne işe yaradıkları,
+                  örnek bir kullanım (<code>.basit</code> kodu ve beklenen çıktı) ve mevcut bir
+                  işlevin davranışını değiştirip değiştirmediğiniz. Kırıcı değişiklikler açıkça belirtilmelidir.
+                </p>
+              </div>
+            </div>
+
+            <div class="acc-kart">
+              <div class="acc-baslik">
+                <span><span class="no">05</span> Eklenti Yazım Kuralları</span>
+                <span class="acc-ok">+</span>
+              </div>
+              <div class="acc-govde">
+                <ul>
+                  <li><code>KAYIT</code> zorunludur; modülde <code>KAYIT = Eklenti(...)</code> olmalı.</li>
+                  <li>Her işlevin açıklaması olmalı; <code>yardim('ad')</code> bunu gösterir.</li>
+                  <li>Hata için <code>BasitHata</code> kullan: <code>raise BasitHata("Türkçe mesaj")</code>.</li>
+                  <li>Yan etkisi olan işlevlerin adı bunu belli etsin (<code>dosya_yaz</code>, <code>bekle</code>).</li>
+                  <li>Python'un içine girme; işlevler Basit değerleri üzerinde çalışsın.</li>
+                  <li>Adları ezme; geçerli ve benzersiz adlar kullan.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="alt-bilgi">
+    <div class="alt-icerik">
+      <div>
+        <div class="alt-bas">Basit</div>
+        <p style="color:var(--gr-40); font-size:0.92rem; line-height:1.8;">
+          Türkçe yazılan, Türkçe hata mesajları veren modern bir programlama dili.
+          Tek dosyalı, eklenti destekli ve MIT lisanslıdır.
+        </p>
+      </div>
+      <div>
+        <div class="alt-bas">Sayfalar</div>
+        <ul class="alt-liste">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="ogrenme.html">Öğren</a></li>
+          <li><a href="ornekler.html">Örnekler</a></li>
+          <li><a href="playground.html">Online Editör</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="alt-bas">Kaynaklar</div>
+        <ul class="alt-liste">
+          <li><a href="cv.html">Proje CV'si</a></li>
+          <li><a href="github.html">GitHub</a></li>
+          <li><a href="https://github.com" target="_blank" rel="noopener">Kaynak Kod</a></li>
+          <li><a href="../CONTRIBUTING.md">Katkı Rehberi</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="alt-cizgi">
+      <div class="sosyal">
+        <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+        <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter">Twitter</a>
+      </div>
+      <p>© 2026 Kürşat · MIT Lisansı · Basit Programlama Dili</p>
+    </div>
+  </footer>
+
+  <button id="asistan-ac" class="asistan-ac" title="AI Asistanı">AI</button>
+  <div id="asistan-kutu" class="asistan-kutu gizli">
+    <div class="asistan-bas">
+      <span>Basit AI Asistanı</span>
+      <button id="asistan-kapat" class="asistan-kapat" aria-label="Kapat">✕</button>
+    </div>
+    <div id="asistan-sohbet" class="asistan-sohbet">
+      <div class="so-msg bot">Merhaba. GitHub deposu, klonlama veya katkı rehberi hakkında soruların olursa yanıtlarım hazır.</div>
+    </div>
+    <form id="asistan-giris">
+      <input id="asistan-input" type="text" placeholder="Sorunu yazın…" />
+      <button type="submit">➤</button>
+    </form>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

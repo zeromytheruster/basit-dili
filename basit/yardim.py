@@ -71,7 +71,10 @@ Programda eklenti kullanmak için önce yükle:
     eklenti matematik
     yaz(karekok(81))
 
-Yerleşik eklentiler: ag, dosya, duzenli, json, matematik, rastgele, sistem, zaman.
+Yerleşik eklentiler: ag, basit3d, dosya, duzenli, grafik, json, matematik, rastgele, sistem, zaman.
+Grafik eklentisi mesafe, ucgen, pik ve diğer geometri hesaplarını sağlar.
+Liste işlevleri çekirdekte hazırdır. Örneğin liste_map(liste, islev),
+liste_filtrele(liste, islev) ve liste_ortalama(liste) kullanabilirsin.
 İşlev listesi: yardim('matematik') gibi eklenti adını ver.
 ag_getir(url) yanıtı 16 MiB, ag_indir(url, yol) dosyayı 512 MiB ile sınırlar;
 ikisi de en_fazla_boyut parametresiyle daha düşük bir sınır alabilir.

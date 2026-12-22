@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proje CV'si — Basit Programlama Dili</title>
+  <meta name="description" content="Basit programlama dili proje özgeçmişi: sürüm geçmişi, teknik özellikler, mimari, katkı rehberi ve lisans bilgileri." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/png" href="../Basit Programlama Dili Logosu.png" />
+</head>
+<body>
+
+  <div id="giris-ekrani" class="giris-ekrani">
+    <span>BASİT</span>
+  </div>
+
+  <header class="ust-bilgi">
+    <div class="ust-bilgi-icerik">
+      <a href="index.html" class="marka">
+        <img src="../Basit Programlama Dili Logosu.png" alt="Basit" />
+        Basit
+      </a>
+      <ul class="ust-bilgi-linkler">
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="ogrenme.html">Öğren</a></li>
+        <li><a href="ornekler.html">Örnekler</a></li>
+        <li><a href="playground.html">Online Editör</a></li>
+        <li><a href="cv.html">Proje CV'si</a></li>
+        <li><a href="github.html">GitHub</a></li>
+      </ul>
+      <a href="https://github.com" target="_blank" rel="noopener" class="ust-bilgi-linkli-tus">İndir</a>
+      <button class="hamburger" aria-label="Menü">☰</button>
+    </div>
+  </header>
+  <div class="ust-soluk"></div>
+
+  <main>
+    <section class="bolge" style="border-top:none;">
+      <div class="kapsayici">
+        <div class="baslik-blok orta">
+          <span class="ust-baslik">Proje Özgeçmişi</span>
+          <h2>Basit — Proje CV'si</h2>
+          <p>
+            Basit'in geçmişi, teknik kimliği, sürüm yol haritası, mimarisi ve katkı bilgileri
+            tek bir sayfada toplanmıştır. Bu, projenin resmi özetidir.
+          </p>
+        </div>
+
+        <!-- Proje Kimliği -->
+        <div class="g kutu" style="max-width:900px; margin:0 auto 4rem;">
+          <div style="display:flex; gap:2rem; align-items:flex-start; flex-wrap:wrap;">
+            <img src="../Basit Programlama Dili Logosu.png" alt="Logo"
+                 style="width:90px; height:90px; border-radius:12px; flex-shrink:0; border:1px solid var(--cizgi);" />
+            <div style="flex:1; min-width:260px;">
+              <div style="display:flex; gap:0.75rem; align-items:center; margin-bottom:0.75rem; flex-wrap:wrap;">
+                <span style="font-family:monospace; font-size:0.78rem; font-weight:700; background:var(--siyah); color:var(--beyaz); padding:0.3rem 0.85rem; border-radius:4px;">v1.0.0</span>
+                <span style="font-size:0.85rem; color:var(--gr-50);">MIT Lisansı · 2026 · Kürşat</span>
+              </div>
+              <h1 style="font-size:1.9rem; font-weight:700; margin-bottom:0.75rem; letter-spacing:-0.5px;">
+                Basit Programlama Dili
+              </h1>
+              <p style="color:var(--gr-40); font-size:1rem; line-height:1.8; max-width:600px;">
+                Türkçe yazılan, Türkçe hata mesajları veren, tek Python dosyasıyla çalışan modern bir
+                programlama dili. Öğrenciler, eğitimciler ve Türkçe konuşan geliştiriciler için
+                tasarlanmıştır. Değişkenler, koşullar, döngüler, listeler, sözlükler, işlevler,
+                hata yakalama ve dosya işlemlerini destekler.
+              </p>
+              <div style="margin-top:1.25rem; display:flex; gap:0.6rem; flex-wrap:wrap;">
+                <span style="font-size:0.8rem; font-weight:600; border:1px solid var(--cizgi); padding:0.35rem 0.85rem; border-radius:6px;">Türkçe Anahtar Kelimeler</span>
+                <span style="font-size:0.8rem; font-weight:600; border:1px solid var(--cizgi); padding:0.35rem 0.85rem; border-radius:6px;">eval Kullanılmaz</span>
+                <span style="font-size:0.8rem; font-weight:600; border:1px solid var(--cizgi); padding:0.35rem 0.85rem; border-radius:6px;">Eklenti Destekli</span>
+                <span style="font-size:0.8rem; font-weight:600; border:1px solid var(--cizgi); padding:0.35rem 0.85rem; border-radius:6px;">VS Code + IDE</span>
+                <span style="font-size:0.8rem; font-weight:600; border:1px solid var(--cizgi); padding:0.35rem 0.85rem; border-radius:6px;">Python'sız .exe</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sürüm Geçmişi -->
+        <div class="baslik-blok orta" style="margin-bottom:2rem;">
+          <span class="ust-baslik">Sürüm Geçmişi</span>
+          <h2>Yol Haritası</h2>
+          <p>Basit'in geliştirilme süreci ve önemli kilometre taşları.</p>
+        </div>
+
+        <div class="zaman">
+          <div class="zaman-oge">
+            <b>Başlangıç</b>
+            <span class="tarih">2026</span>
+            <p>
+              Basit programlama dili fikri şekillenir. İlk lexer, ayıştırıcı ve yorumlayıcı
+              altyapısı yazılır. Türkçe anahtar kelime seti belirlenir.
+              Dil mimarisi: lexer → ayıştırıcı (AST) → yorumlayıcı. <code>eval</code> kullanılmaz.
+            </p>
+          </div>
+          <div class="zaman-oge">
+            <b>Temel Özellikler</b>
+            <span class="tarih">2026</span>
+            <p>
+              Değişkenler, koşullar, döngüler, listeler, sözlükler, işlevler ve hata yönetimi
+              (dene/yakala) eklenir. Hata kod tablosu (BAS101–BAS999) tanımlanır.
+              Her hata satır numarası ve koduyla birlikte verilir.
+            </p>
+          </div>
+          <div class="zaman-oge">
+            <b>Eklenti Sistemi</b>
+            <span class="tarih">2026</span>
+            <p>
+              Matematik, rastgele, dosya, zaman, JSON, ağ, sistem ve düzenli ifade eklentileri eklenir.
+              <code>eklenti ad</code> ile yükleme, kullanıcı eklentisi desteği ve
+              <code>yardim('islev')</code> ile işlev açıklaması özelliği açılır.
+            </p>
+          </div>
+          <div class="zaman-oge">
+            <b>Editör Desteği</b>
+            <span class="tarih">2026</span>
+            <p>
+              VS Code eklentisi geliştirilir: sözdizimi renklendirme, kırmızı hata işaretleri,
+              kod parçacıkları ve <code>Ctrl+F5</code> ile çalıştırma.
+              Ayrıca masaüstü Basit IDE (renkli editör, satır numaraları, F5 ile çalıştırma) eklenir.
+            </p>
+          </div>
+          <div class="zaman-oge">
+            <b>Çalıştırılabilir Paket</b>
+            <span class="tarih">2026</span>
+            <p>
+              PyInstaller ile tek dosyalık Windows/macOS/Linux çalıştırılabilirleri üretilir.
+              Inno Setup ile Windows tek-tık kurulumu hazırlanır. Böylece Python kurulu olmayan
+              bilgisayarlarda da çalışır.
+            </p>
+          </div>
+          <div class="zaman-oge">
+            <b>Web Sitesi &amp; Dokümantasyon</b>
+            <span class="tarih">2026</span>
+            <p>
+              Bu profesyonel web sitesi, öğrenim rehberi, örnek arşivi, online editör ve
+              AI asistan entegrasyonu hazırlanır. Kısa başlangıç kitabı (docs/temel-kitap.md)
+              ve test paketi tamamlanır.
+            </p>
+          </div>
+        </div>
+
+        <!-- Teknik Kimlik -->
+        <div class="baslik-blok orta" style="margin-top:5rem; margin-bottom:2rem;">
+          <span class="ust-baslik">Teknik Kimlik</span>
+          <h2>Mimari &amp; Özellikler</h2>
+          <p>Basit'in iç yapısı ve sunduğu yetenekler.</p>
+        </div>
+
+        <div class="detay-izgara">
+          <div class="detay-kart">
+            <h4>Mimari</h4>
+            <ul>
+              <li>Kaynak kod <strong>lexer</strong> ile token'lara ayrılır</li>
+              <li><strong>Ayıştırıcı</strong> sözdizim ağacı (AST) kurar</li>
+              <li><strong>Yorumlayıcı</strong> ağacı çalıştırır</li>
+              <li><code>eval</code> kullanılmaz — şeffaf ve güvenli</li>
+              <li>Değer türleri: sayı, metin, mantık, liste, sözlük, boş, işlev</li>
+            </ul>
+          </div>
+          <div class="detay-kart">
+            <h4>Dil Özellikleri</h4>
+            <ul>
+              <li>Tüm anahtar kelimeler Türkçe</li>
+              <li>Türkçe karakterli yazımlar kabul edilir (<i>eğer</i>, <i>işlev</i>)</li>
+              <li>Türkçe hata kodları ve mesajları</li>
+              <li>Satır bazlı, okunabilir hata çıktısı</li>
+              <li>Metin içi ifade: <code>{yas * 2}</code></li>
+              <li>Dilimleme: <code>liste[1:3]</code>, <code>metin[:4]</code></li>
+            </ul>
+          </div>
+          <div class="detay-kart">
+            <h4>Paketler &amp; Araçlar</h4>
+            <ul>
+              <li>Tek dosya: <code>basit.py</code></li>
+              <li>Python'sız .exe / çalıştırılabilir üretimi</li>
+              <li>VS Code eklentisi (.vsix)</li>
+              <li>Windows tek-tık kurulumu (Inno Setup)</li>
+              <li>Masaüstü Basit IDE</li>
+              <li><code>--lint</code> sözdizimi denetimi</li>
+            </ul>
+          </div>
+          <div class="detay-kart">
+            <h4>Eklentiler</h4>
+            <ul>
+              <li>matematik: pi, karekok, sin, cos, faktoriyel…</li>
+              <li>rastgele: rastgele, sec, karistir</li>
+              <li>dosya: dosya_oku, dosya_yaz, dosya_sil…</li>
+              <li>zaman: simdi, bekle, tarih, saat</li>
+              <li>json: json_coz, json_yap</li>
+              <li>ag: ag_getir, ag_indir</li>
+              <li>sistem: isletim_sistemi, komut_calistir</li>
+              <li>duzenli: eslesir_mi, eslesen, tumunu_bul</li>
+            </ul>
+          </div>
+          <div class="detay-kart">
+            <h4>Testler</h4>
+            <ul>
+              <li>Dilin temel işlemlerini denetler</li>
+              <li>Hata kodlarını doğrular</li>
+              <li><code>--lint</code> çıktısını kontrol eder</li>
+              <li>Tüm örnek dosyaların sözdizimini denetler</li>
+              <li>Komut: <code>python -m unittest discover -s testler -v</code></li>
+            </ul>
+          </div>
+          <div class="detay-kart">
+            <h4>Lisans &amp; Katkı</h4>
+            <ul>
+              <li>MIT Lisansı — özgür ve açık kaynaklı</li>
+              <li>Telif hakkı © 2026 Kürşat</li>
+              <li>Katkı kılavuzu: <code>CONTRIBUTING.md</code></li>
+              <li>Eklenti yazımı ve pull request rehberi</li>
+              <li>Yeni eklentiler <code>basit/eklentiler/</code> altına eklenir</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Lisans -->
+        <div class="baslik-blok orta" style="margin-top:5rem; margin-bottom:2rem;">
+          <span class="ust-baslik">Lisans</span>
+          <h2>MIT Lisansı</h2>
+          <p>
+            Basit MIT Lisansı altında dağıtılan özgür ve açık kaynaklı bir yazılımdır.
+            Aşağıdaki koşullar geçerlidir.
+          </p>
+        </div>
+
+        <div class="g kutu" style="max-width:820px; margin:0 auto;">
+          <pre style="background:var(--gr-95); color:var(--gr-40); border:1px solid var(--cizgi); font-size:0.85rem;">MIT License
+
+Copyright (c) 2026 Kürşat
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="alt-bilgi">
+    <div class="alt-icerik">
+      <div>
+        <div class="alt-bas">Basit</div>
+        <p style="color:var(--gr-40); font-size:0.92rem; line-height:1.8;">
+          Türkçe yazılan, Türkçe hata mesajları veren modern bir programlama dili.
+          Tek dosyalı, eklenti destekli ve MIT lisanslıdır.
+        </p>
+      </div>
+      <div>
+        <div class="alt-bas">Sayfalar</div>
+        <ul class="alt-liste">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="ogrenme.html">Öğren</a></li>
+          <li><a href="ornekler.html">Örnekler</a></li>
+          <li><a href="playground.html">Online Editör</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="alt-bas">Kaynaklar</div>
+        <ul class="alt-liste">
+          <li><a href="cv.html">Proje CV'si</a></li>
+          <li><a href="github.html">GitHub</a></li>
+          <li><a href="https://github.com" target="_blank" rel="noopener">Kaynak Kod</a></li>
+          <li><a href="../CONTRIBUTING.md">Katkı Rehberi</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="alt-cizgi">
+      <div class="sosyal">
+        <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+        <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter">Twitter</a>
+      </div>
+      <p>© 2026 Kürşat · MIT Lisansı · Basit Programlama Dili</p>
+    </div>
+  </footer>
+
+  <button id="asistan-ac" class="asistan-ac" title="AI Asistanı">AI</button>
+  <div id="asistan-kutu" class="asistan-kutu gizli">
+    <div class="asistan-bas">
+      <span>Basit AI Asistanı</span>
+      <button id="asistan-kapat" class="asistan-kapat" aria-label="Kapat">✕</button>
+    </div>
+    <div id="asistan-sohbet" class="asistan-sohbet">
+      <div class="so-msg bot">Merhaba. Proje sürüm geçmişi, lisans veya teknik mimari hakkında soruların varsa sorabilirsin.</div>
+    </div>
+    <form id="asistan-giris">
+      <input id="asistan-input" type="text" placeholder="Sorunu yazın…" />
+      <button type="submit">➤</button>
+    </form>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

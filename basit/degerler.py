@@ -2,6 +2,7 @@
 
 from basit.hata import BasitHata
 
+
 class Islev:
     def __init__(self, ad, params, govde, ortam):
         self.ad, self.params, self.govde, self.ortam = ad, params, govde, ortam
@@ -158,3 +159,218 @@ def indeks_duzelt(nesne, idx):
     if not 0 <= k < n:
         raise BasitHata(f"İndeks sınır dışında (uzunluk {n}, istenen {idx})")
     return k
+
+
+# ==================== LİSTE İŞLEME İYİLEŞTİRMELERİ ====================
+
+def liste_boyu(lst):
+    """Listenin uzunluğunu döndürür."""
+    if not isinstance(lst, list):
+        raise BasitHata("liste_boyu() bir liste ister")
+    return len(lst)
+
+
+def liste_en_buyuk(lst):
+    """Listedeki en büyük elemanı döndürür."""
+    if not isinstance(lst, list) or len(lst) == 0:
+        raise BasitHata("liste_en_buyuk() boş olmayan bir liste ister")
+    return max(lst)
+
+
+def liste_en_kucuk(lst):
+    """Listedeki en küçük elemanı döndürür."""
+    if not isinstance(lst, list) or len(lst) == 0:
+        raise BasitHata("liste_en_kucuk() boş olmayan bir liste ister")
+    return min(lst)
+
+
+def liste_toplam(lst):
+    """Listedeki tüm sayıların toplamını döndürür."""
+    if not isinstance(lst, list):
+        raise BasitHata("liste_toplam() bir liste ister")
+    toplam = 0
+    for x in lst:
+        if sayi_mi(x):
+            toplam += x
+        else:
+            raise BasitHata(f"liste_toplam() sadece sayı içeren liste alır, '{x}' geçersiz")
+    return toplam
+
+
+def liste_ortalama(lst):
+    """Listedeki tüm sayıların ortalamasını döndürür."""
+    if not isinstance(lst, list) or len(lst) == 0:
+        raise BasitHata("liste_ortalama() boş olmayan bir liste ister")
+    return liste_toplam(lst) / liste_boyu(lst)
+
+
+def liste_carpim(lst):
+    """Listedeki tüm sayıların çarpımını döndürür."""
+    if not isinstance(lst, list):
+        raise BasitHata("liste_carpim() bir liste ister")
+    carpim = 1
+    for x in lst:
+        if sayi_mi(x):
+            carpim *= x
+        else:
+            raise BasitHata(f"liste_carpim() sadece sayı içeren liste alır, '{x}' geçersiz")
+    return carpim
+
+
+def liste_max_min(lst):
+    """Listedeki en büyük ve en küçük elemanları döndürür (tuple)."""
+    if not isinstance(lst, list) or len(lst) == 0:
+        raise BasitHata("liste_max_min() boş olmayan bir liste ister")
+    return (max(lst), min(lst))
+
+
+def liste_sirali_mi(lst):
+    """Listenin sıralı olup olmadığını döndürür."""
+    if not isinstance(lst, list):
+        raise BasitHata("liste_sirali_mi() bir liste ister", kod="BAS404")
+    if len(lst) <= 1:
+        return True
+    for i in range(len(lst) - 1):
+        if lst[i] > lst[i + 1]:
+            return False
+    return True
+
+
+def liste_terstir(lst):
+    """Listeyi tersine döndürür (yeni liste döner)."""
+    if not isinstance(lst, list):
+        raise BasitHata("liste_terstir() bir liste ister")
+    return lst[::-1]
+
+
+def liste_basla(lst, sayi):
+    """Listenin ilk 'sayi' elemanını döndürür."""
+    if not isinstance(lst, list) or len(lst) == 0:
+        raise BasitHata("liste_basla() boş olmayan bir liste ister")
+    return lst[:sayi]
+
+
+def liste_bitir(lst, sayi):
+    """Listenin son 'sayi' elemanını döndürür."""
+    if not isinstance(lst, list) or len(lst) == 0:
+        raise BasitHata("liste_bitir() boş olmayan bir liste ister")
+    if not isinstance(sayi, int) or isinstance(sayi, bool) or sayi < 0:
+        raise BasitHata("liste_bitir() negatif olmayan tam sayı ister", kod="BAS404")
+    return lst[-sayi:] if sayi else []
+
+
+def liste_iceriyor_mi(lst, aranan):
+    """Listede 'aranan' eleman var mı döndürür."""
+    if not isinstance(lst, list):
+        raise BasitHata("liste_iceriyor_mi() bir liste ister")
+    return aranan in lst
+
+
+def liste_index(lst, aranan):
+    """Listede 'aranan' elemanın indeksini döndürür (bulunamazsa -1)."""
+    if not isinstance(lst, list):
+        raise BasitHata("liste_index() bir liste ister")
+    try:
+        return lst.index(aranan)
+    except ValueError:
+        return -1
+
+
+def liste_filtrele(lst, sart):
+    """Listeyi bir şart (işlev veya lambda benzeri) ile filtreler."""
+    if not isinstance(lst, list):
+        raise BasitHata("liste_filtrele() bir liste ister")
+    sonuc = []
+    for x in lst:
+        try:
+            if sart(x):
+                sonuc.append(x)
+        except Exception as e:
+            raise BasitHata(f"liste_filtrele() şartı '{x}' için hata verdi: {e}")
+    return sonuc
+
+
+def liste_map(lst, islev):
+    """Listedeki her elemanı bir işlev ile dönüştürür."""
+    if not isinstance(lst, list):
+        raise BasitHata("liste_map() bir liste ister")
+    sonuc = []
+    for x in lst:
+        try:
+            sonuc.append(islev(x))
+        except Exception as e:
+            raise BasitHata(f"liste_map() işlevi '{x}' için hata verdi: {e}")
+    return sonuc
+
+
+def liste_her_icinde(lst, islev):
+    """Listedeki her eleman için bir işlev uygular ve sonuçları döndürür."""
+    if not isinstance(lst, list):
+        raise BasitHata("liste_her_icinde() bir liste ister")
+    sonuc = []
+    for i, x in enumerate(lst):
+        try:
+            sonuc.append((i, x, islev(x)))
+        except Exception as e:
+            raise BasitHata(f"liste_her_icinde() '{x}' için hata verdi: {e}")
+    return sonuc
+
+
+def liste_birlestir(lst1, lst2):
+    """İki listeyi birleştirir."""
+    if not isinstance(lst1, list) or not isinstance(lst2, list):
+        raise BasitHata("liste_birlestir() iki liste ister")
+    return lst1 + lst2
+
+
+def liste_kes(lst, baslangic, bitis=None):
+    """Listeyi bir aralığı keser (slice benzeri)."""
+    if not isinstance(lst, list):
+        raise BasitHata("liste_kes() bir liste ister")
+    if bitis is None:
+        return lst[baslangic:]
+    return lst[baslangic:bitis]
+
+
+def liste_ayir(lst, aranan):
+    """Listeden 'aranan' elemanları çıkarır."""
+    if not isinstance(lst, list):
+        raise BasitHata("liste_ayir() bir liste ister")
+    return [x for x in lst if x != aranan]
+
+
+def liste_duplikat_sil(lst):
+    """Listedeki duplikat elemanları siler (sıralamayı korur)."""
+    if not isinstance(lst, list):
+        raise BasitHata("liste_duplikat_sil() bir liste ister")
+    gorulen = set()
+    sonuc = []
+    for x in lst:
+        try:
+            if x not in gorulen:
+                gorulen.add(x)
+                sonuc.append(x)
+        except TypeError:
+            # Hash edilemeyen tipler için liste kullan
+            if x not in sonuc:
+                sonuc.append(x)
+    return sonuc
+
+
+def liste_uzat(lst, sayi):
+    """Listeyi 'sayi' kadar uzatır (None ile)."""
+    if not isinstance(lst, list):
+        raise BasitHata("liste_uzat() bir liste ister")
+    if not sayi_mi(sayi) or sayi < 0:
+        raise BasitHata("liste_uzat() pozitif bir sayı ister")
+    return lst + [None] * sayi
+
+
+def liste_sirala(lst, terstir=False):
+    """Listeyi sıralar (terstir=True ise azalan)."""
+    if not isinstance(lst, list):
+        raise BasitHata("liste_sirala() bir liste ister")
+    try:
+        return sorted(lst, reverse=terstir)
+    except TypeError:
+        raise BasitHata("liste_sirala() sadece sayı veya metin içeren liste alır")

@@ -26,6 +26,13 @@ const ANAHTARLAR = {
 };
 
 const ISLEVLER = {
+  liste_map: ["liste_map(liste, islev)", "Her elemana işlevi uygular."],
+  liste_filtrele: ["liste_filtrele(liste, islev)", "İşlevin doğru bulduğu elemanları seçer."],
+  liste_ortalama: ["liste_ortalama(liste)", "Sayı listesinin ortalamasını verir."],
+  liste_bitir: ["liste_bitir(liste, sayi)", "Son sayi elemanı verir."],
+  mesafe: ["mesafe(x1, y1, x2, y2) (grafik)", "İki nokta arasındaki mesafeyi verir."],
+  ucgen: ["ucgen(x1, y1, x2, y2, x3, y3) (grafik)", "Üçgenin alanını hesaplar."],
+  pik: ["pik(noktalar) (grafik)", "Çokgenin alanını hesaplar."],
   // Çekirdek
   yaz: ["yaz(...)", "Değerleri boşlukla ayırıp ekrana yazar, sonunda satır sonu koyar."],
   yaz_bitisik: ["yaz_bitisik(...)", "Değerleri ekrana yazar, sonunda satır sonu koymaz."],
