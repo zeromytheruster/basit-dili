@@ -317,6 +317,7 @@ a.btn:hover{transform:translateY(-1px)}
     <div class="eylem">
       <a class="btn" href="https://github.com/zeromytheruster/basit-dili/releases" target="_blank" rel="noopener">Hazır sürümü indir</a>
       <a class="btn ikincil" href="#ornekler">Örnekleri incele</a>
+      <a class="btn ikincil" href="#surum-123">1.2.3 yenilikleri</a>
     </div>
     <p class="rozet">Hazır sürümler Python gerektirmez</p>
 
@@ -334,10 +335,31 @@ a.btn:hover{transform:translateY(-1px)}
   <div class="w">
     <div class="sayilar belir">
       <div class="sayi-kutu"><b>15</b><span>Hata kodu, her biri Türkçe açıklamalı</span></div>
-      <div class="sayi-kutu"><b>8</b><span>Yerleşik eklenti: matematik, dosya, ağ ve daha fazlası</span></div>
+      <div class="sayi-kutu"><b>10</b><span>Yerleşik eklenti: grafik, Basit3D, matematik ve daha fazlası</span></div>
       <div class="sayi-kutu"><b>0</b><span>Kodu <code>eval</code> ile çalıştırma. Kod ağaca dönüşüp yorumlanır</span></div>
       <div class="sayi-kutu"><b>3</b><span>Ayrı aşama: simge, ağaç ve yorumlama. Hazır sürümler Python istemez</span></div>
     </div>
+  </div>
+</section>
+
+<section class="bolum" id="surum-123">
+  <div class="w">
+    <div class="bolum-baslik belir">
+      <div><span class="sayi">1.2.3</span><h2>Bu sürümde neler var?</h2></div>
+      <p>Liste işlevleri, geometri hesapları ve Türkçe metin işlemleri genişletildi.</p>
+    </div>
+    <ul class="ilkeler">
+      <li class="belir"><strong>Liste işlevleri</strong><p><code>liste_map</code>, <code>liste_filtrele</code> ve <code>liste_ortalama</code> çekirdekte hazır.</p></li>
+      <li class="belir"><strong>Grafik eklentisi</strong><p><code>eklenti grafik</code> ile mesafe, üçgen alanı ve çokgen alanı hesaplayabilirsin.</p>
+        <pre class="gosterim">eklenti grafik
+yaz(mesafe(0, 0, 3, 4))
+yaz(pik([[0, 0], [4, 0], [0, 3]]))</pre>
+        <p>Çıktı sırasıyla <code>5</code> ve <code>6</code> olur.</p>
+      </li>
+      <li class="belir"><strong>Metin ve zaman</strong><p>Türkçe başlık dönüşümleri, metin dilimleme ve ISO hafta hesabı iyileştirildi.</p></li>
+      <li class="belir"><strong>Geliştirme araçları</strong><p>VS Code işlev açıklamaları ve çevrimdışı yardım güncellendi.</p></li>
+    </ul>
+    <p class="not"><a href="https://github.com/zeromytheruster/basit-dili/blob/main/docs/surum-1.2.3.md">1.2.3 sürüm notlarını oku</a></p>
   </div>
 </section>
 
@@ -470,6 +492,9 @@ a.btn:hover{transform:translateY(-1px)}
           <tr><td>Listede dolaş</td><td class="kod"><code>her eleman icinde liste</code> … <code>bitti</code></td></tr>
           <tr><td>Koşul sürdükçe</td><td class="kod"><code>iken x &lt; 10</code> … <code>bitti</code></td></tr>
           <tr><td>Liste</td><td class="kod"><code>[1, 2, 3]</code>, <code>ekle(l, 4)</code>, <code>l[0]</code>, <code>l[-1]</code></td></tr>
+          <tr><td>Liste ortalaması</td><td class="kod"><code>liste_ortalama([2, 4, 6])</code></td></tr>
+          <tr><td>Listeyi dönüştür</td><td class="kod"><code>liste_map([1, 2], islev(x) -&gt; x * 2)</code></td></tr>
+          <tr><td>Listeyi filtrele</td><td class="kod"><code>liste_filtrele([1, 2], islev(x) -&gt; x &gt; 1)</code></td></tr>
           <tr><td>Sözlük</td><td class="kod"><code>{'ad': 'Ali'}</code>, <code>s['ad']</code>, <code>anahtarlar(s)</code></td></tr>
           <tr><td>İşlev</td><td class="kod"><code>islev topla(a, b)</code> … <code>dondur a + b</code> … <code>bitti</code></td></tr>
           <tr><td>Varsayılan parametre</td><td class="kod"><code>islev selam(ad='Dünya')</code> … <code>bitti</code></td></tr>
@@ -518,6 +543,8 @@ a.btn:hover{transform:translateY(-1px)}
           <tr><td><code>ag</code></td><td><code>ag_getir</code>, <code>ag_indir</code></td></tr>
           <tr><td><code>sistem</code></td><td><code>isletim_sistemi</code>, <code>ortam_degiskeni</code>, <code>argumanlar</code>, <code>komut_calistir</code></td></tr>
           <tr><td><code>duzenli</code></td><td><code>eslesir_mi</code>, <code>eslesen</code>, <code>tumunu_bul</code>, <code>desen_degistir</code></td></tr>
+          <tr><td><code>grafik</code></td><td><code>mesafe</code>, <code>ucgen</code>, <code>pik</code>, <code>cizgi</code>, <code>daire</code></td></tr>
+          <tr><td><code>basit3d</code></td><td><code>sahne</code>, <code>kutu</code>, <code>kure</code>, <code>animasyon</code>, <code>basit3d_oynat</code></td></tr>
         </tbody>
       </table>
     </div>
