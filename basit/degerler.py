@@ -245,15 +245,17 @@ def liste_terstir(lst):
 
 def liste_basla(lst, sayi):
     """Listenin ilk 'sayi' elemanını döndürür."""
-    if not isinstance(lst, list) or len(lst) == 0:
-        raise BasitHata("liste_basla() boş olmayan bir liste ister")
+    if not isinstance(lst, list):
+        raise BasitHata("liste_basla() bir liste ister", kod="BAS404")
+    if not isinstance(sayi, int) or isinstance(sayi, bool) or sayi < 0:
+        raise BasitHata("liste_basla() negatif olmayan tam sayı ister", kod="BAS404")
     return lst[:sayi]
 
 
 def liste_bitir(lst, sayi):
     """Listenin son 'sayi' elemanını döndürür."""
-    if not isinstance(lst, list) or len(lst) == 0:
-        raise BasitHata("liste_bitir() boş olmayan bir liste ister")
+    if not isinstance(lst, list):
+        raise BasitHata("liste_bitir() bir liste ister", kod="BAS404")
     if not isinstance(sayi, int) or isinstance(sayi, bool) or sayi < 0:
         raise BasitHata("liste_bitir() negatif olmayan tam sayı ister", kod="BAS404")
     return lst[-sayi:] if sayi else []
@@ -327,6 +329,9 @@ def liste_kes(lst, baslangic, bitis=None):
     """Listeyi bir aralığı keser (slice benzeri)."""
     if not isinstance(lst, list):
         raise BasitHata("liste_kes() bir liste ister")
+    if any(v is not None and (not isinstance(v, int) or isinstance(v, bool))
+           for v in (baslangic, bitis)):
+        raise BasitHata("liste_kes() tam sayı sınırları ister", kod="BAS404")
     if bitis is None:
         return lst[baslangic:]
     return lst[baslangic:bitis]
@@ -361,8 +366,8 @@ def liste_uzat(lst, sayi):
     """Listeyi 'sayi' kadar uzatır (None ile)."""
     if not isinstance(lst, list):
         raise BasitHata("liste_uzat() bir liste ister")
-    if not sayi_mi(sayi) or sayi < 0:
-        raise BasitHata("liste_uzat() pozitif bir sayı ister")
+    if not isinstance(sayi, int) or isinstance(sayi, bool) or sayi < 0:
+        raise BasitHata("liste_uzat() negatif olmayan tam sayı ister", kod="BAS404")
     return lst + [None] * sayi
 
 

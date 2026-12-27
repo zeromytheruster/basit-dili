@@ -43,6 +43,16 @@ python basit.py taslak/benim_programim.basit
 
 ## Dil özeti
 
+1.2.4 yenilikleri için [sürüm notlarına](docs/surum-1.2.4.md) bak.
+Liste parçalama, sıralama ve sözlük filtreleme çekirdekte hazırdır.
+Metin doldurma ve Unicode normalizasyonu da doğrudan kullanılabilir.
+
+```basit
+yaz(liste_parcala([1, 2, 3, 4], 2))
+yaz(sozluk_filtrele({'a': 1, 'b': 3}, islev(k, v) -> v > 2))
+yaz(metin_sol_doldur('7', 3, '0'))
+```
+
 | Ne yapmak istiyorsun | Yaz |
 |---|---|
 | Ekrana yaz | `yaz('Merhaba')` |

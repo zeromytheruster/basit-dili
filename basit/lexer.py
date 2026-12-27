@@ -88,7 +88,7 @@ def lexer(kaynak, satir0=1):
                         continue
                     if ch == "\\" and j + 1 < n:
                         e = kaynak[j + 1]
-                        ekle({"n": "\n", "t": "\t", "\\": "\\",
+                        ekle({"n": "\n", "r": "\r", "t": "\t", "\\": "\\",
                               "{": "\x01", "}": "}",
                               '"': '"', "'": "'"}.get(e, "\\" + e), satir)
                         j += 2
@@ -109,7 +109,7 @@ def lexer(kaynak, satir0=1):
                     break
                 if ch == "\\" and j + 1 < n:
                     e = kaynak[j + 1]
-                    tampon.append({"n": "\n", "t": "\t", "\\": "\\",
+                    tampon.append({"n": "\n", "r": "\r", "t": "\t", "\\": "\\",
                                    "{": "\x01", "}": "}",
                                    '"': '"', "'": "'"}.get(e, "\\" + e))
                     j += 2

@@ -1,6 +1,6 @@
 """Zaman eklentisi."""
 import time
-from datetime import date
+from datetime import date, timedelta
 
 from basit.degerler import sayi_mi
 from basit.eklenti import Eklenti
@@ -92,3 +92,30 @@ def _saniye_degilse(saniye):
 
 KAYIT.sabit("bugun", time.strftime("%d.%m.%Y"), "Bugünün tarih metni (gün.ay.yıl)")
 KAYIT.sabit("saat_simdi", time.strftime("%H:%M:%S"), "Modül yüklenirken alınan saat metni")
+
+
+@KAYIT.islev("tarih_ekle", "Tarihe gün ekler. Tarih biçimi gg.aa.yyyy.")
+def _tarih_ekle(tarih, gun):
+    if not isinstance(gun, int) or isinstance(gun, bool):
+        raise BasitHata("tarih_ekle() tam sayı gün ister", kod="BAS404")
+    t = _tarih_ayristir(tarih, "tarih_ekle")
+    try:
+        sonuc = date(t.tm_year, t.tm_mon, t.tm_mday) + timedelta(days=gun)
+    except (OverflowError, ValueError):
+        raise BasitHata("tarih_ekle() tarih sınırını aştı", kod="BAS404")
+    return f"{sonuc.day:02d}.{sonuc.month:02d}.{sonuc.year:04d}"
+
+
+@KAYIT.islev("tarih_farki", "İki tarih arasındaki gün farkını verir. İkinci tarihten ilki çıkarılır.")
+def _tarih_farki(ilki, ikincisi):
+    a = _tarih_ayristir(ilki, "tarih_farki")
+    b = _tarih_ayristir(ikincisi, "tarih_farki")
+    return (date(b.tm_year, b.tm_mon, b.tm_mday) -
+            date(a.tm_year, a.tm_mon, a.tm_mday)).days
+
+
+@KAYIT.islev("artik_yil_mi", "Verilen yılın artık yıl olup olmadığını söyler.")
+def _artik_yil_mi(yil):
+    if not isinstance(yil, int) or isinstance(yil, bool) or not 1 <= yil <= 9999:
+        raise BasitHata("artik_yil_mi() 1 ile 9999 arasında tam sayı ister", kod="BAS404")
+    return yil % 4 == 0 and (yil % 100 != 0 or yil % 400 == 0)

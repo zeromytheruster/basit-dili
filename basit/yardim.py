@@ -75,6 +75,10 @@ Yerleşik eklentiler: ag, basit3d, dosya, duzenli, grafik, json, matematik, rast
 Grafik eklentisi mesafe, ucgen, pik ve diğer geometri hesaplarını sağlar.
 Liste işlevleri çekirdekte hazırdır. Örneğin liste_map(liste, islev),
 liste_filtrele(liste, islev) ve liste_ortalama(liste) kullanabilirsin.
+liste_parcala(liste, boyut), liste_duz(liste), liste_sirala_ile(liste, islev),
+sozluk_birlestir(a, b), sozluk_filtrele(s, islev) ve sozluk_oge(s) de hazırdır.
+metin_normalize(metin), metin_tekrarla(metin, sayi) ve
+metin_sol_doldur(metin, uzunluk, dolgu) metin işlemleri sağlar.
 İşlev listesi: yardim('matematik') gibi eklenti adını ver.
 ag_getir(url) yanıtı 16 MiB, ag_indir(url, yol) dosyayı 512 MiB ile sınırlar;
 ikisi de en_fazla_boyut parametresiyle daha düşük bir sınır alabilir.

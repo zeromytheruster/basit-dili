@@ -1,6 +1,7 @@
 """Basit için küçük, çevrimdışı çalışabilen masaüstü IDE'si."""
 
 import codecs
+import json
 import os
 import re
 import shutil
@@ -115,6 +116,8 @@ class IDE:
         self.root.bind_all("<Control-o>", lambda _e: (self.dosya_ac(), "break")[1])
         self.root.bind_all("<Control-s>", lambda _e: (self.kaydet(), "break")[1])
         self.root.bind_all("<Control-f>", lambda _e: (self.bul(), "break")[1])
+        self.root.bind_all("<Control-g>", lambda _e: (self.satira_git(), "break")[1])
+        self.root.bind_all("<Control-h>", lambda _e: (self.degistir(), "break")[1])
         self.root.bind_all("<F5>", lambda _e: (self.calistir(), "break")[1])
 
         ust = ttk.Frame(self.root, style="Panel.TFrame", padding=(16, 10))
@@ -194,6 +197,8 @@ class IDE:
         self.dosya_etiketi = ttk.Label(bar, text="adsız.basit", style="Muted.TLabel")
         self.dosya_etiketi.pack(side="left")
         ttk.Button(bar, text="Denetle", command=self.denetle).pack(side="right", padx=3)
+        ttk.Button(bar, text="Satıra git", command=self.satira_git).pack(side="right", padx=3)
+        ttk.Button(bar, text="Değiştir", command=self.degistir).pack(side="right", padx=3)
         ttk.Button(bar, text="Yeni", command=self.yeni_dosya).pack(side="right", padx=3)
 
         ana = ttk.Panedwindow(self.editor_sayfasi, orient="vertical")
@@ -432,6 +437,13 @@ class IDE:
             metin = sonuc.stdout.strip() or ("Sözdizimi temiz. Program çalıştırılabilir." if sonuc.returncode == 0
                                              else sonuc.stderr.strip() or "Denetim tamamlanamadı.")
             self._cikti_yaz(metin + "\n")
+            if sonuc.returncode:
+                try:
+                    satir = json.loads(sonuc.stdout).get("satir")
+                    if isinstance(satir, int) and satir > 0:
+                        self._satira_git(satir)
+                except (ValueError, AttributeError):
+                    pass
             self.sayfa_goster(1)
             self.durum.set("Denetim başarılı" if sonuc.returncode == 0 else "Sözdizimi hatası bulundu")
         except (OSError, subprocess.TimeoutExpired) as hata:
@@ -546,6 +558,38 @@ class IDE:
             self.kod.see(bulunan)
         else:
             messagebox.showinfo("Bul", "Metin bulunamadı.", parent=self.root)
+
+    def _satira_git(self, satir):
+        son_satir = int(self.kod.index("end-1c").split(".")[0])
+        satir = max(1, min(satir, son_satir))
+        self.kod.mark_set("insert", f"{satir}.0")
+        self.kod.see("insert")
+        self.kod.focus_set()
+
+    def satira_git(self):
+        satir = simpledialog.askinteger("Satıra git", "Satır numarası", minvalue=1, parent=self.root)
+        if satir is not None:
+            self.sayfa_goster(1)
+            self._satira_git(satir)
+
+    def degistir(self):
+        aranan = simpledialog.askstring("Değiştir", "Aranacak metin", parent=self.root)
+        if not aranan:
+            return
+        yeni = simpledialog.askstring("Değiştir", "Yeni metin", parent=self.root)
+        if yeni is None:
+            return
+        kaynak = self.kod.get("1.0", "end-1c")
+        adet = kaynak.count(aranan)
+        if not adet:
+            messagebox.showinfo("Değiştir", "Metin bulunamadı.", parent=self.root)
+            return
+        if messagebox.askyesno("Değiştir", f"{adet} eşleşmenin tamamı değiştirilsin mi?", parent=self.root):
+            self.kod.edit_separator()
+            self.kod.delete("1.0", "end")
+            self.kod.insert("1.0", kaynak.replace(aranan, yeni))
+            self.kod.edit_separator()
+            self.durum.set(f"{adet} eşleşme değiştirildi")
 
     def vim_degistir(self):
         self.vim_aktif = not self.vim_aktif

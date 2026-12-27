@@ -1,0 +1,74 @@
+{
+  "liste_duz": [
+    "liste_duz(liste)",
+    "İç listeleri bir düzey açar."
+  ],
+  "liste_parcala": [
+    "liste_parcala(liste, boyut)",
+    "Listeyi pozitif boyutlu parçalara ayırır."
+  ],
+  "liste_say": [
+    "liste_say(liste, aranan)",
+    "Eşit elemanların sayısını verir."
+  ],
+  "liste_bul": [
+    "liste_bul(liste, kosul)",
+    "Koşulu sağlayan ilk elemanı, bulunamazsa bos verir."
+  ],
+  "liste_esle": [
+    "liste_esle(a, b)",
+    "İki eşit uzunluklu listenin elemanlarını eşler."
+  ],
+  "liste_sirala_ile": [
+    "liste_sirala_ile(liste, anahtar)",
+    "İşlevin ürettiği anahtara göre yeni liste sıralar."
+  ],
+  "sozluk_birlestir": [
+    "sozluk_birlestir(a, b)",
+    "İki sözlüğü birleştirir. Çakışmada ikinci değer kullanılır."
+  ],
+  "sozluk_kopya": [
+    "sozluk_kopya(s)",
+    "Sözlüğün yüzeysel kopyasını verir."
+  ],
+  "sozluk_filtrele": [
+    "sozluk_filtrele(s, kosul)",
+    "Anahtar ve değer alan işlevle sözlüğü filtreler."
+  ],
+  "sozluk_oge": [
+    "sozluk_oge(s)",
+    "Sözlüğün anahtar ve değer çiftlerini listeler."
+  ],
+  "metin_tekrarla": [
+    "metin_tekrarla(metin, sayi)",
+    "Metni belirtilen sayıda tekrarlar."
+  ],
+  "metin_normalize": [
+    "metin_normalize(metin)",
+    "Metni Unicode NFC biçimine dönüştürür."
+  ],
+  "metin_sol_doldur": [
+    "metin_sol_doldur(metin, uzunluk, dolgu=' ')",
+    "Metni verilen karakterle soldan hedef uzunluğa doldurur."
+  ],
+  "metin_sag_doldur": [
+    "metin_sag_doldur(metin, uzunluk, dolgu=' ')",
+    "Metni verilen karakterle sağdan hedef uzunluğa doldurur."
+  ],
+  "metin_satirlar": [
+    "metin_satirlar(metin)",
+    "Metni Windows ve Unix satır sonlarını tanıyarak böler."
+  ],
+  "tarih_ekle": [
+    "tarih_ekle(tarih, gun) (zaman)",
+    "Tarihe gün ekler. Tarih biçimi gg.aa.yyyy."
+  ],
+  "tarih_farki": [
+    "tarih_farki(ilki, ikincisi) (zaman)",
+    "İki tarih arasındaki gün farkını verir. İkinci tarihten ilki çıkarılır."
+  ],
+  "artik_yil_mi": [
+    "artik_yil_mi(yil) (zaman)",
+    "Verilen yılın artık yıl olup olmadığını söyler."
+  ]
+}

@@ -15,6 +15,7 @@ const { ANAHTARLAR, ISLEVLER } = require("./src/dil_bilgisi");
 
 const koleksiyon = vscode.languages.createDiagnosticCollection("basit");
 const zamanlayicilar = new Map();
+const denetimSurumleri = new Map();
 let eklentiKlasoru = null;
 let uyariVerildi = false;
 
@@ -90,6 +91,9 @@ function calistiriciBul(dosyaYolu) {
 
 function denetle(belge) {
   if (belge.languageId !== "basit") return;
+  const anahtar = belge.uri.toString();
+  const surum = belge.version;
+  denetimSurumleri.set(anahtar, surum);
 
   const cal = calistiriciBul(belge.uri.fsPath);
   if (!cal) {
@@ -102,6 +106,7 @@ function denetle(belge) {
     [...cal.onEk, "--lint", "-"],
     { timeout: 5000, encoding: "utf8" },
     (hata, cikti) => {
+      if (belge.isClosed || belge.version !== surum || denetimSurumleri.get(anahtar) !== surum) return;
       if (hata && hata.code === "ENOENT" && !uyariVerildi) {
         uyariVerildi = true;
         vscode.window.showWarningMessage(
@@ -202,6 +207,7 @@ function activate(context) {
     vscode.workspace.onDidChangeTextDocument((e) => gecikmeli(e.document)),
     vscode.workspace.onDidSaveTextDocument(denetle),
     vscode.workspace.onDidCloseTextDocument((belge) => {
+      denetimSurumleri.delete(belge.uri.toString());
       koleksiyon.delete(belge.uri);
       clearTimeout(zamanlayicilar.get(belge.uri.toString()));
     })

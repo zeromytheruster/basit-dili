@@ -206,6 +206,15 @@ class Yorumlayici:
             try:
                 program = Ayristirici(lexer(kaynak)).program()
                 self.blok(program, ortam)
+            except BaseException as hata:
+                # Başarısız yüklemeyi sonraki içe aktarmada yeniden dene.
+                self.ice_aktarilanlar.discard(tam_yol)
+                if isinstance(hata, BasitHata) and hata.kaynak_yolu is None:
+                    hata.kaynak_yolu = tam_yol
+                    satirlar = kaynak.splitlines()
+                    if hata.satir and 1 <= hata.satir <= len(satirlar):
+                        hata.kaynak_satiri = satirlar[hata.satir - 1].strip()
+                raise
             finally:
                 self.kok = eski_kok
         else:

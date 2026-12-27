@@ -36,7 +36,11 @@ def dosya_calistir(yol):
         return 0
     except BasitHata as e:
         print(f"\nHata (satır {e.satir}, {e.kod}): {e.mesaj}")
-        if e.satir and 1 <= e.satir <= len(satirlar):
+        if e.kaynak_yolu:
+            print(f"  Dosya: {e.kaynak_yolu}")
+            if e.kaynak_satiri is not None:
+                print(f"  {e.satir} | {e.kaynak_satiri}")
+        elif e.satir and 1 <= e.satir <= len(satirlar):
             print(f"  {e.satir} | {satirlar[e.satir - 1].strip()}")
         return 1
     except RecursionError:

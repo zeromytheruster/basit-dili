@@ -20,7 +20,7 @@
   "repository": {
     "yeni-islevler": {
       "name": "support.function.builtin.basit",
-      "match": "(?<![\\p{L}\\p{N}_])(liste_[a-z_]+|mesafe|ucgen|pik|cizgi|dikdortgen|daire|alan_heron|ortak_kok|metin_uzunlugu|kelime_basliklari|sadece_bitis|gunu_al|ayi_al|yili_al)(?![\\p{L}\\p{N}_])"
+      "match": "(?<![\\p{L}\\p{N}_])(liste_[a-z_]+|sozluk_[a-z_]+|metin_[a-z_]+|tarih_ekle|tarih_farki|artik_yil_mi|mesafe|ucgen|pik|cizgi|dikdortgen|daire|alan_heron|ortak_kok|kelime_basliklari|sadece_bitis|gunu_al|ayi_al|yili_al)(?![\\p{L}\\p{N}_])"
     },
     "yorum": {
       "name": "comment.line.number-sign.basit",

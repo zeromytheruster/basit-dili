@@ -308,8 +308,8 @@ def _baslik_degistir(metin, buyuk=True):
     if not isinstance(buyuk, bool):
         raise BasitHata("baslik_degistir() boolean ister", kod="BAS404")
     if buyuk:
-        return metin[0].upper() + metin[1:] if len(metin) > 1 else metin.upper()
-    return metin[0].lower() + metin[1:] if len(metin) > 1 else metin.lower()
+        return _turkce_buyuk(metin[:1]) + metin[1:]
+    return _turkce_kucuk(metin[:1]) + metin[1:]
 
 
 @KAYIT.islev("kelime_degilse", "Metnin başındaki veya sonundaki boşlukları siler (strip benzeri)")

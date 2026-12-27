@@ -26,6 +26,7 @@ const ANAHTARLAR = {
 };
 
 const ISLEVLER = {
+  ...require("./yeni_islevler.json"),
   liste_map: ["liste_map(liste, islev)", "Her elemana işlevi uygular."],
   liste_filtrele: ["liste_filtrele(liste, islev)", "İşlevin doğru bulduğu elemanları seçer."],
   liste_ortalama: ["liste_ortalama(liste)", "Sayı listesinin ortalamasını verir."],

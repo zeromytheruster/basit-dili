@@ -342,11 +342,19 @@ def _yardim(ad=None):
     if ad in KAYIT.belgeler:
         print(f"{ad} - {KAYIT.belgeler[ad]}")
         return
+    for eklenti_ad, kayit in YERLESIK.items():
+        if ad in kayit.belgeler:
+            print(f"{ad} ({eklenti_ad}) - {kayit.belgeler[ad]}")
+            return
     print(f"'{ad}' adında bir işlev ya da eklenti yok. Liste için yardim() yaz.")
 
 
 # Liste yardımcılarının Basit adları ve yardım metinleri.
 from basit import degerler as _degerler
+from basit.koleksiyon import KAYIT as _KOLEKSIYON
+
+for _ad, _f in _KOLEKSIYON.islevler.items():
+    KAYIT.islev(_ad, _KOLEKSIYON.belgeler[_ad])(_f)
 
 for _ad in (
     "liste_boyu", "liste_en_buyuk", "liste_en_kucuk", "liste_toplam",

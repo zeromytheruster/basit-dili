@@ -32,3 +32,5 @@ class BasitHata(Exception):
         self.mesaj = mesaj
         self.satir = satir
         self.kod = kod or kod_bul(mesaj)
+        self.kaynak_yolu = None
+        self.kaynak_satiri = None
