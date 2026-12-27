@@ -1,6 +1,7 @@
 import contextlib
 import io
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -40,7 +41,7 @@ class Surum124(unittest.TestCase):
             program = Ayristirici(lexer("ice_aktar 'yardimci.basit'")).program()
             with self.assertRaises(BasitHata) as hata:
                 y.calistir(program)
-            self.assertEqual(hata.exception.kaynak_yolu, str(yol.resolve()))
+            self.assertTrue(os.path.samefile(hata.exception.kaynak_yolu, yol))
             self.assertNotIn(str(yol.resolve()), y.ice_aktarilanlar)
             yol.write_text("x = 42", encoding="utf-8")
             y.calistir(program)
